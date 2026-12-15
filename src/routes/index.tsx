@@ -27,7 +27,7 @@ export function homeHead(lang: Lang) {
     {
       title: "تركيب الدش وكاميرات المراقبة في بريدة | Buraydah Satellite",
       description:
-        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر، وتركيب كاميرات مراقبة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً. اتصل +966 56 812 2512.",
+        "تركيب وصيانة الدش والرسيفر، وتركيب كاميرات المراقبة في بريدة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة",
       image: "/images/dish-installation-buraydah.svg",
@@ -84,7 +84,7 @@ const copy = {
     mapTitle: "Buraydah Satellite Dish Installation Services on Google Maps",
     footerBrand: "Buraydah Satellite Dish Installation Services",
     footerCopy: "© 2026 · Buraydah, Saudi Arabia",
-    sticky: "Need a signal fix today?",
+    sticky: "Need dish or CCTV service today?",
     stickyCall: "Call",
     stickyWhats: "WhatsApp",
   },
@@ -127,7 +127,7 @@ const copy = {
     mapTitle: "فني دش بريدة على خرائط جوجل",
     footerBrand: "فني تركيب دش بريدة",
     footerCopy: "© 2026 · بريدة، السعودية",
-    sticky: "تحتاج إصلاح الإشارة اليوم؟",
+    sticky: "تحتاج خدمة الدش أو كاميرات المراقبة اليوم؟",
     stickyCall: "اتصل",
     stickyWhats: "واتساب",
   },
