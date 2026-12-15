@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Buraydah Satellite Dish Installation & Repair Services" },
+      { title: "Buraydah Satellite | Dish & CCTV Installation Services" },
       {
         name: "description",
         content:
-          "Professional satellite dish installation, alignment and repair in Buraydah, Saudi Arabia. Same-day response and professional installation. Call +966 56 812 2512.",
+          "Satellite dish and receiver installation and repair, plus CCTV security camera installation in Buraydah, Saudi Arabia. Same-day service. Call +966 56 812 2512.",
       },
       { name: "author", content: "Buraydah Satellite Dish Installation Services" },
       { property: "og:site_name", content: "Buraydah Satellite Dish Installation Services" },
@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Dish installation, alignment and repair across Buraydah — same-day response. Call +966 56 812 2512.",
+          "Dish and receiver installation and repair, plus CCTV camera installation across Buraydah — same-day response. Call +966 56 812 2512.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
