@@ -47,7 +47,7 @@ const c = {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
     sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone, with a written warranty.",
-    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Written warranty", "Price confirmed before work"],
+    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
       "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working before we leave, and back every installation with a written warranty.",
     incK: "What we install",
@@ -120,7 +120,7 @@ const c = {
     kicker: "كاميرات المراقبة",
     h1: "تركيب كاميرات مراقبة بريدة",
     sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل، مع ضمان مكتوب.",
-    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "ضمان مكتوب", "السعر مؤكد قبل العمل"],
+    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
       "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر، وكل تركيب مغطى بضمان مكتوب.",
     incK: "ماذا نركب",

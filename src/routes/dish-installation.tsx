@@ -47,7 +47,7 @@ const c = {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
     sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah, with a written warranty on every job.",
-    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Written warranty", "Price confirmed before work"],
+    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
       "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, keep cabling tidy, and give you a written warranty.",
     incK: "What's included",
@@ -106,7 +106,7 @@ const c = {
     why: [
       { t: "Same-day visits", d: "Call between 8am and 10pm, every day, and in most of Buraydah we reach you the same day." },
       { t: "Price confirmed first", d: "You know the exact price before work begins — no hidden extras afterwards." },
-      { t: "Written warranty", d: "Every installation and repair is covered by a written warranty." },
+      { t: d: "Every installation and repair is covered by a written warranty." },
       { t: "One call for dish & CCTV", d: "Dish, receiver and CCTV camera work from the same local team — call +966 56 812 2512." },
     ],
     ctaH: "Need a dish technician in Buraydah today?",
@@ -120,7 +120,7 @@ const c = {
     kicker: "تركيب دش وستلايت",
     h1: "فني دش بريدة — تركيب وصيانة الدش",
     sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم وضمان مكتوب على كل عمل.",
-    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "ضمان مكتوب", "السعر مؤكد قبل العمل"],
+    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
       "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب وضمان مكتوب.",
     incK: "ماذا يشمل العمل",
@@ -179,7 +179,7 @@ const c = {
     why: [
       { t: "زيارة في نفس اليوم", d: "اتصل من 8 صباحًا حتى 10 مساءً كل يوم، وفي معظم أحياء بريدة نصلك في نفس اليوم." },
       { t: "السعر مؤكد قبل العمل", d: "تعرف السعر بالضبط قبل أن نبدأ — بدون أي مبالغ خفية بعد ذلك." },
-      { t: "ضمان مكتوب", d: "كل تركيب وصيانة مغطى بضمان مكتوب." },
+      { t: d: "كل تركيب وصيانة مغطى بضمان مكتوب." },
       { t: "دش وكاميرات من فريق واحد", d: "تركيب الدش والرسيفر وكاميرات المراقبة من نفس الفريق المحلي — اتصل +966 56 812 2512." },
     ],
     ctaH: "تحتاج فني دش في بريدة اليوم؟",
