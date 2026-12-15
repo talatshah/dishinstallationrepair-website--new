@@ -24,7 +24,7 @@ or `NITRO_PRESET=cloudflare-module npm run build`.
 
 ## Pages
 Home, Services, Dish & Receiver, CCTV Cameras, About, Contact, Privacy Policy,
-Terms of Service, Cookie Policy, Disclaimer, Refund & Warranty Policy.
+Terms of Service, Cookie Policy, Disclaimer, Refund Policy.
 Arabic is the default language: the root redirects to /ar/, every page has an
 /ar/ version, and the English homepage is at /en/.
 

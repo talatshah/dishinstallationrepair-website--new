@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { ServiceHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
@@ -14,7 +14,7 @@ export function cctvHead(lang: Lang) {
     {
       title: "CCTV Camera Installation in Buraydah | Security Cameras",
       description:
-        "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing, Call +966 56 812 2512.",
+        "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing. Same-day visits, price confirmed before work. Call +966 56 812 2512.",
       keywords:
         "CCTV installation Buraydah, security camera installation Buraydah, CCTV technician Buraydah, DVR setup Buraydah",
       image: "/images/cctv-camera-installation-buraydah.svg",
@@ -22,7 +22,7 @@ export function cctvHead(lang: Lang) {
     {
       title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة",
       description:
-        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل. اتصل +966 56 812 2512.",
+        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل. زيارة في نفس اليوم والسعر مؤكد قبل العمل. اتصل +966 56 812 2512.",
       keywords:
         "تركيب كاميرات مراقبة بريدة, فني كاميرات بريدة, كاميرات مراقبة بريدة, تركيب كاميرات بريدة",
       image: "/images/cctv-camera-installation-buraydah.svg",
@@ -34,8 +34,8 @@ export function cctvHead(lang: Lang) {
       serviceType: lang === "ar" ? "تركيب كاميرات مراقبة" : "CCTV camera installation",
       description:
         lang === "ar"
-          ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل."
-          : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing.",
+          ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل، مع زيارة في نفس اليوم."
+          : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing, with same-day visits.",
       image: "/images/cctv-camera-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
@@ -46,9 +46,10 @@ const c = {
   en: {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
-    sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone.",
+    sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone — same-day visits, price confirmed before work.",
+    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
-      "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working before we leave, and test every installation before completion.",
+      "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We confirm the price before we start and show you the system working before we leave.",
     incK: "What we install",
     incH: "A camera for every corner that matters.",
     inc: [
@@ -65,7 +66,7 @@ const c = {
       { t: "Call or WhatsApp", d: "Tell us the property and the areas you want covered." },
       { t: "Free advice & quote", d: "We suggest the right camera count and give a clear price." },
       { t: "Same-day install", d: "Cameras mounted, wired and connected the same visit." },
-      { t: "Phone setup & testing", d: "We set up viewing on your phone and test the system with you." },
+      { t: "Training & handover", d: "We set up viewing on your phone and show you how everything works." },
     ],
     areaK: "Areas we cover",
     areaH: "CCTV installation across all of Buraydah.",
@@ -91,7 +92,7 @@ const c = {
     detailH: "Security camera installation for homes, shops and warehouses in Buraydah.",
     detail: [
       "Looking for CCTV camera installation in Buraydah? Our CCTV technician installs indoor and outdoor security cameras for homes and villas, shops, offices and warehouses across Buraydah. We help you choose the right number of cameras, mount them where they cover entrances, yards, parking and stock areas, and route the cabling neatly along walls and ceilings.",
-      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We confirm the price before installation begins, show you the system working, set up the app on your phone, and test the system before completion. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
+      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We confirm the price before installation begins, show you the system working, and set up the app on your phone before we leave. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
     ],
     useK: "Where we install",
     useH: "Camera systems for every property type.",
@@ -118,9 +119,10 @@ const c = {
   ar: {
     kicker: "كاميرات المراقبة",
     h1: "تركيب كاميرات مراقبة بريدة",
-    sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل.",
+    sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل — زيارة في نفس اليوم والسعر مؤكد قبل العمل.",
+    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
-      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر، ونفحص كل تركيب قبل المغادرة.",
+      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر.",
     incK: "ماذا نركب",
     incH: "كاميرا لكل زاوية تهمك.",
     inc: [
@@ -137,7 +139,7 @@ const c = {
       { t: "اتصل أو واتساب", d: "أخبرنا بنوع العقار والمناطق التي تريد تغطيتها." },
       { t: "استشارة وسعر", d: "نقترح عدد الكاميرات المناسب ونعطيك سعرًا واضحًا." },
       { t: "تركيب في نفس اليوم", d: "نثبت الكاميرات ونوصلها في نفس الزيارة." },
-      { t: "شرح وفحص", d: "نضبط المشاهدة على موبايلك ونفحص النظام معك." },
+      { t: "شرح وتسليم", d: "نضبط المشاهدة على موبايلك ونشرح لك طريقة الاستخدام." },
     ],
     areaK: "مناطق الخدمة",
     areaH: "تركيب كاميرات مراقبة في كل أحياء بريدة.",
@@ -163,7 +165,7 @@ const c = {
     detailH: "تركيب كاميرات مراقبة للمنازل والمحلات والمستودعات في بريدة.",
     detail: [
       "تبحث عن تركيب كاميرات مراقبة بريدة أو فني كاميرات بريدة يركب لك النظام كاملًا؟ نركب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة. نساعدك في اختيار عدد الكاميرات المناسب، ونثبتها بحيث تغطي المداخل والساحات والمواقف وأماكن البضاعة، مع تمديد مرتب للكابلات على الجدران والأسقف.",
-      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل، ونضبط التطبيق على موبايلك، ونفحص النظام قبل المغادرة. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
+      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل، ونضبط التطبيق على موبايلك قبل أن نغادر. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
     ],
     useK: "أين نركب",
     useH: "أنظمة كاميرات لكل نوع عقار.",
@@ -194,49 +196,23 @@ export function CctvPage() {
   const t = c[lang];
   return (
     <main>
-      <section className="relative isolate overflow-hidden bg-ink text-primary-foreground">
-        <div className="absolute inset-0 -z-10">
-          <img src="/images/cctv-camera-installation-buraydah.svg" alt={lang === "ar" ? "تركيب كاميرات مراقبة في بريدة" : "CCTV camera installation in Buraydah"} width={1920} height={1080} fetchPriority="high" className="h-full w-full object-cover opacity-45" />
-          <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/45" />
-        </div>
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold text-mint ring-1 ring-primary-foreground/20">
-              <span className="size-1.5 rounded-full bg-mint" />
-              {lang === "ar" ? "خدمة داخل بريدة · زيارة في نفس اليوم" : "Buraydah service · Same-day visits"}
-            </span>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-mint">{t.kicker}</p>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">{t.h1}</h1>
-            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-primary-foreground/75 text-pretty sm:text-lg">{t.sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={PHONE_TEL} className="inline-flex items-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-primary-foreground">
-                {t.call} <span dir="ltr" className="font-body">{PHONE}</span>
-              </a>
-              <a href={whatsappUrl(lang, "cctv")} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/25 transition-colors hover:bg-primary-foreground/20">
-                {t.whats}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="bg-ink2 text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8">
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">01</span><div><p className="text-sm font-semibold">{lang === "ar" ? "زيارة في نفس اليوم" : "Same-day visits"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "في معظم أحياء بريدة" : "Across most of Buraydah"}</p></div></div>
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">02</span><div><p className="text-sm font-semibold">{lang === "ar" ? "سعر واضح قبل العمل" : "Clear price first"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "بدون مبالغ خفية" : "No hidden extras"}</p></div></div>
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "فحص نهائي" : "Final testing"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
-        </div>
-      </section>
+      <ServiceHero
+        kicker={t.kicker}
+        title={t.h1}
+        sub={t.sub}
+        image="/images/cctv-camera-installation-buraydah.svg"
+        imageAlt={t.img1Alt}
+        caption={t.img1Cap}
+        callLabel={t.call}
+        whatsLabel={t.whats}
+        whatsHref={whatsappUrl(lang, "cctv")}
+        trust={t.heroTrust}
+      />
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
-        <figure>
-          <img src="/images/cctv-camera-installation-buraydah.svg" alt={t.img1Alt} width={1400} height={933} loading="eager" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img1Cap}</figcaption>
-        </figure>
-      </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.incK} title={t.incH} />
