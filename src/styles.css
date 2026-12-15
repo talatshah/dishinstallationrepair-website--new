@@ -7,7 +7,7 @@
 /*
  * Design system — "Readable Frost" direction.
  * Palette: Deep Ocean & Teal (#0c2340 / #1a4a6e / #2d8a9e / #5cbdb9)
- * Type: Space Grotesk (display) + DM Sans (body) + Cairo (Arabic)
+ * Type: Space Grotesk (display) + DM Sans (body) + Tajawal (Arabic)
  */
 
 @theme inline {
@@ -47,9 +47,9 @@
 }
 
 @theme {
-  --font-display: "Space Grotesk", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-ar: "Cairo", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-ar: "Tajawal", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --animate-rise: rise 0.7s cubic-bezier(0.32, 0.72, 0, 1) both;
   --animate-fade: fade 0.9s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
