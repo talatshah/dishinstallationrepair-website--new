@@ -1,21 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalBody, PageHero, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { LegalBody, PageHero, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/cookies")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/cookies" }],
-    meta: [
-      { title: "Cookie Policy | Buraydah Satellite Dish Installation Services" },
-      { name: "description", content: "How cookies are used on the Buraydah Satellite Dish Installation Services website." },
-      { property: "og:title", content: "Cookie Policy — Buraydah Satellite Dish Services" },
-      { property: "og:description", content: "How cookies are used on the Buraydah Satellite Dish Installation Services website." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/cookies" },
-    ],
-  }),
+  head: () => cookiesHead("en"),
   component: CookiesPage,
 });
+
+export function cookiesHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/cookies",
+    { title: "Cookie Policy | Buraydah Satellite Dish Installation Services", description: "How cookies are used on the Buraydah Satellite Dish Installation Services website." },
+    { title: "سياسة ملفات الارتباط | فني دش بريدة", description: "كيف تُستخدم ملفات الارتباط في موقع فني دش بريدة." },
+  );
+}
 
 const c = {
   en: { k: "Legal", h: "Cookie Policy", s: "Last updated: October 2026", sections: [
@@ -34,7 +33,7 @@ const c = {
   ] },
 };
 
-function CookiesPage() {
+export function CookiesPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (

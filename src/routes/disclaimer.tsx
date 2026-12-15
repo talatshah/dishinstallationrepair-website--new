@@ -1,21 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalBody, PageHero, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { LegalBody, PageHero, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/disclaimer")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/disclaimer" }],
-    meta: [
-      { title: "Disclaimer | Buraydah Satellite Dish Installation Services" },
-      { name: "description", content: "General disclaimer for the Buraydah Satellite Dish Installation Services website." },
-      { property: "og:title", content: "Disclaimer — Buraydah Satellite Dish Services" },
-      { property: "og:description", content: "General disclaimer for the Buraydah Satellite Dish Installation Services website." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/disclaimer" },
-    ],
-  }),
+  head: () => disclaimerHead("en"),
   component: DisclaimerPage,
 });
+
+export function disclaimerHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/disclaimer",
+    { title: "Disclaimer | Buraydah Satellite Dish Installation Services", description: "General disclaimer for the Buraydah Satellite Dish Installation Services website." },
+    { title: "إخلاء المسؤولية | فني دش بريدة", description: "إخلاء مسؤولية عام عن موقع فني دش بريدة." },
+  );
+}
 
 const c = {
   en: { k: "Legal", h: "Disclaimer", s: "Last updated: October 2026", sections: [
@@ -34,7 +33,7 @@ const c = {
   ] },
 };
 
-function DisclaimerPage() {
+export function DisclaimerPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (

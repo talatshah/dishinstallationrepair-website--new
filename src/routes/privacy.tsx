@@ -1,21 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalBody, PageHero, PHONE, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { LegalBody, PageHero, PHONE, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/privacy" }],
-    meta: [
-      { title: "Privacy Policy | Buraydah Satellite Dish Installation Services" },
-      { name: "description", content: "How Buraydah Satellite Dish Installation Services collects, uses and protects your information." },
-      { property: "og:title", content: "Privacy Policy — Buraydah Satellite Dish Services" },
-      { property: "og:description", content: "Our commitment to protecting your personal information." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/privacy" },
-    ],
-  }),
+  head: () => privacyHead("en"),
   component: PrivacyPage,
 });
+
+export function privacyHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/privacy",
+    { title: "Privacy Policy | Buraydah Satellite Dish Installation Services", description: "How Buraydah Satellite Dish Installation Services collects, uses and protects your information." },
+    { title: "سياسة الخصوصية | فني دش بريدة", description: "كيف تجمع خدمات فني دش بريدة معلوماتك وتستخدمها وتحميها." },
+  );
+}
 
 const c = {
   en: {
@@ -34,7 +33,7 @@ const c = {
   ar: {
     k: "قانوني", h: "سياسة الخصوصية", s: "آخر تحديث: سبتمبر 2026",
     sections: [
-      { h: "من نحن", p: "خدمات تثبيت الأنتنات في بريدة، 7279 حي العمارة، التغيره، بريدة 52361، المملكة العربية السعودية. الهاتف: " + PHONE + "." },
+      { h: "من نحن", p: "فني تركيب دش بريدة، 7279 حي العمارة، التغيره، بريدة 52361، المملكة العربية السعودية. الهاتف: " + PHONE + "." },
       { h: "المعلومات التي نجمعها", p: "عند الاتصال أو المراسلة عبر واتساب أو حجز زيارة، قد نجمع اسمك ورقم هاتفك وعنوانك وتفاصيل الخدمة المطلوبة." },
       { h: "كيف نستخدمها", p: "نستخدم معلوماتك فقط للرد على طلبك وجدولة الزيارات وتقديم الخدمة ودعم الضمان. لا نبيع أو نؤجر معلوماتك." },
       { h: "المشاركة", p: "لا نشارك معلوماتك مع أي طرف ثالث إلا إذا تطلبت أنظمة المملكة العربية السعودية ذلك." },
@@ -46,7 +45,7 @@ const c = {
   },
 };
 
-function PrivacyPage() {
+export function PrivacyPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (

@@ -1,44 +1,51 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionHead, PHONE, PHONE_TEL, WHATSAPP, useLang } from "@/components/site";
+import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/dish-installation")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/dish-installation" }],
-    meta: [
-      {
-        title: "فني تركيب دش ورسيفر بريدة | Satellite Dish & Receiver Installation Buraydah",
-      },
-      {
-        name: "description",
-        content:
-          "فني تركيب دش ورسيفر بريدة — new satellite dish installation, receiver setup, alignment and repair in Buraydah. Same-day visits, written warranty. Call +966 56 812 2512.",
-      },
-      {
-        name: "keywords",
-        content:
-          "فني تركيب دش ورسيفر بريدة, satellite dish installation Buraydah, receiver setup Buraydah, dish alignment Buraydah, تركيب دش بريدة",
-      },
-      { property: "og:title", content: "فني تركيب دش ورسيفر بريدة — Satellite Dish & Receiver Installation" },
-      {
-        property: "og:description",
-        content:
-          "New dish mounting, receiver programming and precise alignment across Buraydah. Same-day service with a written warranty. Call +966 56 812 2512.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/dish-installation" },
-    ],
-  }),
+  head: () => dishHead("en"),
   component: DishPage,
 });
+
+export function dishHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/dish-installation",
+    {
+      title: "Satellite Dish Installation & Repair in Buraydah | Dish Technician",
+      description:
+        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits, price confirmed before work, written warranty. Call +966 56 812 2512.",
+      keywords:
+        "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, signal alignment Buraydah",
+    },
+    {
+      title: "فني دش بريدة | تركيب وصيانة الدش والستلايت وضبط الإشارة",
+      description:
+        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً، سعر واضح قبل العمل وضمان مكتوب. اتصل +966 56 812 2512.",
+      keywords:
+        "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب ستلايت بريدة",
+    },
+    serviceFaqScripts({
+      lang,
+      path: "/dish-installation",
+      serviceName: lang === "ar" ? "تركيب وصيانة الدش في بريدة" : "Satellite dish installation and repair in Buraydah",
+      serviceType: lang === "ar" ? "تركيب دش وستلايت" : "Satellite dish installation",
+      description:
+        lang === "ar"
+          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم وضمان مكتوب."
+          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits and a written warranty.",
+      faqs: c[lang].faqs,
+    }),
+  );
+}
 
 const c = {
   en: {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
-    sub: "فني تركيب دش ورسيفر بريدة — the service Buraydah searches for. New dishes mounted, receivers programmed and signals aligned to the strongest satellite, with a written warranty on every job.",
+    sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah, with a written warranty on every job.",
     intro:
-      "Whether you need a brand-new dish on a new home, a receiver configured with your favourite channels, or an old dish that lost its signal after the wind — our Buraydah technicians handle it the same day. Clear price before we start, tidy cabling, and a warranty you can hold in your hand.",
+      "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, keep cabling tidy, and give you a written warranty.",
     incK: "What's included",
     incH: "Everything a proper dish job needs.",
     inc: [
@@ -66,58 +73,62 @@ const c = {
       { q: "How much does dish installation cost?", a: "The price depends on the dish type and cable length. We confirm the exact amount before starting — no hidden extras." },
       { q: "Can you come today?", a: "Yes. In most parts of Buraydah we reach you the same day when you call between 8am and 10pm." },
       { q: "Which satellites can you set up?", a: "Arabsat, Nilesat, Hotbird, Eutelsat and others — just tell us the channels you want." },
-      { q: "Do you also fix receivers?", a: "Yes, we configure and troubleshoot receivers, decoders and TV settings on site." },
+      { q: "Do you also fix receivers?", a: "Yes, we configure and troubleshoot receivers, decoders and TV settings on site, including receiver programming and channel lists." },
+      { q: "My dish lost signal. Can you fix it?", a: "Yes. We check the dish alignment, LNB and cables, then re-align the dish and restore the signal, usually in the same visit." },
     ],
-    ctaH: "Need a dish installed today?",
+    ctaH: "Need a dish technician in Buraydah today?",
     ctaP: "Call or WhatsApp us — we'll give you the price right on the phone.",
     call: "Call now",
     whats: "WhatsApp",
     back: "All services",
+    other: "CCTV camera installation",
   },
   ar: {
-    kicker: "تثبيت الدش والرسيفر",
-    h1: "فني تركيب دش ورسيفر بريدة",
-    sub: "فني تركيب دش ورسيفر بريدة — الخدمة التي يبحث عنها أهل بريدة. تثبيت أنتنات جديدة، برمجة رسيفرات، ومعايرة على أقوى إشارة، مع ضمان مكتوب على كل عمل.",
+    kicker: "تركيب دش وستلايت",
+    h1: "فني دش بريدة — تركيب وصيانة الدش",
+    sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم وضمان مكتوب على كل عمل.",
     intro:
-      "سواء كنت تحتاج أنتن جديد لمنزل جديد، أو رسيفرًا مضبوطًا بقنواتك المفضلة، أو أنتن قديم فقد الإشارة بعد الرياح — فنيونا في بريدة يخدمونك في نفس اليوم. سعر واضح قبل البدء، توصيلات مرتبة، وضمان مكتوب بين يديك.",
+      "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب وضمان مكتوب.",
     incK: "ماذا يشمل العمل",
-    incH: "كل ما يحتاجه عمل الأنتن باحترافية.",
+    incH: "كل ما تحتاجه خدمة الدش والستلايت.",
     inc: [
-      { t: "تثبيت أنتن جديد", d: "توريد وتثبيت الأنتن على السطح أو الجدار أو الشرفة بتثبيت قوي يتحمل الرياح." },
-      { t: "تجهيز وبرمجة الرسيفر", d: "ضبط الرسيفرات وأجهزة التشفير وقوائم القنوات والمفضلة وإعدادات اللغة." },
-      { t: "معايرة وضبط الإشارة", d: "معايرة دقيقة على عربسات ونايلسات وهوتبيرد وغيرها — بدون تقطيع أو انقطاع." },
-      { t: "تبديل المحول والكابلات", d: "استبدال المحولات المستهلكة والكابلات التالفة بأجزاء أصلية مع تمديد مرتب." },
-      { t: "أنظمة متعددة الشاشات", d: "أنتن واحد يغذي عدة شاشات في الفلل والعمائر والمحلات." },
-      { t: "إصلاح أضرار الرياح", d: "الأنتنات التي انحرفت بعد الطقس نعيد معايرتها وتثبيتها في نفس اليوم." },
+      { t: "تركيب دش جديد", d: "توريد وتركيب الدش على السطح أو الجدار أو الشرفة بتثبيت قوي يتحمل الرياح." },
+      { t: "برمجة الرسيفر", d: "برمجة الرسيفر وضبط قوائم القنوات والمفضلة وإعدادات اللغة على عربسات ونايلسات وهوتبيرد." },
+      { t: "ضبط إشارة الدش", d: "ضبط دقيق لإشارة الدش على عربسات ونايلسات وهوتبيرد وغيرها — صورة ثابتة بدون تقطيع أو انقطاع." },
+      { t: "صيانة الدش وتبديل القطع", d: "صيانة الدش واستبدال المحولات المستهلكة والكابلات التالفة مع تمديد مرتب." },
+      { t: "أنظمة متعددة الشاشات", d: "دش واحد يغذي عدة شاشات في الفلل والعمائر والمحلات." },
+      { t: "إصلاح الدش بعد الرياح", d: "الدش الذي انحرف بعد الطقس نعيد ضبط إشارته وتثبيته في نفس اليوم." },
     ],
     procK: "كيف نعمل",
     procH: "أربع خطوات لصورة مثالية.",
     steps: [
-      { t: "اتصل أو واتساب", d: "أخبرنا بمشكلة الأنتن وحيك في بريدة." },
+      { t: "اتصل أو واتساب", d: "أخبرنا بمشكلة الدش وحيك في بريدة." },
       { t: "سعر ثابت", d: "تحصل على سعر واضح قبل بدء أي عمل." },
-      { t: "زيارة في نفس اليوم", d: "يقوم الفني بالتثبيت والتوصيل والمعايرة." },
+      { t: "زيارة في نفس اليوم", d: "يقوم فني الدش بالتركيب والتوصيل وضبط الإشارة." },
       { t: "فحص وضمان", d: "نفحص كل القنوات معك ونسلمك ضمانًا مكتوبًا." },
     ],
     areaK: "مناطق الخدمة",
-    areaH: "تثبيت الأنتنات في كل بريدة.",
+    areaH: "تركيب وصيانة الدش في كل أحياء بريدة.",
     areas: ["التغيره", "العمارة", "الريان", "النهضة", "الصفراء", "الإسكان", "الفايزية", "الخبيب", "الهلال", "منطقة القصيم"],
     faqK: "الأسئلة الشائعة",
     faqH: "أسئلة متكررة",
     faqs: [
-      { q: "كم سعر تركيب الدش؟", a: "السعر حسب نوع الأنتن وطول الكابل. نحدد المبلغ بالضبط قبل البدء — بدون أي مبالغ خفية." },
+      { q: "كم سعر تركيب الدش في بريدة؟", a: "السعر حسب نوع الدش وطول الكابل والعمل المطلوب. نؤكد المبلغ بالضبط قبل بدء العمل — بدون أي مبالغ خفية." },
       { q: "هل يمكنكم الحضور اليوم؟", a: "نعم. في معظم أحياء بريدة نصل إليك في نفس اليوم عند الاتصال من 8 صباحًا حتى 10 مساءً." },
       { q: "ما الأقمار التي تضبطونها؟", a: "عربسات، نايلسات، هوتبيرد، يوتلسات وغيرها — فقط أخبرنا بالقنوات التي تريدها." },
-      { q: "هل تصلحون الرسيفرات أيضًا؟", a: "نعم، نضبط ونصلح الرسيفرات وأجهزة التشفير وإعدادات التلفاز في الموقع." },
+      { q: "هل تصلحون الرسيفرات أيضًا؟", a: "نعم، نقوم ببرمجة الرسيفر وضبط القنوات وإعدادات التلفاز في الموقع." },
+      { q: "الدش لا توجد فيه إشارة، هل تصلحونه؟", a: "نعم. نفحص اتجاه الدش والمحول والكابلات، ثم نعيد ضبط إشارة الدش ونستعيد الصورة، غالبًا في نفس الزيارة." },
     ],
-    ctaH: "تحتاج تثبيت أنتن اليوم؟",
+    ctaH: "تحتاج فني دش في بريدة اليوم؟",
     ctaP: "اتصل أو راسلنا على واتساب — نعطيك السعر من أول مكالمة.",
     call: "اتصل الآن",
     whats: "واتساب",
     back: "كل الخدمات",
+    other: "تركيب كاميرات المراقبة",
   },
 } as const;
 
-function DishPage() {
+export function DishPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (
@@ -192,11 +203,14 @@ function DishPage() {
               {t.call}
               <span dir="ltr" className="font-body">{PHONE}</span>
             </a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20">
+            <a href={whatsappUrl(lang, "dish")} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20">
               {t.whats}
             </a>
           </div>
-          <Link to="/services" className="mt-6 inline-block text-sm text-mint hover:underline">{t.back} →</Link>
+          <div>
+            <Link to={localizedPath("/services", lang) as never} className="mt-6 inline-block text-sm text-mint hover:underline">{t.back} →</Link>
+            <Link to={localizedPath("/cctv-installation", lang) as never} className="mt-6 ms-5 inline-block text-sm text-mint hover:underline">{t.other} →</Link>
+          </div>
         </div>
       </section>
     </main>
