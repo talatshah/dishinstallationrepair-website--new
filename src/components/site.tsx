@@ -162,13 +162,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-40 border-b border-primary-foreground/10 bg-ink/85 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
             <Link to={localizedPath("/", lang) as never} className="flex items-center gap-3">
-              <div className="grid size-9 place-items-center rounded-lg bg-mint/15 ring-1 ring-mint/30">
-                <span className="font-display text-sm font-bold text-mint">B</span>
-              </div>
-              <div className="leading-tight">
-                <p className="font-display text-sm font-bold tracking-tight text-primary-foreground">{t.brand}</p>
-                <p className="text-[11px] text-primary-foreground/50">{t.tag}</p>
-              </div>
+              <img
+                src="/images/buraydah-satellite-logo.svg"
+                alt="Buraydah Satellite — Dish Installation & Repair"
+                className="h-11 w-auto max-w-[230px] object-contain"
+                width="230"
+                height="48"
+              />
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
               {t.links.map((l) => (
