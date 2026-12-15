@@ -1,21 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalBody, PageHero, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { LegalBody, PageHero, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/refund-policy")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/refund-policy" }],
-    meta: [
-      { title: "Refund & Warranty Policy | Buraydah Satellite Dish Installation Services" },
-      { name: "description", content: "Refund, cancellation and warranty policy for satellite dish and CCTV installation in Buraydah." },
-      { property: "og:title", content: "Refund & Warranty Policy — Buraydah Satellite Dish Services" },
-      { property: "og:description", content: "Refund, cancellation and warranty policy for satellite dish and CCTV installation in Buraydah." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/refund-policy" },
-    ],
-  }),
+  head: () => refundHead("en"),
   component: RefundPage,
 });
+
+export function refundHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/refund-policy",
+    { title: "Refund & Warranty Policy | Buraydah Satellite Dish Services", description: "Refund, cancellation and warranty policy for satellite dish and CCTV installation in Buraydah." },
+    { title: "سياسة الاسترجاع والضمان | فني دش بريدة", description: "سياسة الاسترجاع والإلغاء والضمان لتركيب الدش وكاميرات المراقبة في بريدة." },
+  );
+}
 
 const c = {
   en: { k: "Legal", h: "Refund & Warranty Policy", s: "Last updated: October 2026", sections: [
@@ -38,7 +37,7 @@ const c = {
   ] },
 };
 
-function RefundPage() {
+export function RefundPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (

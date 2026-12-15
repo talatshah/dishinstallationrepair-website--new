@@ -1,21 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalBody, PageHero, PHONE, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { LegalBody, PageHero, PHONE, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/terms" }],
-    meta: [
-      { title: "Terms of Service | Buraydah Satellite Dish Installation Services" },
-      { name: "description", content: "Terms for satellite dish installation, repair and warranty services in Buraydah." },
-      { property: "og:title", content: "Terms of Service — Buraydah Satellite Dish Services" },
-      { property: "og:description", content: "Service, pricing, payment and warranty terms." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/terms" },
-    ],
-  }),
+  head: () => termsHead("en"),
   component: TermsPage,
 });
+
+export function termsHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/terms",
+    { title: "Terms of Service | Buraydah Satellite Dish Installation Services", description: "Terms for satellite dish installation, repair, CCTV and warranty services in Buraydah." },
+    { title: "الشروط والأحكام | فني دش بريدة", description: "شروط خدمات تركيب وصيانة الدش وكاميرات المراقبة والضمان في بريدة." },
+  );
+}
 
 const c = {
   en: {
@@ -34,7 +33,7 @@ const c = {
   ar: {
     k: "قانوني", h: "الشروط والأحكام", s: "آخر تحديث: سبتمبر 2026",
     sections: [
-      { h: "الخدمات", p: "نقدم تثبيت ومعايرة وإصلاح الأنتنات وتجهيز الرسيفر والصيانة في بريدة والمناطق القريبة في القصيم." },
+      { h: "الخدمات", p: "نقدم تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة والمناطق القريبة في القصيم." },
       { h: "الأسعار", p: "يتم الاتفاق على السعر قبل بدء العمل. إذا احتجنا قطعًا أو عملًا إضافيًا نطلب موافقتك أولًا." },
       { h: "الدفع", p: "يتم الدفع عند إنجاز العمل ما لم يُتفق على غير ذلك كتابيًا." },
       { h: "المواعيد", p: "نسعى للزيارة في نفس اليوم. يرجى إبلاغنا مبكرًا عند الإلغاء أو تغيير الموعد." },
@@ -46,7 +45,7 @@ const c = {
   },
 };
 
-function TermsPage() {
+export function TermsPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (

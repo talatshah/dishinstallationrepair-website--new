@@ -1,21 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { PageHero, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/about" }],
-    meta: [
-      { title: "About Us | Buraydah Satellite Dish Installation Services" },
-      { name: "description", content: "A local Buraydah team specialised in satellite dish installation and repair, based in At Taghirah." },
-      { property: "og:title", content: "About Buraydah Satellite Dish Installation Services" },
-      { property: "og:description", content: "Local, certified dish technicians serving all of Buraydah." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/about" },
-    ],
-  }),
+  head: () => aboutHead("en"),
   component: AboutPage,
 });
+
+export function aboutHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/about",
+    { title: "About Us | Buraydah Satellite Dish Installation Services", description: "A local Buraydah team for satellite dish installation, dish repair, signal alignment and CCTV cameras, based in At Taghirah. Open daily 8am-10pm." },
+    { title: "من نحن | فني دش وكاميرات مراقبة في بريدة", description: "فريق محلي في بريدة لتركيب وصيانة الدش والستلايت وضبط إشارة الدش وتركيب كاميرات مراقبة، مقرنا في التغيره. مفتوح يوميًا من 8 صباحًا حتى 10 مساءً." },
+  );
+}
 
 const c = {
   en: {
@@ -34,10 +33,10 @@ const c = {
   },
   ar: {
     k: "من نحن",
-    h: "متخصصون محليون في الأنتنات",
+    h: "فني دش وكاميرات مراقبة محلي في بريدة",
     s: "مقرنا في التغيره، بريدة — نخدم المنازل والشركات في كل المدينة.",
-    story: "خدمات تثبيت الأنتنات في بريدة نشاط محلي مكرّس لهدف واحد: إشارة تلفاز واضحة وموثوقة لكل منزل ومحل. فنيونا يثبتون ويعايرون ويصلحون الأنتنات يوميًا، ويعرفون أسطح ومباني وطقس بريدة جيدًا.",
-    story2: "نبقي الأمور بسيطة — أسعار صادقة قبل البدء، عمل مرتب، وضمان مكتوب. سواء أنتن واحد لمنزل أو نظام مركزي لعمارة، نعامل كل عمل بنفس الاهتمام.",
+    story: "نحن فريق محلي في بريدة متخصص في تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة. هدفنا إشارة تلفاز واضحة وموثوقة لكل منزل ومحل، وفنيونا يعرفون أسطح ومباني وطقس بريدة جيدًا.",
+    story2: "نبقي الأمور بسيطة — سعر واضح قبل البدء، عمل مرتب، وضمان مكتوب. سواء دش واحد لمنزل أو نظام مركزي لعمارة أو كاميرات مراقبة لمحل، نعامل كل عمل بنفس الاهتمام.",
     valH: "قيمنا",
     vals: [
       { t: "أسعار صادقة", d: "سعر واضح قبل البدء. بدون مفاجآت." },
@@ -48,7 +47,7 @@ const c = {
   },
 } as const;
 
-function AboutPage() {
+export function AboutPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (

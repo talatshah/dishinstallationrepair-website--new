@@ -1,42 +1,49 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionHead, PHONE, PHONE_TEL, WHATSAPP, useLang } from "@/components/site";
+import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/cctv-installation" }],
-    meta: [
-      {
-        title: "تركيب كاميرات المراقبة بريدة | CCTV Camera Installation Buraydah",
-      },
-      {
-        name: "description",
-        content:
-          "تركيب كاميرات المراقبة بريدة — CCTV camera installation for homes, villas and shops in Buraydah. Night vision, mobile viewing, warranty. Call +966 56 812 2512.",
-      },
-      {
-        name: "keywords",
-        content:
-          "تركيب كاميرات المراقبة بريدة, CCTV installation Buraydah, security cameras Buraydah, كاميرات مراقبة بريدة, DVR setup Buraydah",
-      },
-      { property: "og:title", content: "تركيب كاميرات المراقبة بريدة — CCTV Camera Installation" },
-      {
-        property: "og:description",
-        content:
-          "Indoor and outdoor security cameras, DVR/NVR setup and viewing on your phone — installed across Buraydah with a written warranty. Call +966 56 812 2512.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/cctv-installation" },
-    ],
-  }),
+  head: () => cctvHead("en"),
   component: CctvPage,
 });
+
+export function cctvHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/cctv-installation",
+    {
+      title: "CCTV Camera Installation in Buraydah | Security Cameras",
+      description:
+        "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing, with a written warranty. Call +966 56 812 2512.",
+      keywords:
+        "CCTV installation Buraydah, security camera installation Buraydah, CCTV technician Buraydah, DVR setup Buraydah",
+    },
+    {
+      title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة",
+      description:
+        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل، مع ضمان مكتوب. اتصل +966 56 812 2512.",
+      keywords:
+        "تركيب كاميرات مراقبة بريدة, فني كاميرات بريدة, كاميرات مراقبة بريدة, تركيب كاميرات بريدة",
+    },
+    serviceFaqScripts({
+      lang,
+      path: "/cctv-installation",
+      serviceName: lang === "ar" ? "تركيب كاميرات مراقبة في بريدة" : "CCTV camera installation in Buraydah",
+      serviceType: lang === "ar" ? "تركيب كاميرات مراقبة" : "CCTV camera installation",
+      description:
+        lang === "ar"
+          ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل وضمان مكتوب."
+          : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing and a written warranty.",
+      faqs: c[lang].faqs,
+    }),
+  );
+}
 
 const c = {
   en: {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
-    sub: "تركيب كاميرات المراقبة بريدة — keep an eye on your home, shop or warehouse from anywhere. Cameras installed, connected and configured on your phone, with a written warranty.",
+    sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone, with a written warranty.",
     intro:
       "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working before we leave, and back every installation with a written warranty.",
     incK: "What we install",
@@ -67,19 +74,21 @@ const c = {
       { q: "How many cameras do I need?", a: "It depends on the property. We visit, look at the layout and recommend the right number — no overselling." },
       { q: "How long do recordings stay?", a: "We set the storage so recordings keep for the period you want, typically 2 to 4 weeks." },
       { q: "Do the cameras work at night?", a: "Yes, we install infrared night-vision cameras that record clearly even in full darkness." },
+      { q: "When will I know the price?", a: "We confirm the price before installation begins, after checking how many cameras and how much cabling your property needs." },
     ],
     ctaH: "Protect your property today.",
     ctaP: "Call or WhatsApp us — we'll recommend the right setup and price it on the spot.",
     call: "Call now",
     whats: "WhatsApp",
     back: "All services",
+    other: "Satellite dish installation",
   },
   ar: {
     kicker: "كاميرات المراقبة",
-    h1: "تركيب كاميرات المراقبة بريدة",
-    sub: "تركيب كاميرات المراقبة بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبطها على الموبايل، مع ضمان مكتوب.",
+    h1: "تركيب كاميرات مراقبة بريدة",
+    sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل، مع ضمان مكتوب.",
     intro:
-      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة يركّب كاميرات داخلية وخارجية بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل — لتشاهد عقارك مباشرة من أي مكان. نظهر لك النظام يعمل قبل أن نغادر، وكل تركيب مغطى بضمان مكتوب.",
+      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر، وكل تركيب مغطى بضمان مكتوب.",
     incK: "ماذا نركب",
     incH: "كاميرا لكل زاوية تهمك.",
     inc: [
@@ -99,7 +108,7 @@ const c = {
       { t: "شرح وضمان", d: "نضبط المشاهدة على موبايلك ونسلمك ضمانًا مكتوبًا." },
     ],
     areaK: "مناطق الخدمة",
-    areaH: "تركيب كاميرات المراقبة في كل بريدة.",
+    areaH: "تركيب كاميرات مراقبة في كل أحياء بريدة.",
     areas: ["التغيره", "العمارة", "الريان", "النهضة", "الصفراء", "الإسكان", "الفايزية", "الخبيب", "الهلال", "منطقة القصيم"],
     faqK: "الأسئلة الشائعة",
     faqH: "أسئلة متكررة",
@@ -108,16 +117,18 @@ const c = {
       { q: "كم كاميرا أحتاج؟", a: "حسب العقار. نزور ونتفحص المكان ونقترح العدد المناسب — بدون مبالغة." },
       { q: "كم تبقى التسجيلات محفوظة؟", a: "نضبط التخزين بحيث تبقى التسجيلات للمدة التي تريدها، عادة من أسبوعين إلى 4 أسابيع." },
       { q: "هل تعمل الكاميرات ليلًا؟", a: "نعم، نركب كاميرات رؤية ليلية بالأشعة تحت الحمراء تسجل بوضوح حتى في الظلام الكامل." },
+      { q: "متى أعرف سعر تركيب الكاميرات؟", a: "نؤكد السعر قبل بدء التركيب، بعد معرفة عدد الكاميرات وطول التمديدات التي يحتاجها عقارك." },
     ],
-    ctaH: "أمّن عقارك اليوم.",
+    ctaH: "تحتاج فني كاميرات مراقبة في بريدة؟",
     ctaP: "اتصل أو راسلنا على واتساب — نقترح النظام المناسب ونعطيك السعر فورًا.",
     call: "اتصل الآن",
     whats: "واتساب",
     back: "كل الخدمات",
+    other: "تركيب وصيانة الدش",
   },
 } as const;
 
-function CctvPage() {
+export function CctvPage() {
   const { lang } = useLang();
   const t = c[lang];
   return (
@@ -192,11 +203,14 @@ function CctvPage() {
               {t.call}
               <span dir="ltr" className="font-body">{PHONE}</span>
             </a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20">
+            <a href={whatsappUrl(lang, "cctv")} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20">
               {t.whats}
             </a>
           </div>
-          <Link to="/services" className="mt-6 inline-block text-sm text-mint hover:underline">{t.back} →</Link>
+          <div>
+            <Link to={localizedPath("/services", lang) as never} className="mt-6 inline-block text-sm text-mint hover:underline">{t.back} →</Link>
+            <Link to={localizedPath("/dish-installation", lang) as never} className="mt-6 ms-5 inline-block text-sm text-mint hover:underline">{t.other} →</Link>
+          </div>
         </div>
       </section>
     </main>

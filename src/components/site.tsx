@@ -1,9 +1,36 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 
 export const PHONE = "+966 56 812 2512";
 export const PHONE_TEL = "tel:+966568122512";
 export const WHATSAPP = "https://wa.me/966568122512";
+
+/** WhatsApp link with a pre-filled message in the page language. */
+export function whatsappUrl(lang: Lang, service: "dish" | "cctv" | "general" = "general") {
+  const msg =
+    lang === "ar"
+      ? service === "cctv"
+        ? "السلام عليكم، أحتاج تركيب كاميرات مراقبة في بريدة"
+        : service === "dish"
+          ? "السلام عليكم، أحتاج فني دش في بريدة"
+          : "السلام عليكم، أحتاج فني دش في بريدة"
+      : service === "cctv"
+        ? "Hello, I need CCTV camera installation in Buraydah"
+        : service === "dish"
+          ? "Hello, I need a satellite dish technician in Buraydah"
+          : "Hello, I need a satellite dish technician in Buraydah";
+  return `${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+/**
+ * In-language URL for a path. Arabic is the default language: the root "/"
+ * redirects to "/ar/", the English homepage lives at "/en/", and other
+ * English pages keep their unprefixed paths.
+ */
+export function localizedPath(path: string, lang: Lang) {
+  if (path === "/") return lang === "ar" ? "/ar/" : "/en/";
+  return lang === "ar" ? `/ar${path}` : path;
+}
 export const EMAIL = "info@dishinstallationrepair.online";
 export const SITE_URL = "https://dishinstallationrepair.online";
 export const BIZ_NAME = "Buraydah Satellite Dish Installation Services";
@@ -49,8 +76,8 @@ const nav = {
     contactH: "Contact",
   },
   ar: {
-    brand: "أنتنات بريدة",
-    tag: "تثبيت وإصلاح الأنتنات",
+    brand: "فني دش بريدة",
+    tag: "تركيب وصيانة الدش والستلايت",
     langLabel: "EN",
     call: "اتصل الآن",
     links: [
@@ -69,8 +96,8 @@ const nav = {
       { to: "/refund-policy", l: "الاسترجاع والضمان" },
     ],
     hours: "مفتوح يوميًا، 8 صباحًا – 10 مساءً",
-    copy: "© 2026 خدمات تثبيت الأنتنات في بريدة. جميع الحقوق محفوظة.",
-    sticky: "تحتاج إصلاح الإشارة اليوم؟",
+    copy: "© 2026 فني تركيب دش بريدة. جميع الحقوق محفوظة.",
+    sticky: "تحتاج فني دش اليوم؟",
     whats: "واتساب",
     quick: "الصفحات",
     legalH: "قانوني",
@@ -79,14 +106,54 @@ const nav = {
 } as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en");
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  // Language comes from the URL: /ar/* is Arabic, everything else English.
+  // This keeps Arabic server-rendered for ad clicks and search engines.
+  const lang: Lang = pathname === "/ar" || pathname.startsWith("/ar/") ? "ar" : "en";
   const isAr = lang === "ar";
   const t = nav[lang];
+
+  const setLang = (next: Lang) => {
+    if (next === lang) return;
+    const bare = pathname.replace(/^\/(ar|en)(?=\/|$)/, "") || "/";
+    const to = localizedPath(bare, next);
+    // Preserve query params (utm_*, gclid) and hash across the language switch.
+    const search =
+      typeof window !== "undefined"
+        ? Object.fromEntries(new URLSearchParams(window.location.search))
+        : {};
+    navigate({
+      to: to as never,
+      search: search as never,
+      hash: typeof window !== "undefined" ? window.location.hash.slice(1) || undefined : undefined,
+    });
+  };
 
   useEffect(() => {
     document.documentElement.dir = isAr ? "rtl" : "ltr";
     document.documentElement.lang = lang;
   }, [isAr, lang]);
+
+  // Conversion click tracking: pushes call/WhatsApp clicks to dataLayer so a
+  // tag manager added later can pick them up. No tag IDs are loaded here.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]");
+      const href = a?.getAttribute("href") ?? "";
+      const event = href.startsWith("tel:")
+        ? "call_click"
+        : href.includes("wa.me/")
+          ? "whatsapp_click"
+          : null;
+      if (!event) return;
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      w.dataLayer = w.dataLayer ?? [];
+      w.dataLayer.push({ event, page_path: pathname, language: lang, link_url: href });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [pathname, lang]);
 
   return (
     <LangCtx.Provider value={{ lang, setLang }}>
@@ -97,7 +164,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       >
         <header className="sticky top-0 z-40 border-b border-primary-foreground/10 bg-ink/85 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-            <Link to="/" className="flex items-center gap-3">
+            <Link to={localizedPath("/", lang) as never} className="flex items-center gap-3">
               <div className="grid size-9 place-items-center rounded-lg bg-mint/15 ring-1 ring-mint/30">
                 <span className="font-display text-sm font-bold text-mint">B</span>
               </div>
@@ -110,7 +177,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {t.links.map((l) => (
                 <Link
                   key={l.to}
-                  to={l.to}
+                  to={localizedPath(l.to, lang) as never}
                   activeOptions={{ exact: true }}
                   className="rounded-full px-4 py-2 text-sm font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground"
                   activeProps={{ className: "bg-primary-foreground/10 text-mint" }}
@@ -138,7 +205,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             {t.links.map((l) => (
               <Link
                 key={l.to}
-                to={l.to}
+                to={localizedPath(l.to, lang) as never}
                 activeOptions={{ exact: true }}
                 className="shrink-0 rounded-full px-3 py-1.5 text-xs font-medium text-primary-foreground/70"
                 activeProps={{ className: "bg-primary-foreground/10 text-mint" }}
@@ -163,7 +230,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <ul className="mt-4 space-y-2 text-sm">
                 {t.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="text-primary-foreground/70 hover:text-mint">{l.l}</Link>
+                    <Link to={localizedPath(l.to, lang) as never} className="text-primary-foreground/70 hover:text-mint">{l.l}</Link>
                   </li>
                 ))}
               </ul>
@@ -173,7 +240,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <ul className="mt-4 space-y-2 text-sm">
                 {t.legal.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="text-primary-foreground/70 hover:text-mint">{l.l}</Link>
+                    <Link to={localizedPath(l.to, lang) as never} className="text-primary-foreground/70 hover:text-mint">{l.l}</Link>
                   </li>
                 ))}
               </ul>
@@ -213,7 +280,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 {t.call}
               </a>
               <a
-                href={WHATSAPP}
+                href={whatsappUrl(lang, pathname.includes("cctv") ? "cctv" : pathname.includes("dish") ? "dish" : "general")}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex flex-1 items-center justify-center rounded-full bg-primary-foreground/10 px-5 py-2.5 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 hover:bg-primary-foreground/20 sm:flex-none"

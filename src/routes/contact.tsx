@@ -1,28 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ADDRESS_AR, ADDRESS_EN, EMAIL, MAP_EMBED, PageHero, PHONE, PHONE_TEL, WHATSAPP, useLang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
+import { ADDRESS_AR, ADDRESS_EN, EMAIL, MAP_EMBED, PageHero, PHONE, PHONE_TEL, useLang, whatsappUrl, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/contact" }],
-    meta: [
-      { title: "Contact Us | Buraydah Satellite Dish Services | +966 56 812 2512" },
-      { name: "description", content: "Call or WhatsApp +966 56 812 2512. Visit us at 7279 Al Imarah, At Taghirah, Buraydah 52361. Open daily 8am–10pm." },
-      { property: "og:title", content: "Contact Buraydah Satellite Dish Installation Services" },
-      { property: "og:description", content: "Call or WhatsApp +966 56 812 2512 — open daily 8am to 10pm in Buraydah." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/contact" },
-    ],
-  }),
+  head: () => contactHead("en"),
   component: ContactPage,
 });
+
+export function contactHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/contact",
+    { title: "Contact Us | Buraydah Dish Technician | +966 56 812 2512", description: "Call or WhatsApp +966 56 812 2512 for dish installation, dish repair and CCTV cameras in Buraydah. 7279 Al Imarah, At Taghirah, Buraydah 52361. Open daily 8am-10pm." },
+    { title: "اتصل بنا | فني دش بريدة | +966 56 812 2512", description: "اتصل أو راسلنا واتساب على +966 56 812 2512 لتركيب وصيانة الدش وكاميرات المراقبة في بريدة. 7279 حي العمارة، التغيره، بريدة 52361. مفتوح يوميًا من 8 صباحًا حتى 10 مساءً." },
+  );
+}
 
 const c = {
   en: { k: "Contact", h: "Get in touch", s: "Call or WhatsApp us — we usually reply within minutes.", phone: "Phone", email: "Email", addr: "Address", hours: "Hours", hoursV: "Daily, 8am – 10pm", call: "Call now", wa: "WhatsApp", map: "Our location on Google Maps" },
   ar: { k: "اتصل بنا", h: "تواصل معنا", s: "اتصل أو راسلنا على واتساب — نرد عادة خلال دقائق.", phone: "الهاتف", email: "البريد الإلكتروني", addr: "العنوان", hours: "أوقات العمل", hoursV: "يوميًا، 8 صباحًا – 10 مساءً", call: "اتصل الآن", wa: "واتساب", map: "موقعنا على خرائط جوجل" },
 } as const;
 
-function ContactPage() {
+export function ContactPage() {
   const { lang } = useLang();
   const t = c[lang];
   const rows = [
@@ -46,7 +45,7 @@ function ContactPage() {
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={PHONE_TEL} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-ink2">{t.call}</a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="rounded-full bg-mint px-6 py-3 text-sm font-semibold text-ink hover:bg-primary-foreground">{t.wa}</a>
+            <a href={whatsappUrl(lang)} target="_blank" rel="noreferrer" className="rounded-full bg-mint px-6 py-3 text-sm font-semibold text-ink hover:bg-primary-foreground">{t.wa}</a>
           </div>
         </div>
         <div className="overflow-hidden rounded-2xl bg-card p-3 ring-1 ring-border">

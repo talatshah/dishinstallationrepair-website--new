@@ -1,49 +1,49 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useLang, SectionHead, PHONE, PHONE_TEL, WHATSAPP, MAP_EMBED } from "@/components/site";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { useLang, SectionHead, PHONE, PHONE_TEL, MAP_EMBED, localizedPath, whatsappUrl, type Lang } from "@/components/site";
+import { pageHead } from "@/lib/seo";
 
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://dishinstallationrepair.online/" }],
-    meta: [
-      {
-        title: "Buraydah Satellite Dish Installation & Repair | +966 56 812 2512",
-      },
-      {
-        name: "description",
-        content:
-          "Satellite dish and receiver installation, CCTV camera installation, alignment and repair across Buraydah. Same-day response, written warranty. Call +966 56 812 2512.",
-      },
-      {
-        name: "keywords",
-        content: "فني تركيب دش ورسيفر بريدة, تركيب كاميرات المراقبة بريدة, satellite dish installation Buraydah, CCTV camera installation Buraydah",
-      },
-      {
-        property: "og:title",
-        content: "Buraydah Satellite Dish Installation & Repair Services",
-      },
-      {
-        property: "og:description",
-        content:
-          "Crystal-clear signal, installed right the first time. Serving all of Buraydah with same-day response and a written warranty.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://dishinstallationrepair.online/" },
-    ],
-  }),
-  component: Index,
+  // Arabic is the default language: the root permanently redirects to /ar/.
+  // The English homepage remains reachable at /en/ (see routes/en/index.tsx),
+  // so there is no duplicate homepage content.
+  beforeLoad: () => {
+    throw redirect({ href: "/ar/", statusCode: 308 });
+  },
+  head: () => homeHead("ar"),
+  component: IndexPage,
 });
+
+export function homeHead(lang: Lang) {
+  return pageHead(
+    lang,
+    "/",
+    {
+      title: "Satellite Dish Installation & Repair in Buraydah | +966 56 812 2512",
+      description:
+        "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation in Buraydah. Same-day visits 8am-10pm, written warranty. Call +966 56 812 2512.",
+      keywords:
+        "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, CCTV installation Buraydah",
+    },
+    {
+      title: "فني دش بريدة | تركيب وصيانة الدش وكاميرات المراقبة",
+      description:
+        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر، وتركيب كاميرات مراقبة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً وضمان مكتوب. اتصل +966 56 812 2512.",
+      keywords:
+        "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة",
+    },
+  );
+}
 
 
 const slides = [
-  { src: hero1, en: "Technician aligning a satellite dish on a rooftop at dusk", ar: "فني يعاير هوائي فضائي على سطح منزل" },
-  { src: hero2, en: "Close-up of hands calibrating a satellite dish LNB", ar: "لقطة قريبة لمعايرة محول الأنتن" },
-  { src: hero3, en: "Rooftops covered with satellite dishes at golden hour", ar: "أسطح مملوءة بالأنتنات وقت الغروب" },
+  { src: hero1, en: "Technician aligning a satellite dish on a rooftop at dusk", ar: "فني دش يضبط إشارة الدش على سطح منزل" },
+  { src: hero2, en: "Close-up of hands calibrating a satellite dish LNB", ar: "لقطة قريبة لضبط محول الدش" },
+  { src: hero3, en: "Rooftops covered with satellite dishes at golden hour", ar: "أسطح مملوءة بأطباق الدش وقت الغروب" },
 ];
 
 
@@ -54,8 +54,8 @@ const copy = {
     langLabel: "عربي",
     callNow: "Call now",
     badge: "Signal locked · Buraydah",
-    h1: "Crystal-clear signal, installed right the first time.",
-    sub: "Professional satellite dish installation, alignment and repair across Buraydah — certified technicians, same-day response, and a written warranty on every job.",
+    h1: "Satellite dish installation & repair in Buraydah",
+    sub: "Crystal-clear signal, installed right the first time. Dish installation, signal alignment, receiver programming and CCTV cameras across Buraydah — same-day response and a written warranty on every job.",
     ctaCall: "Call",
     ctaWhats: "WhatsApp us",
     trust: [
@@ -92,13 +92,13 @@ const copy = {
     stickyWhats: "WhatsApp",
   },
   ar: {
-    brand: "أنتنات بريدة",
-    brandTag: "تثبيت وإصلاح الأنتنات",
+    brand: "فني دش بريدة",
+    brandTag: "تركيب وصيانة الدش",
     langLabel: "EN",
     callNow: "اتصل الآن",
     badge: "إشارة ثابتة · بريدة",
-    h1: "إشارة نقية، تُثبَّت صحيح من أول مرة.",
-    sub: "تثبيت ومعايرة وإصلاح الأنتنات في بريدة — فنيون معتمدون، استجابة في نفس اليوم، وضمان مكتوب على كل عمل.",
+    h1: "فني تركيب دش بريدة — إشارة نقية من أول مرة",
+    sub: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة — زيارة في نفس اليوم وضمان مكتوب على كل عمل.",
     ctaCall: "اتصل",
     ctaWhats: "راسلنا على واتساب",
     trust: [
@@ -109,12 +109,12 @@ const copy = {
     kicker: "خدماتنا",
     h2: "كل إشارة، نعتني بها من البداية للنهاية.",
     services: [
-      { t: "تثبيت الأنتنات", d: "تثبيت أنتن جديد مع التوصيل والمعايرة على أقوى إشارة." },
-      { t: "تجهيز التلفاز", d: "تجهيز المستقبلات وأجهزة التشفير وقوائم القنوات لك." },
-      { t: "الإصلاح", d: "إصلاح الأذرع والكابلات التالفة والمحولات في الموقع." },
-      { t: "المعايرة والضبط", d: "معايرة دقيقة لصورة ثابتة بدون تقطّع." },
-      { t: "تشخيص الإشارة", d: "نشخّص ضعف الإشارة أو فقدانها ونستعيدها بسرعة." },
-      { t: "الصيانة", d: "فحوصات دورية لتبقى إشارتك قوية طوال العام." },
+      { t: "تركيب دش", d: "تركيب دش جديد مع التوصيل وضبط الإشارة على أقوى قمر." },
+      { t: "برمجة الرسيفر", d: "برمجة الرسيفر وضبط قوائم القنوات والمفضلة لك." },
+      { t: "صيانة الدش", d: "إصلاح أذرع الدش والكابلات التالفة والمحولات في الموقع." },
+      { t: "ضبط إشارة الدش", d: "ضبط دقيق لإشارة الدش لصورة ثابتة بدون تقطّع." },
+      { t: "إصلاح ضعف الإشارة", d: "نشخّص ضعف إشارة الدش أو فقدانها ونستعيدها بسرعة." },
+      { t: "صيانة دورية", d: "فحوصات دورية لتبقى إشارة الدش قوية طوال العام." },
       { t: "كاميرات المراقبة", d: "تركيب كاميرات المراقبة وتشغيلها للمنازل والمحلات." },
     ],
     findKicker: "موقعنا",
@@ -127,8 +127,8 @@ const copy = {
     ],
     findCall: "اتصل الآن",
     findWhats: "واتساب",
-    mapTitle: "خدمات تثبيت الأنتنات في بريدة على خرائط جوجل",
-    footerBrand: "خدمات تثبيت الأنتنات الفضائية في بريدة",
+    mapTitle: "فني دش بريدة على خرائط جوجل",
+    footerBrand: "فني تركيب دش بريدة",
     footerCopy: "© 2026 · بريدة، السعودية",
     sticky: "تحتاج إصلاح الإشارة اليوم؟",
     stickyCall: "اتصل",
@@ -136,7 +136,7 @@ const copy = {
   },
 } as const;
 
-function Index() {
+export function IndexPage() {
   const { lang } = useLang();
   const [active, setActive] = useState(0);
   const t = copy[lang];
@@ -192,7 +192,7 @@ function Index() {
                 </span>
               </a>
               <a
-                href={WHATSAPP}
+                href={whatsappUrl(lang)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20"
@@ -327,7 +327,7 @@ function Index() {
         <SectionHead kicker={x.kwK} title={x.kwH} />
         <div className="mt-6 flex flex-wrap gap-2">
           {x.kws.map((k) => (
-            <Link key={k} to={k.includes("كاميرات") ? "/cctv-installation" : "/dish-installation"} dir="auto" className="rounded-full bg-card px-4 py-2 text-sm text-muted-foreground ring-1 ring-border hover:text-teal">{k}</Link>
+            <Link key={k} to={localizedPath(k.toLowerCase().includes("cctv") || k.includes("كاميرات") ? "/cctv-installation" : "/dish-installation", lang) as never} dir="auto" className="rounded-full bg-card px-4 py-2 text-sm text-muted-foreground ring-1 ring-border hover:text-teal">{k}</Link>
           ))}
         </div>
       </section>
@@ -365,7 +365,7 @@ function Index() {
                 {t.findCall}
               </a>
               <a
-                href={WHATSAPP}
+                href={whatsappUrl(lang)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground"
@@ -417,7 +417,7 @@ const extra = {
     areas: ["At Taghirah", "Al Imarah", "Al Rayyan", "Al Nahdah", "Al Safra", "Al Iskan", "Al Fayziyah", "Al Khubaib", "Al Hilal", "Qassim region"],
     kwK: "Popular searches",
     kwH: "How people find us in Buraydah.",
-    kws: ["فني تركيب دش ورسيفر بريدة", "تركيب كاميرات المراقبة بريدة", "Dish installation Buraydah", "Receiver setup Buraydah"],
+    kws: ["Dish installation Buraydah", "Dish repair Buraydah", "Receiver setup Buraydah", "CCTV installation Buraydah"],
     faqK: "FAQ",
     faqH: "Common questions",
     faqs: [
@@ -425,12 +425,13 @@ const extra = {
       { q: "Do you give a warranty?", a: "Yes, every installation and repair comes with a written warranty." },
       { q: "Which satellites do you set up?", a: "We align dishes for Arabsat, Nilesat, Hotbird and other popular satellites." },
       { q: "What are your working hours?", a: "We are open daily from 8am to 10pm." },
+      { q: "How much will it cost?", a: "We confirm the exact price before any work starts, so there are no surprises." },
     ],
   },
   ar: {
     whyK: "لماذا نحن",
     whyH: "فنيون محليون يعتنون بسطح منزلك كأنه منزلهم.",
-    whyP: "فريق من بريدة متخصص فقط في الأنتنات. سعر واضح قبل البدء، توصيلات مرتبة، وضمان مكتوب على كل عمل.",
+    whyP: "فريق من بريدة متخصص في تركيب وصيانة الدش والستلايت وكاميرات المراقبة. سعر واضح قبل البدء، توصيلات مرتبة، وضمان مكتوب على كل عمل.",
     stats: [
       { n: "8–10", l: "مفتوح يوميًا" },
       { n: "نفس اليوم", l: "زيارات في كل بريدة" },
@@ -450,7 +451,7 @@ const extra = {
     areas: ["التغيره", "العمارة", "الريان", "النهضة", "الصفراء", "الإسكان", "الفايزية", "الخبيب", "الهلال", "منطقة القصيم"],
     kwK: "الأكثر بحثًا",
     kwH: "كيف يجدك الناس في بريدة.",
-    kws: ["فني تركيب دش ورسيفر بريدة", "تركيب كاميرات المراقبة بريدة", "تثبيت الأنتنات بريدة", "تجهيز الرسيفر بريدة"],
+    kws: ["فني دش بريدة", "تركيب دش بريدة", "صيانة دش بريدة", "ضبط إشارة الدش", "برمجة رسيفر بريدة", "تركيب كاميرات مراقبة بريدة"],
     faqK: "الأسئلة الشائعة",
     faqH: "أسئلة متكررة",
     faqs: [
@@ -458,6 +459,7 @@ const extra = {
       { q: "هل يوجد ضمان؟", a: "نعم، كل تثبيت وإصلاح يأتي مع ضمان مكتوب." },
       { q: "ما الأقمار التي تضبطونها؟", a: "نضبط عربسات ونايلسات وهوتبيرد وغيرها." },
       { q: "ما أوقات العمل؟", a: "مفتوح يوميًا من 8 صباحًا حتى 10 مساءً." },
+      { q: "كم سعر الخدمة؟", a: "نؤكد السعر بالضبط قبل بدء أي عمل، حتى لا تكون هناك مفاجآت." },
     ],
   },
 } as const;
