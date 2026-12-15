@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ServiceHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { ServiceHero, CtaStrip, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/dish-installation")({
@@ -46,7 +46,9 @@ const c = {
   en: {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
-    sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah — same-day visits, price confirmed before work.",
+    sub: "Weak signal or a picture that keeps freezing? We fix it today in Buraydah — dish installation, repair, signal alignment and receiver programming, with the price confirmed before we start.",
+    urgency: "We reply fast on calls and WhatsApp — send a photo of the problem and get the price before the visit.",
+    midCta: "Signal still weak? Get it fixed today in Buraydah.",
     heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
       "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, and keep cabling tidy.",
@@ -119,7 +121,9 @@ const c = {
   ar: {
     kicker: "تركيب دش وستلايت",
     h1: "فني دش بريدة — تركيب وصيانة الدش",
-    sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم والسعر مؤكد قبل العمل.",
+    sub: "إشارة ضعيفة أو صورة تتقطع؟ نصلحها اليوم في بريدة — تركيب وصيانة الدش وضبط الإشارة وبرمجة الرسيفر، والسعر مؤكد قبل البدء.",
+    urgency: "نرد بسرعة على المكالمات ورسائل الواتساب — أرسل صورة المشكلة على الواتساب ونعطيك السعر قبل الزيارة.",
+    midCta: "الإشارة ما زالت ضعيفة؟ أصلحها اليوم في بريدة.",
     heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
       "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب ونظيف.",
@@ -207,6 +211,7 @@ export function DishPage() {
         whatsLabel={t.whats}
         whatsHref={whatsappUrl(lang, "dish")}
         trust={t.heroTrust}
+        urgency={t.urgency}
       />
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
@@ -253,6 +258,8 @@ export function DishPage() {
           ))}
         </div>
       </section>
+
+      <CtaStrip title={t.midCta} callLabel={t.call} whatsLabel={t.whats} whatsHref={whatsappUrl(lang, "dish")} />
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.whyK} title={t.whyH} />

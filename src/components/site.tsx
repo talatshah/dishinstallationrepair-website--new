@@ -320,6 +320,7 @@ export function ServiceHero({
   whatsLabel,
   whatsHref,
   trust,
+  urgency,
 }: {
   kicker: string;
   title: string;
@@ -331,6 +332,7 @@ export function ServiceHero({
   whatsLabel: string;
   whatsHref: string;
   trust: readonly string[];
+  urgency?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-ink text-primary-foreground">
@@ -367,6 +369,9 @@ export function ServiceHero({
               {whatsLabel}
             </a>
           </div>
+          {urgency ? (
+            <p className="mt-4 animate-fade text-sm font-semibold text-mint [animation-delay:300ms]">{urgency}</p>
+          ) : null}
           <ul className="mt-8 flex animate-fade flex-wrap gap-2 [animation-delay:360ms]">
             {trust.map((item) => (
               <li
@@ -395,6 +400,35 @@ export function ServiceHero({
             {caption}
           </figcaption>
         </figure>
+      </div>
+    </section>
+  );
+}
+
+export function CtaStrip({
+  title,
+  callLabel,
+  whatsLabel,
+  whatsHref,
+}: {
+  title: string;
+  callLabel: string;
+  whatsLabel: string;
+  whatsHref: string;
+}) {
+  return (
+    <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+      <div className="flex flex-col items-start gap-5 rounded-2xl bg-ink px-6 py-8 text-primary-foreground sm:px-10 lg:flex-row lg:items-center lg:justify-between">
+        <h2 className="max-w-xl font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl">{title}</h2>
+        <div className="flex flex-col gap-3 self-stretch sm:flex-row sm:self-auto">
+          <a href={PHONE_TEL} className="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:py-3">
+            {callLabel}
+            <span dir="ltr" className="font-body">{PHONE}</span>
+          </a>
+          <a href={whatsHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full bg-primary-foreground/10 px-6 py-3.5 text-sm font-semibold ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20 sm:py-3">
+            {whatsLabel}
+          </a>
+        </div>
       </div>
     </section>
   );
