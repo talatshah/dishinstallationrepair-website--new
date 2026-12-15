@@ -19,7 +19,7 @@ export function homeHead(lang: Lang) {
     {
       title: "Satellite Dish Installation & Repair in Buraydah | +966 56 812 2512",
       description:
-        "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation in Buraydah. Same-day visits 8am-10pm, written warranty. Call +966 56 812 2512.",
+        "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation in Buraydah. Same-day visits 8am-10pm. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, CCTV installation Buraydah",
       image: "/images/dish-installation-buraydah.svg",
@@ -27,7 +27,7 @@ export function homeHead(lang: Lang) {
     {
       title: "فني دش بريدة | تركيب وصيانة الدش وكاميرات المراقبة",
       description:
-        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر، وتركيب كاميرات مراقبة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً وضمان مكتوب. اتصل +966 56 812 2512.",
+        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر، وتركيب كاميرات مراقبة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة",
       image: "/images/dish-installation-buraydah.svg",
@@ -51,12 +51,12 @@ const copy = {
     callNow: "Call now",
     badge: "Signal locked · Buraydah",
     h1: "Satellite dish installation & repair in Buraydah",
-    sub: "Crystal-clear signal, installed right the first time. Dish installation, signal alignment, receiver programming and CCTV cameras across Buraydah — same-day response and a written warranty on every job.",
+    sub: "Crystal-clear signal, installed right the first time. Dish installation, signal alignment, receiver programming and CCTV cameras across Buraydah — same-day response.",
     ctaCall: "Call",
     ctaWhats: "WhatsApp us",
     trust: [
       { t: "Same-day response", d: "We arrive fast" },
-      { t: "Written warranty", d: "On every install" },
+      { t: "Careful installation", d: "Clean, tested work" },
       { t: "Certified technicians", d: "Trained & insured" },
     ],
     kicker: "What we do",
@@ -94,12 +94,12 @@ const copy = {
     callNow: "اتصل الآن",
     badge: "إشارة ثابتة · بريدة",
     h1: "فني تركيب دش بريدة — إشارة نقية من أول مرة",
-    sub: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة — زيارة في نفس اليوم وضمان مكتوب على كل عمل.",
+    sub: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة — زيارة في نفس اليوم.",
     ctaCall: "اتصل",
     ctaWhats: "راسلنا على واتساب",
     trust: [
       { t: "استجابة في نفس اليوم", d: "نصل إليك بسرعة" },
-      { t: "ضمان مكتوب", d: "على كل تثبيت" },
+      { t: "تركيب متقن", d: "عمل نظيف ومفحوص" },
       { t: "فنيون معتمدون", d: "مدربون ومؤمنون" },
     ],
     kicker: "خدماتنا",
@@ -398,11 +398,11 @@ const extra = {
   en: {
     whyK: "Why choose us",
     whyH: "Local technicians who treat your roof like their own.",
-    whyP: "We are a Buraydah-based team focused only on satellite dishes. Clear pricing before we start, tidy cabling, and a written warranty on every job.",
+    whyP: "We are a Buraydah-based team focused only on satellite dishes. Clear pricing before we start, tidy cabling.",
     stats: [
       { n: "8am–10pm", l: "Open every day" },
       { n: "Same day", l: "Visits across Buraydah" },
-      { n: "100%", l: "Written warranty" },
+      { n: "100%", l: "Quality checks" },
       { n: "EN / AR", l: "We speak your language" },
     ],
     procK: "How it works",
@@ -411,7 +411,7 @@ const extra = {
       { t: "Call or WhatsApp", d: "Tell us the problem and your location in Buraydah." },
       { t: "Fixed quote", d: "We share a clear price before any work starts." },
       { t: "On-site visit", d: "Our technician installs, repairs or aligns your dish." },
-      { t: "Test & warranty", d: "We test every channel and give you a written warranty." },
+      { t: "Final testing", d: "We test every channel before completing the job." },
     ],
     areaK: "Service areas",
     areaH: "Serving homes, villas and shops across Buraydah.",
@@ -423,7 +423,7 @@ const extra = {
     faqH: "Common questions",
     faqs: [
       { q: "How fast can you come?", a: "In most cases we visit the same day anywhere in Buraydah." },
-      { q: "Do you give a warranty?", a: "Yes, every installation and repair comes with a written warranty." },
+      { q: "Do you test the installation?", a: "Yes, we test every channel before completing the job." },
       { q: "Which satellites do you set up?", a: "We align dishes for Arabsat, Nilesat, Hotbird and other popular satellites." },
       { q: "What are your working hours?", a: "We are open daily from 8am to 10pm." },
       { q: "How much will it cost?", a: "We confirm the exact price before any work starts, so there are no surprises." },
@@ -432,11 +432,11 @@ const extra = {
   ar: {
     whyK: "لماذا نحن",
     whyH: "فنيون محليون يعتنون بسطح منزلك كأنه منزلهم.",
-    whyP: "فريق من بريدة متخصص في تركيب وصيانة الدش والستلايت وكاميرات المراقبة. سعر واضح قبل البدء، توصيلات مرتبة، وضمان مكتوب على كل عمل.",
+    whyP: "فريق من بريدة متخصص في تركيب وصيانة الدش والستلايت وكاميرات المراقبة. سعر واضح قبل البدء وتوصيلات مرتبة.",
     stats: [
       { n: "8–10", l: "مفتوح يوميًا" },
       { n: "نفس اليوم", l: "زيارات في كل بريدة" },
-      { n: "100%", l: "ضمان مكتوب" },
+      { n: "100%", l: "فحص الجودة" },
       { n: "EN / AR", l: "نتحدث لغتك" },
     ],
     procK: "كيف نعمل",
@@ -445,7 +445,7 @@ const extra = {
       { t: "اتصل أو واتساب", d: "أخبرنا بالمشكلة وموقعك في بريدة." },
       { t: "سعر ثابت", d: "نعطيك سعرًا واضحًا قبل بدء العمل." },
       { t: "زيارة ميدانية", d: "يقوم الفني بالتثبيت أو الإصلاح أو المعايرة." },
-      { t: "فحص وضمان", d: "نفحص كل القنوات ونعطيك ضمانًا مكتوبًا." },
+      { t: "الفحص النهائي", d: "نفحص جميع القنوات قبل إتمام العمل." },
     ],
     areaK: "مناطق الخدمة",
     areaH: "نخدم المنازل والفلل والمحلات في كل بريدة.",
@@ -457,7 +457,7 @@ const extra = {
     faqH: "أسئلة متكررة",
     faqs: [
       { q: "متى يمكنكم الحضور؟", a: "غالبًا نزورك في نفس اليوم في أي مكان في بريدة." },
-      { q: "هل يوجد ضمان؟", a: "نعم، كل تثبيت وإصلاح يأتي مع ضمان مكتوب." },
+      { q: "هل تفحصون التركيب؟", a: "نعم، نفحص جميع القنوات قبل إتمام العمل." },
       { q: "ما الأقمار التي تضبطونها؟", a: "نضبط عربسات ونايلسات وهوتبيرد وغيرها." },
       { q: "ما أوقات العمل؟", a: "مفتوح يوميًا من 8 صباحًا حتى 10 مساءً." },
       { q: "كم سعر الخدمة؟", a: "نؤكد السعر بالضبط قبل بدء أي عمل، حتى لا تكون هناك مفاجآت." },
