@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ContactPage, contactHead } from "../contact";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Arabic version of /contact — same component and design,
-// Arabic copy and meta come from the language in the URL.
+// Legacy language-prefixed URL: permanently redirect to the clean Arabic
+// URL, preserving query params (utm_*, gclid) and hash.
 export const Route = createFileRoute("/ar/contact")({
-  head: () => contactHead("ar"),
-  component: ContactPage,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      href: "/contact" + (location.searchStr ?? "") + (location.hash ? `#${location.hash}` : ""),
+      statusCode: 308,
+    });
+  },
 });

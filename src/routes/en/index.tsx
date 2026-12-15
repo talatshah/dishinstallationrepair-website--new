@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { IndexPage, homeHead } from "../index";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// English homepage. The root "/" redirects to the Arabic homepage "/ar/";
-// this route keeps English reachable and is the toggle counterpart of /ar/.
+// Legacy language-prefixed URL: permanently redirect to the clean Arabic
+// URL, preserving query params (utm_*, gclid) and hash.
 export const Route = createFileRoute("/en/")({
-  head: () => homeHead("en"),
-  component: IndexPage,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      href: "/" + (location.searchStr ?? "") + (location.hash ? `#${location.hash}` : ""),
+      statusCode: 308,
+    });
+  },
 });

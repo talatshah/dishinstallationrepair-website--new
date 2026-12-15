@@ -3,7 +3,7 @@ import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsa
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/dish-installation")({
-  head: () => dishHead("en"),
+  head: () => dishHead("ar"),
   component: DishPage,
 });
 

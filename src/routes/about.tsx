@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/seo";
 import { PageHero, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => aboutHead("en"),
+  head: () => aboutHead("ar"),
   component: AboutPage,
 });
 

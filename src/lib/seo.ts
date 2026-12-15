@@ -5,9 +5,10 @@ const BASE = "https://dishinstallationrepair.online";
 export type PageMeta = { title: string; description: string; keywords?: string; image?: string };
 
 /**
- * Per-language head tags: pure-language title/description, canonical for the
- * current URL, hreflang alternates for the EN/AR pair and og:locale.
- * `path` is the English path ("/" for home); the Arabic twin lives under /ar.
+ * Head tags for the clean Arabic URL: Arabic title/description, canonical
+ * on the clean path (no /ar or /en prefix) and og:locale ar_SA. Arabic is
+ * the only indexed language; English is a client-side toggle on the same
+ * URL, so there are no per-language hreflang alternates.
  */
 export function pageHead(
   lang: Lang,
@@ -16,16 +17,15 @@ export function pageHead(
   ar: PageMeta,
   scripts?: { type: string; children: string }[],
 ) {
-  const m = lang === "ar" ? ar : en;
-  const enUrl = path === "/" ? `${BASE}/en/` : `${BASE}${path}`;
-  const arUrl = path === "/" ? `${BASE}/ar/` : `${BASE}/ar${path}`;
-  const url = lang === "ar" ? arUrl : enUrl;
+  void lang;
+  void en;
+  const m = ar;
+  const url = path === "/" ? `${BASE}/` : `${BASE}${path}`;
   return {
     links: [
       { rel: "canonical", href: url },
-      { rel: "alternate", hrefLang: "en", href: enUrl },
-      { rel: "alternate", hrefLang: "ar", href: arUrl },
-      { rel: "alternate", hrefLang: "x-default", href: arUrl },
+      { rel: "alternate", hrefLang: "ar", href: url },
+      { rel: "alternate", hrefLang: "x-default", href: url },
     ],
     meta: [
       { title: m.title },
@@ -34,8 +34,7 @@ export function pageHead(
       { property: "og:title", content: m.title },
       { property: "og:description", content: m.description },
       { property: "og:type", content: "website" },
-      { property: "og:locale", content: lang === "ar" ? "ar_SA" : "en_SA" },
-      { property: "og:locale:alternate", content: lang === "ar" ? "en_SA" : "ar_SA" },
+      { property: "og:locale", content: "ar_SA" },
       { name: "twitter:card", content: "summary_large_image" },
       ...(m.image
         ? [
@@ -59,8 +58,8 @@ export function serviceFaqScripts(opts: {
   image?: string;
   faqs: readonly { q: string; a: string }[];
 }) {
-  const url =
-    opts.lang === "ar" ? `${BASE}/ar${opts.path}` : `${BASE}${opts.path}`;
+  void opts.lang;
+  const url = opts.path === "/" ? `${BASE}/` : `${BASE}${opts.path}`;
   return [
     {
       type: "application/ld+json",
@@ -72,7 +71,7 @@ export function serviceFaqScripts(opts: {
         description: opts.description,
         url,
         ...(opts.image ? { image: opts.image.startsWith("http") ? opts.image : `${BASE}${opts.image}` } : {}),
-        inLanguage: opts.lang === "ar" ? "ar-SA" : "en-SA",
+        inLanguage: "ar-SA",
         areaServed: { "@type": "City", name: "Buraydah" },
         provider: {
           "@type": "LocalBusiness",
@@ -96,7 +95,7 @@ export function serviceFaqScripts(opts: {
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        inLanguage: opts.lang === "ar" ? "ar-SA" : "en-SA",
+        inLanguage: "ar-SA",
         mainEntity: opts.faqs.map((f) => ({
           "@type": "Question",
           name: f.q,

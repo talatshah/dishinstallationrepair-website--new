@@ -3,7 +3,7 @@ import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsa
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
-  head: () => cctvHead("en"),
+  head: () => cctvHead("ar"),
   component: CctvPage,
 });
 

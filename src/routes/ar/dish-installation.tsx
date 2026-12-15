@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { DishPage, dishHead } from "../dish-installation";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Arabic version of /dish-installation — same component and design,
-// Arabic copy and meta come from the language in the URL.
+// Legacy language-prefixed URL: permanently redirect to the clean Arabic
+// URL, preserving query params (utm_*, gclid) and hash.
 export const Route = createFileRoute("/ar/dish-installation")({
-  head: () => dishHead("ar"),
-  component: DishPage,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      href: "/dish-installation" + (location.searchStr ?? "") + (location.hash ? `#${location.hash}` : ""),
+      statusCode: 308,
+    });
+  },
 });

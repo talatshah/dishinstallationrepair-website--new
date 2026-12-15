@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { TermsPage, termsHead } from "../terms";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Arabic version of /terms — same component and design,
-// Arabic copy and meta come from the language in the URL.
+// Legacy language-prefixed URL: permanently redirect to the clean Arabic
+// URL, preserving query params (utm_*, gclid) and hash.
 export const Route = createFileRoute("/ar/terms")({
-  head: () => termsHead("ar"),
-  component: TermsPage,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      href: "/terms" + (location.searchStr ?? "") + (location.hash ? `#${location.hash}` : ""),
+      statusCode: 308,
+    });
+  },
 });

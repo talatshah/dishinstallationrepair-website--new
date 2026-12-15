@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, type ReactNode } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 
 export const PHONE = "+966 56 812 2512";
 export const PHONE_TEL = "tel:+966568122512";
@@ -23,13 +23,12 @@ export function whatsappUrl(lang: Lang, service: "dish" | "cctv" | "general" = "
 }
 
 /**
- * In-language URL for a path. Arabic is the default language: the root "/"
- * redirects to "/ar/", the English homepage lives at "/en/", and other
- * English pages keep their unprefixed paths.
+ * Clean URLs with no language prefix: Arabic is served at the clean path
+ * (/, /dish-installation, ...) and English is a client-side toggle on the
+ * same URL, so links never carry /ar or /en.
  */
-export function localizedPath(path: string, lang: Lang) {
-  if (path === "/") return lang === "ar" ? "/ar/" : "/en/";
-  return lang === "ar" ? `/ar${path}` : path;
+export function localizedPath(path: string, _lang?: Lang) {
+  return path;
 }
 export const EMAIL = "info@dishinstallationrepair.online";
 export const SITE_URL = "https://dishinstallationrepair.online";
@@ -41,7 +40,7 @@ export const MAP_EMBED =
 
 export type Lang = "en" | "ar";
 const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
-  lang: "en",
+  lang: "ar",
   setLang: () => {},
 });
 export const useLang = () => useContext(LangCtx);
@@ -107,27 +106,25 @@ const nav = {
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const navigate = useNavigate();
-  // Language comes from the URL: /ar/* is Arabic, everything else English.
-  // This keeps Arabic server-rendered for ad clicks and search engines.
-  const lang: Lang = pathname === "/ar" || pathname.startsWith("/ar/") ? "ar" : "en";
+  // Arabic is the default and server-rendered language at clean URLs.
+  // English is a client-side toggle on the same URL, persisted in
+  // localStorage so navigation keeps the chosen language; crawlers and
+  // first visits (including ad clicks) always get Arabic.
+  const [lang, setLangState] = useState<Lang>("ar");
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("lang");
+      if (saved === "en" || saved === "ar") setLangState(saved);
+    } catch {}
+  }, []);
   const isAr = lang === "ar";
   const t = nav[lang];
 
   const setLang = (next: Lang) => {
-    if (next === lang) return;
-    const bare = pathname.replace(/^\/(ar|en)(?=\/|$)/, "") || "/";
-    const to = localizedPath(bare, next);
-    // Preserve query params (utm_*, gclid) and hash across the language switch.
-    const search =
-      typeof window !== "undefined"
-        ? Object.fromEntries(new URLSearchParams(window.location.search))
-        : {};
-    navigate({
-      to: to as never,
-      search: search as never,
-      hash: typeof window !== "undefined" ? window.location.hash.slice(1) || undefined : undefined,
-    });
+    setLangState(next);
+    try {
+      window.localStorage.setItem("lang", next);
+    } catch {}
   };
 
   useEffect(() => {

@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { DisclaimerPage, disclaimerHead } from "../disclaimer";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Arabic version of /disclaimer — same component and design,
-// Arabic copy and meta come from the language in the URL.
+// Legacy language-prefixed URL: permanently redirect to the clean Arabic
+// URL, preserving query params (utm_*, gclid) and hash.
 export const Route = createFileRoute("/ar/disclaimer")({
-  head: () => disclaimerHead("ar"),
-  component: DisclaimerPage,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      href: "/disclaimer" + (location.searchStr ?? "") + (location.hash ? `#${location.hash}` : ""),
+      statusCode: 308,
+    });
+  },
 });
