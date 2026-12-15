@@ -14,7 +14,7 @@ export function dishHead(lang: Lang) {
     {
       title: "Satellite Dish Installation & Repair in Buraydah | Dish Technician",
       description:
-        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits, price confirmed before work, written warranty. Call +966 56 812 2512.",
+        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits, price confirmed before work. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, signal alignment Buraydah",
       image: "/images/dish-installation-buraydah.svg",
@@ -22,7 +22,7 @@ export function dishHead(lang: Lang) {
     {
       title: "فني دش بريدة | تركيب وصيانة الدش والستلايت وضبط الإشارة",
       description:
-        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً، سعر واضح قبل العمل وضمان مكتوب. اتصل +966 56 812 2512.",
+        "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً، سعر واضح قبل العمل. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب ستلايت بريدة",
       image: "/images/dish-installation-buraydah.svg",
@@ -34,8 +34,8 @@ export function dishHead(lang: Lang) {
       serviceType: lang === "ar" ? "تركيب دش وستلايت" : "Satellite dish installation",
       description:
         lang === "ar"
-          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم وضمان مكتوب."
-          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits and a written warranty.",
+          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم."
+          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits.",
       image: "/images/dish-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
@@ -46,9 +46,9 @@ const c = {
   en: {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
-    sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah, with a written warranty on every job.",
+    sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah.",
     intro:
-      "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, keep cabling tidy, and give you a written warranty.",
+      "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, keep cabling tidy.",
     incK: "What's included",
     incH: "Everything a proper dish job needs.",
     inc: [
@@ -65,7 +65,7 @@ const c = {
       { t: "Call or WhatsApp", d: "Tell us your dish problem and your district in Buraydah." },
       { t: "Fixed quote", d: "You get a clear price before any work begins." },
       { t: "Same-day visit", d: "Our technician installs, wires and aligns your dish." },
-      { t: "Test & warranty", d: "We test every channel together and hand you a written warranty." },
+      { t: "Final testing", d: "We test every channel together before completing the job." },
     ],
     areaK: "Areas we cover",
     areaH: "Dish installation across all of Buraydah.",
@@ -105,7 +105,7 @@ const c = {
     why: [
       { t: "Same-day visits", d: "Call between 8am and 10pm, every day, and in most of Buraydah we reach you the same day." },
       { t: "Price confirmed first", d: "You know the exact price before work begins — no hidden extras afterwards." },
-      { t: "Written warranty", d: "Every installation and repair is covered by a written warranty." },
+      { t: "Careful installation", d: "Every installation and repair is checked before completion." },
       { t: "One call for dish & CCTV", d: "Dish, receiver and CCTV camera work from the same local team — call +966 56 812 2512." },
     ],
     ctaH: "Need a dish technician in Buraydah today?",
@@ -118,9 +118,9 @@ const c = {
   ar: {
     kicker: "تركيب دش وستلايت",
     h1: "فني دش بريدة — تركيب وصيانة الدش",
-    sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم وضمان مكتوب على كل عمل.",
+    sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم.",
     intro:
-      "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب وضمان مكتوب.",
+      "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب.",
     incK: "ماذا يشمل العمل",
     incH: "كل ما تحتاجه خدمة الدش والستلايت.",
     inc: [
@@ -137,7 +137,7 @@ const c = {
       { t: "اتصل أو واتساب", d: "أخبرنا بمشكلة الدش وحيك في بريدة." },
       { t: "سعر ثابت", d: "تحصل على سعر واضح قبل بدء أي عمل." },
       { t: "زيارة في نفس اليوم", d: "يقوم فني الدش بالتركيب والتوصيل وضبط الإشارة." },
-      { t: "فحص وضمان", d: "نفحص كل القنوات معك ونسلمك ضمانًا مكتوبًا." },
+      { t: "الفحص النهائي", d: "نفحص كل القنوات معك قبل إتمام العمل." },
     ],
     areaK: "مناطق الخدمة",
     areaH: "تركيب وصيانة الدش في كل أحياء بريدة.",
@@ -177,7 +177,7 @@ const c = {
     why: [
       { t: "زيارة في نفس اليوم", d: "اتصل من 8 صباحًا حتى 10 مساءً كل يوم، وفي معظم أحياء بريدة نصلك في نفس اليوم." },
       { t: "السعر مؤكد قبل العمل", d: "تعرف السعر بالضبط قبل أن نبدأ — بدون أي مبالغ خفية بعد ذلك." },
-      { t: "ضمان مكتوب", d: "كل تركيب وصيانة مغطى بضمان مكتوب." },
+      { t: "تركيب متقن", d: "نفحص التركيب والصيانة قبل إتمام العمل." },
       { t: "دش وكاميرات من فريق واحد", d: "تركيب الدش والرسيفر وكاميرات المراقبة من نفس الفريق المحلي — اتصل +966 56 812 2512." },
     ],
     ctaH: "تحتاج فني دش في بريدة اليوم؟",
@@ -223,7 +223,7 @@ export function DishPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8">
           <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">01</span><div><p className="text-sm font-semibold">{lang === "ar" ? "زيارة في نفس اليوم" : "Same-day visits"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "في معظم أحياء بريدة" : "Across most of Buraydah"}</p></div></div>
           <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">02</span><div><p className="text-sm font-semibold">{lang === "ar" ? "سعر واضح قبل العمل" : "Clear price first"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "بدون مبالغ خفية" : "No hidden extras"}</p></div></div>
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "ضمان مكتوب" : "Written warranty"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "فحص نهائي" : "Final testing"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
         </div>
       </section>
 
