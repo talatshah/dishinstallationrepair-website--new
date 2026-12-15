@@ -18,7 +18,7 @@ export function whatsappUrl(lang: Lang, service: "dish" | "cctv" | "general" = "
         ? "Hello, I need CCTV camera installation in Buraydah"
         : service === "dish"
           ? "Hello, I need a satellite dish technician in Buraydah"
-          : "Hello, I need a satellite dish technician in Buraydah";
+          : "Hello, I need satellite dish or CCTV camera services in Buraydah";
   return `${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -32,7 +32,7 @@ export function localizedPath(path: string, _lang?: Lang) {
 }
 export const EMAIL = "info@dishinstallationrepair.online";
 export const SITE_URL = "https://dishinstallationrepair.online";
-export const BIZ_NAME = "Buraydah Satellite Dish Installation Services";
+export const BIZ_NAME = "Buraydah Satellite | Dish & CCTV Installation Services";
 export const ADDRESS_EN = "7279 Al Imarah, At Taghirah, Buraydah 52361, Saudi Arabia";
 export const ADDRESS_AR = "7279 حي العمارة، التغيره، بريدة 52361، المملكة العربية السعودية";
 export const MAP_EMBED =
@@ -48,7 +48,7 @@ export const useLang = () => useContext(LangCtx);
 const nav = {
   en: {
     brand: "Buraydah Satellite",
-    tag: "Dish Installation & Repair",
+    tag: "Dish & CCTV Installation",
     langLabel: "عربي",
     call: "Call now",
     links: [
@@ -67,8 +67,8 @@ const nav = {
       { to: "/refund-policy", l: "Refund & Warranty" },
     ],
     hours: "Open daily, 8am – 10pm",
-    copy: "© 2026 Buraydah Satellite Dish Installation Services. All rights reserved.",
-    sticky: "Need a signal fix today?",
+    copy: "© 2026 Buraydah Satellite — Dish & CCTV Services. All rights reserved.",
+    sticky: "Need dish or CCTV service today?",
     whats: "WhatsApp",
     quick: "Pages",
     legalH: "Legal",
@@ -76,7 +76,7 @@ const nav = {
   },
   ar: {
     brand: "فني دش بريدة",
-    tag: "تركيب وصيانة الدش والستلايت",
+    tag: "تركيب الدش وكاميرات المراقبة",
     langLabel: "EN",
     call: "اتصل الآن",
     links: [
@@ -95,8 +95,8 @@ const nav = {
       { to: "/refund-policy", l: "الاسترجاع والضمان" },
     ],
     hours: "مفتوح يوميًا، 8 صباحًا – 10 مساءً",
-    copy: "© 2026 فني تركيب دش بريدة. جميع الحقوق محفوظة.",
-    sticky: "تحتاج فني دش اليوم؟",
+    copy: "© 2026 فني الدش وكاميرات المراقبة في بريدة. جميع الحقوق محفوظة.",
+    sticky: "تحتاج خدمة الدش أو كاميرات المراقبة اليوم؟",
     whats: "واتساب",
     quick: "الصفحات",
     legalH: "قانوني",
@@ -164,7 +164,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to={localizedPath("/", lang) as never} className="flex items-center gap-3">
               <img
                 src="/images/buraydah-satellite-wordmark.svg"
-                alt="Buraydah Satellite — Dish Installation & Repair"
+                alt="Buraydah Satellite — Dish & CCTV Installation"
                 className="h-[68px] w-auto max-w-[290px] object-contain"
                 width="290"
                 height="62"
