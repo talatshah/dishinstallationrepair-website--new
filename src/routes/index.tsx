@@ -166,22 +166,22 @@ export function IndexPage() {
           <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-ink/10" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-28">
           <div className="max-w-xl">
             <span className="inline-flex animate-fade items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-medium text-mint ring-1 ring-primary-foreground/15">
               <span className="size-1.5 rounded-full bg-mint" />
               {t.badge}
             </span>
-            <h1 className="mt-6 animate-rise font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 animate-rise font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:mt-6 sm:text-5xl lg:text-6xl">
               {t.h1}
             </h1>
             <p className="mt-5 max-w-[46ch] animate-rise text-base text-pretty text-primary-foreground/70 [animation-delay:120ms] sm:text-lg">
               {t.sub}
             </p>
-            <div className="mt-8 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
+            <div className="mt-6 flex animate-rise flex-col gap-3 [animation-delay:240ms] sm:mt-8 sm:flex-row sm:flex-wrap">
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-mint px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:w-auto sm:px-6"
               >
                 {t.ctaCall}
                 <span dir="ltr" className="font-body">
@@ -192,7 +192,7 @@ export function IndexPage() {
                 href={whatsappUrl(lang)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20 sm:w-auto"
               >
                 {t.ctaWhats}
               </a>
@@ -201,7 +201,7 @@ export function IndexPage() {
         </div>
 
         {/* Slider dots */}
-        <div className="absolute bottom-6 end-8 flex gap-1.5">
+        <div className="absolute bottom-4 end-4 flex gap-1.5 sm:bottom-6 sm:end-8">
           {slides.map((_, i) => (
             <button
               key={i}
@@ -233,7 +233,7 @@ export function IndexPage() {
       </section>
 
       {/* SERVICES */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
             {t.kicker}
@@ -246,7 +246,7 @@ export function IndexPage() {
           {t.services.map((service, i) => (
             <div
               key={i}
-              className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1"
+              className="rounded-2xl bg-card p-4 ring-1 ring-border transition-transform duration-300 sm:p-6 sm:hover:-translate-y-1"
             >
               {"img" in service ? (
                 <Link to={localizedPath(service.to, lang) as never}>
@@ -273,7 +273,7 @@ export function IndexPage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {x.stats.map((s, i) => (
-              <div key={i} className="rounded-2xl bg-primary-foreground/5 p-6 ring-1 ring-primary-foreground/10">
+              <div key={i} className="rounded-2xl bg-primary-foreground/5 p-4 ring-1 ring-primary-foreground/10 sm:p-6">
                 <p dir="ltr" className="font-display text-3xl font-bold text-mint">{s.n}</p>
                 <p className="mt-1 text-sm text-primary-foreground/70">{s.l}</p>
               </div>
@@ -309,7 +309,7 @@ export function IndexPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-4xl px-5 py-20 sm:px-8">
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8 sm:py-20">
         <SectionHead kicker={x.faqK} title={x.faqH} />
         <div className="mt-8 space-y-3">
           {x.faqs.map((f, i) => (
@@ -335,7 +335,7 @@ export function IndexPage() {
       </section>
 
       {/* MAP + CONTACT */}
-      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-8 sm:pb-24">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-2xl bg-card p-6 ring-1 ring-border sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
