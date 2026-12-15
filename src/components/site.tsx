@@ -106,15 +106,17 @@ const nav = {
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // Arabic is the default and server-rendered language at clean URLs.
-  // English is a client-side toggle on the same URL, persisted in
-  // localStorage so navigation keeps the chosen language; crawlers and
-  // first visits (including ad clicks) always get Arabic.
+  // Arabic is the default and server-rendered language at clean URLs,
+  // on every fresh visit and reload. English is a client-side toggle on
+  // the same URL that lasts only for the current session (in-layout
+  // state, kept while navigating); it is never persisted, so a reload
+  // or new visit always returns to Arabic.
   const [lang, setLangState] = useState<Lang>("ar");
   useEffect(() => {
+    // Clear any language choice stored by earlier versions so it can
+    // never override the Arabic default again.
     try {
-      const saved = window.localStorage.getItem("lang");
-      if (saved === "en" || saved === "ar") setLangState(saved);
+      window.localStorage.removeItem("lang");
     } catch {}
   }, []);
   const isAr = lang === "ar";
@@ -122,9 +124,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   const setLang = (next: Lang) => {
     setLangState(next);
-    try {
-      window.localStorage.setItem("lang", next);
-    } catch {}
   };
 
   useEffect(() => {
