@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { ServiceHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/dish-installation")({
@@ -47,6 +47,7 @@ const c = {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
     sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah, with a written warranty on every job.",
+    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Written warranty", "Price confirmed before work"],
     intro:
       "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, keep cabling tidy, and give you a written warranty.",
     incK: "What's included",
@@ -119,6 +120,7 @@ const c = {
     kicker: "تركيب دش وستلايت",
     h1: "فني دش بريدة — تركيب وصيانة الدش",
     sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم وضمان مكتوب على كل عمل.",
+    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "ضمان مكتوب", "السعر مؤكد قبل العمل"],
     intro:
       "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب وضمان مكتوب.",
     incK: "ماذا يشمل العمل",
@@ -194,18 +196,23 @@ export function DishPage() {
   const t = c[lang];
   return (
     <main>
-      <PageHero kicker={t.kicker} title={t.h1} sub={t.sub} />
+      <ServiceHero
+        kicker={t.kicker}
+        title={t.h1}
+        sub={t.sub}
+        image="/images/dish-installation-buraydah.svg"
+        imageAlt={t.img1Alt}
+        caption={t.img1Cap}
+        callLabel={t.call}
+        whatsLabel={t.whats}
+        whatsHref={whatsappUrl(lang, "dish")}
+        trust={t.heroTrust}
+      />
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
-        <figure>
-          <img src="/images/dish-installation-buraydah.svg" alt={t.img1Alt} width={1400} height={933} loading="eager" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img1Cap}</figcaption>
-        </figure>
-      </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.incK} title={t.incH} />

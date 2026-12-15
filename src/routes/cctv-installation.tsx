@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { ServiceHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
@@ -47,6 +47,7 @@ const c = {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
     sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone, with a written warranty.",
+    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Written warranty", "Price confirmed before work"],
     intro:
       "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working before we leave, and back every installation with a written warranty.",
     incK: "What we install",
@@ -119,6 +120,7 @@ const c = {
     kicker: "كاميرات المراقبة",
     h1: "تركيب كاميرات مراقبة بريدة",
     sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل، مع ضمان مكتوب.",
+    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "ضمان مكتوب", "السعر مؤكد قبل العمل"],
     intro:
       "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر، وكل تركيب مغطى بضمان مكتوب.",
     incK: "ماذا نركب",
@@ -194,18 +196,23 @@ export function CctvPage() {
   const t = c[lang];
   return (
     <main>
-      <PageHero kicker={t.kicker} title={t.h1} sub={t.sub} />
+      <ServiceHero
+        kicker={t.kicker}
+        title={t.h1}
+        sub={t.sub}
+        image="/images/cctv-camera-installation-buraydah.svg"
+        imageAlt={t.img1Alt}
+        caption={t.img1Cap}
+        callLabel={t.call}
+        whatsLabel={t.whats}
+        whatsHref={whatsappUrl(lang, "cctv")}
+        trust={t.heroTrust}
+      />
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
-        <figure>
-          <img src="/images/cctv-camera-installation-buraydah.svg" alt={t.img1Alt} width={1400} height={933} loading="eager" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img1Cap}</figcaption>
-        </figure>
-      </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.incK} title={t.incH} />

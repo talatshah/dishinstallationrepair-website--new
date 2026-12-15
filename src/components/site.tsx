@@ -304,6 +304,103 @@ export function PageHero({ kicker, title, sub }: { kicker: string; title: string
   );
 }
 
+/**
+ * Service-page hero: same design language as the homepage hero (ink
+ * background, mint accents, pill badge, rounded-full CTAs, rise/fade
+ * animation) with the service photo beside the copy on desktop and
+ * stacked below it on mobile. RTL/LTR follow the page direction.
+ */
+export function ServiceHero({
+  kicker,
+  title,
+  sub,
+  image,
+  imageAlt,
+  caption,
+  callLabel,
+  whatsLabel,
+  whatsHref,
+  trust,
+}: {
+  kicker: string;
+  title: string;
+  sub: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+  callLabel: string;
+  whatsLabel: string;
+  whatsHref: string;
+  trust: readonly string[];
+}) {
+  return (
+    <section className="relative overflow-hidden bg-ink text-primary-foreground">
+      <div aria-hidden className="absolute -top-40 end-0 size-96 rounded-full bg-teal/20 blur-3xl" />
+      <div aria-hidden className="absolute -bottom-48 start-0 size-96 rounded-full bg-mint/10 blur-3xl" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <span className="inline-flex animate-fade items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-medium text-mint ring-1 ring-primary-foreground/15">
+            <span className="size-1.5 rounded-full bg-mint" />
+            {kicker}
+          </span>
+          <h1 className="mt-6 animate-rise font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+            {title}
+          </h1>
+          <p className="mt-5 max-w-[52ch] animate-rise text-base text-pretty text-primary-foreground/70 [animation-delay:120ms] sm:text-lg">
+            {sub}
+          </p>
+          <div className="mt-8 flex animate-rise flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:flex-wrap">
+            <a
+              href={PHONE_TEL}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:py-3"
+            >
+              {callLabel}
+              <span dir="ltr" className="font-body">
+                {PHONE}
+              </span>
+            </a>
+            <a
+              href={whatsHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-foreground/10 px-6 py-3.5 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20 sm:py-3"
+            >
+              {whatsLabel}
+            </a>
+          </div>
+          <ul className="mt-8 flex animate-fade flex-wrap gap-2 [animation-delay:360ms]">
+            {trust.map((item) => (
+              <li
+                key={item}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/5 px-3.5 py-2 text-xs font-medium text-primary-foreground/80 ring-1 ring-primary-foreground/10 sm:text-[13px]"
+              >
+                <span aria-hidden className="font-bold text-mint">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure className="relative animate-fade [animation-delay:200ms]">
+          <img
+            src={image}
+            alt={imageAlt}
+            width={1400}
+            height={933}
+            loading="eager"
+            fetchPriority="high"
+            className="aspect-[4/3] h-auto w-full rounded-3xl object-cover shadow-2xl ring-1 ring-primary-foreground/15 lg:aspect-[5/4]"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 rounded-b-3xl bg-linear-to-t from-ink/85 via-ink/40 to-transparent px-5 pb-4 pt-12 text-sm text-primary-foreground/90">
+            {caption}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function SectionHead({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="max-w-2xl">
