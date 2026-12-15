@@ -1,6 +1,6 @@
 # Buraydah Satellite Dish Installation Services
 
-Website for https://dishinstallationrepair.online — bilingual (English / Arabic), built with TanStack Start, React and Tailwind CSS.
+Website for https://dishinstallationrepair.online — bilingual (Arabic default / English), built with TanStack Start, React and Tailwind CSS.
 
 ## Requirements
 - Node.js 20 or newer
@@ -25,7 +25,8 @@ or `NITRO_PRESET=cloudflare-module npm run build`.
 ## Pages
 Home, Services, Dish & Receiver, CCTV Cameras, About, Contact, Privacy Policy,
 Terms of Service, Cookie Policy, Disclaimer, Refund & Warranty Policy.
-Arabic is available on every page via the language button in the header.
+Arabic is the default language: the root redirects to /ar/, every page has an
+/ar/ version, and the English homepage is at /en/.
 
 Sitemap: /sitemap.xml · Robots: /robots.txt
 
