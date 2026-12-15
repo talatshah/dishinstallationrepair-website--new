@@ -28,6 +28,7 @@ export function homeHead(lang: Lang) {
         "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation in Buraydah. Same-day visits 8am-10pm, written warranty. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, CCTV installation Buraydah",
+      image: "/images/dish-installation-buraydah.svg",
     },
     {
       title: "فني دش بريدة | تركيب وصيانة الدش وكاميرات المراقبة",
@@ -35,6 +36,7 @@ export function homeHead(lang: Lang) {
         "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر، وتركيب كاميرات مراقبة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً وضمان مكتوب. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة",
+      image: "/images/dish-installation-buraydah.svg",
     },
   );
 }
@@ -66,13 +68,13 @@ const copy = {
     kicker: "What we do",
     h2: "Every signal, handled end to end.",
     services: [
-      { t: "Dish Installation", d: "New dish mounted, cabled and locked to the strongest signal." },
+      { t: "Dish Installation", d: "New dish mounted, cabled and locked to the strongest signal.", img: "/images/dish-installation-buraydah.svg", alt: "Dish technician installing a satellite dish in Buraydah", to: "/dish-installation" },
       { t: "TV Setup", d: "Receivers, decoders and channel lists configured for you." },
       { t: "Repair", d: "Broken arms, loose cables and damaged LNBs fixed on site." },
       { t: "Alignment & Tuning", d: "Precise calibration for a stable, flicker-free picture." },
       { t: "Signal Troubleshooting", d: "We diagnose weak or lost signal and restore it fast." },
       { t: "Maintenance", d: "Scheduled checks to keep your signal strong year round." },
-      { t: "CCTV Cameras", d: "Security camera installation and setup for homes and shops." },
+      { t: "CCTV Cameras", d: "Security camera installation and setup for homes and shops.", img: "/images/cctv-camera-installation-buraydah.svg", alt: "CCTV camera installation in Buraydah for homes and shops", to: "/cctv-installation" },
     ],
     findKicker: "Find us",
     findH: "Based in Buraydah, serving the whole city.",
@@ -109,13 +111,13 @@ const copy = {
     kicker: "خدماتنا",
     h2: "كل إشارة، نعتني بها من البداية للنهاية.",
     services: [
-      { t: "تركيب دش", d: "تركيب دش جديد مع التوصيل وضبط الإشارة على أقوى قمر." },
+      { t: "تركيب دش", d: "تركيب دش جديد مع التوصيل وضبط الإشارة على أقوى قمر.", img: "/images/dish-installation-buraydah.svg", alt: "فني دش يركب دش في بريدة", to: "/dish-installation" },
       { t: "برمجة الرسيفر", d: "برمجة الرسيفر وضبط قوائم القنوات والمفضلة لك." },
       { t: "صيانة الدش", d: "إصلاح أذرع الدش والكابلات التالفة والمحولات في الموقع." },
       { t: "ضبط إشارة الدش", d: "ضبط دقيق لإشارة الدش لصورة ثابتة بدون تقطّع." },
       { t: "إصلاح ضعف الإشارة", d: "نشخّص ضعف إشارة الدش أو فقدانها ونستعيدها بسرعة." },
       { t: "صيانة دورية", d: "فحوصات دورية لتبقى إشارة الدش قوية طوال العام." },
-      { t: "كاميرات المراقبة", d: "تركيب كاميرات المراقبة وتشغيلها للمنازل والمحلات." },
+      { t: "كاميرات المراقبة", d: "تركيب كاميرات المراقبة وتشغيلها للمنازل والمحلات.", img: "/images/cctv-camera-installation-buraydah.svg", alt: "تركيب كاميرات مراقبة بريدة للمنازل والمحلات", to: "/cctv-installation" },
     ],
     findKicker: "موقعنا",
     findH: "مقرّنا في بريدة، نخدم المدينة كاملة.",
@@ -251,6 +253,11 @@ export function IndexPage() {
               key={i}
               className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1"
             >
+              {"img" in service ? (
+                <Link to={localizedPath(service.to, lang) as never}>
+                  <img src={service.img} alt={service.alt} width={1400} height={933} loading="lazy" className="mb-4 h-auto w-full rounded-xl object-cover ring-1 ring-border" />
+                </Link>
+              ) : null}
               <div className="grid size-11 place-items-center rounded-lg bg-ink/5 font-display font-bold text-teal">
                 {String(i + 1).padStart(2, "0")}
               </div>

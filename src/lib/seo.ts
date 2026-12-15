@@ -2,7 +2,7 @@ import type { Lang } from "@/components/site";
 
 const BASE = "https://dishinstallationrepair.online";
 
-export type PageMeta = { title: string; description: string; keywords?: string };
+export type PageMeta = { title: string; description: string; keywords?: string; image?: string };
 
 /**
  * Per-language head tags: pure-language title/description, canonical for the
@@ -37,6 +37,12 @@ export function pageHead(
       { property: "og:locale", content: lang === "ar" ? "ar_SA" : "en_SA" },
       { property: "og:locale:alternate", content: lang === "ar" ? "en_SA" : "ar_SA" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(m.image
+        ? [
+            { property: "og:image", content: m.image.startsWith("http") ? m.image : `${BASE}${m.image}` },
+            { name: "twitter:image", content: m.image.startsWith("http") ? m.image : `${BASE}${m.image}` },
+          ]
+        : []),
       { property: "og:url", content: url },
     ],
     ...(scripts ? { scripts } : {}),
@@ -50,6 +56,7 @@ export function serviceFaqScripts(opts: {
   serviceName: string;
   serviceType: string;
   description: string;
+  image?: string;
   faqs: readonly { q: string; a: string }[];
 }) {
   const url =
@@ -64,6 +71,7 @@ export function serviceFaqScripts(opts: {
         serviceType: opts.serviceType,
         description: opts.description,
         url,
+        ...(opts.image ? { image: opts.image.startsWith("http") ? opts.image : `${BASE}${opts.image}` } : {}),
         inLanguage: opts.lang === "ar" ? "ar-SA" : "en-SA",
         areaServed: { "@type": "City", name: "Buraydah" },
         provider: {
@@ -71,6 +79,7 @@ export function serviceFaqScripts(opts: {
           name: "Buraydah Satellite Dish Installation Services",
           telephone: "+966568122512",
           url: BASE,
+          ...(opts.image ? { image: opts.image.startsWith("http") ? opts.image : `${BASE}${opts.image}` } : {}),
           address: {
             "@type": "PostalAddress",
             streetAddress: "7279 Al Imarah, At Taghirah",

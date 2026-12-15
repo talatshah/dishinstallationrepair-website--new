@@ -17,6 +17,7 @@ export function cctvHead(lang: Lang) {
         "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing, with a written warranty. Call +966 56 812 2512.",
       keywords:
         "CCTV installation Buraydah, security camera installation Buraydah, CCTV technician Buraydah, DVR setup Buraydah",
+      image: "/images/cctv-camera-installation-buraydah.svg",
     },
     {
       title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة",
@@ -24,6 +25,7 @@ export function cctvHead(lang: Lang) {
         "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل، مع ضمان مكتوب. اتصل +966 56 812 2512.",
       keywords:
         "تركيب كاميرات مراقبة بريدة, فني كاميرات بريدة, كاميرات مراقبة بريدة, تركيب كاميرات بريدة",
+      image: "/images/cctv-camera-installation-buraydah.svg",
     },
     serviceFaqScripts({
       lang,
@@ -34,6 +36,7 @@ export function cctvHead(lang: Lang) {
         lang === "ar"
           ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل وضمان مكتوب."
           : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing and a written warranty.",
+      image: "/images/cctv-camera-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
   );

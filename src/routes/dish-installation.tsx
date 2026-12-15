@@ -17,6 +17,7 @@ export function dishHead(lang: Lang) {
         "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits, price confirmed before work, written warranty. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, signal alignment Buraydah",
+      image: "/images/dish-installation-buraydah.svg",
     },
     {
       title: "فني دش بريدة | تركيب وصيانة الدش والستلايت وضبط الإشارة",
@@ -24,6 +25,7 @@ export function dishHead(lang: Lang) {
         "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً، سعر واضح قبل العمل وضمان مكتوب. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب ستلايت بريدة",
+      image: "/images/dish-installation-buraydah.svg",
     },
     serviceFaqScripts({
       lang,
@@ -34,6 +36,7 @@ export function dishHead(lang: Lang) {
         lang === "ar"
           ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم وضمان مكتوب."
           : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits and a written warranty.",
+      image: "/images/dish-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
   );
