@@ -1,82 +1,235 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
-import { PageHero, PHONE_TEL, localizedPath, useLang, type Lang } from "@/components/site";
+import { PageHero, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang, ADDRESS_EN, ADDRESS_AR } from "@/components/site";
+import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   head: () => servicesHead("ar"),
   component: ServicesPage,
 });
 
+const faqs = {
+  en: [
+    { q: "What services do you provide in Buraydah?", a: "We provide satellite dish installation and repair, signal alignment, receiver programming, and CCTV camera installation for homes, villas and shops in Buraydah." },
+    { q: "Can I book a dish or CCTV visit on the same day?", a: "Same-day visits are available in most parts of Buraydah, subject to technician availability. Call or WhatsApp to confirm a suitable time." },
+    { q: "How much does installation or repair cost?", a: "The price depends on the equipment and work required. Contact us with your requirements and we will explain the price before work begins." },
+    { q: "Can you set up CCTV viewing on my phone?", a: "Yes. Where the camera system and internet connection support it, we can configure mobile viewing and show you how to use it." },
+    { q: "Which areas do you serve?", a: "We serve customers in Buraydah, including homes, villas, apartments and shops. Contact us to confirm availability for your district or nearby location." },
+  ],
+  ar: [
+    { q: "ما الخدمات التي تقدمونها في بريدة؟", a: "نقدم تركيب وصيانة الدش والستلايت وضبط الإشارة وبرمجة الرسيفر وتركيب كاميرات المراقبة للمنازل والفلل والمحلات في بريدة." },
+    { q: "هل يمكن حجز زيارة في نفس اليوم؟", a: "تتوفر الزيارة في نفس اليوم في معظم أحياء بريدة حسب توفر الفني. اتصل أو راسلنا على واتساب لتأكيد الموعد المناسب." },
+    { q: "كم تكلفة التركيب أو الصيانة؟", a: "تختلف التكلفة حسب الأجهزة والعمل المطلوب. تواصل معنا واشرح احتياجك وسنوضح السعر قبل بدء العمل." },
+    { q: "هل يمكن مشاهدة كاميرات المراقبة من الجوال؟", a: "نعم، إذا كان نظام الكاميرات واتصال الإنترنت يدعمان ذلك، يمكننا ضبط المشاهدة من الجوال وشرح طريقة الاستخدام." },
+    { q: "ما المناطق التي تخدمونها؟", a: "نخدم العملاء في بريدة للمنازل والفلل والشقق والمحلات. تواصل معنا لتأكيد توفر الخدمة في حيك أو منطقتك القريبة." },
+  ],
+};
+
 export function servicesHead(lang: Lang) {
   return pageHead(
     lang,
     "/services",
-    { title: "Dish, Receiver & CCTV Services in Buraydah", description: "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation across Buraydah. Same-day visits, written warranty. Call +966 56 812 2512.", keywords: "dish services Buraydah, satellite dish repair Buraydah, CCTV installation Buraydah" },
-    { title: "خدمات الدش والستلايت وكاميرات المراقبة في بريدة", description: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة. زيارة في نفس اليوم وضمان مكتوب. اتصل +966 56 812 2512.", keywords: "فني دش بريدة, تركيب دش بريدة, صيانة دش, تركيب كاميرات مراقبة بريدة" },
+    {
+      title: "Dish & CCTV Installation Services in Buraydah, Qassim",
+      description: "Looking for a dish technician or CCTV installer in Buraydah? Explore satellite dish installation, dish repair, receiver setup and security camera services. Call or WhatsApp +966 56 812 2512.",
+      keywords: "dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, CCTV installation Buraydah, security camera installer Buraydah, Qassim",
+      image: "/images/buraydah-satellite-wordmark.svg",
+    },
+    {
+      title: "خدمات تركيب الدش وكاميرات المراقبة في بريدة | القصيم",
+      description: "تحتاج فني دش أو تركيب كاميرات مراقبة في بريدة؟ نقدم تركيب وصيانة الدش وبرمجة الرسيفر وتركيب أنظمة المراقبة للمنازل والمحلات. اتصل أو واتساب +966 56 812 2512.",
+      keywords: "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة, فني كاميرات مراقبة القصيم",
+      image: "/images/buraydah-satellite-wordmark.svg",
+    },
+    serviceFaqScripts({
+      lang,
+      path: "/services",
+      serviceName: lang === "ar" ? "خدمات تركيب الدش وكاميرات المراقبة في بريدة" : "Dish and CCTV installation services in Buraydah",
+      serviceType: lang === "ar" ? "تركيب وصيانة الدش وكاميرات المراقبة" : "Satellite dish installation, repair and CCTV camera installation",
+      description: lang === "ar"
+        ? "تركيب وصيانة الدش والرسيفر وكاميرات المراقبة للمنازل والفلل والمحلات في بريدة."
+        : "Satellite dish installation and repair, receiver setup and CCTV camera installation for homes, villas and shops in Buraydah.",
+      image: "/images/buraydah-satellite-wordmark.svg",
+      faqs: faqs[lang],
+    }),
   );
 }
 
-const c = {
+const content = {
   en: {
-    k: "Services",
-    h: "Dish, receiver and CCTV services in Buraydah",
-    s: "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation — handled by local technicians in Buraydah.",
-    cta: "Book this service",
-    items: [
-      { to: "/dish-installation", img: "/images/dish-installation-buraydah.svg", alt: "Dish technician installing a satellite dish in Buraydah", t: "New Dish Installation", d: "Supply and mount new dishes on roofs, walls or balconies. Clean cable routing and signal locked to the strongest satellite." },
-      { t: "Dish Repair", d: "Broken arms, rusted mounts, loose connectors and faulty LNBs repaired or replaced on site." },
-      { t: "Dish Alignment & Tuning", d: "Precise re-alignment after wind, storms or relocation for a flicker-free picture." },
-      { t: "Receiver & TV Setup", d: "Receivers, decoders and channel lists configured, including favourites and language settings." },
-      { t: "Multi-TV / Central Systems", d: "One dish feeding several TVs in villas, buildings and shops using multiswitches." },
-      { t: "Signal Troubleshooting", d: "No signal or weak signal? We diagnose cables, LNB and alignment and restore it fast." },
-      { t: "Dish Relocation", d: "Moving house or roof work? We dismantle, move and re-install your dish." },
-      { t: "Maintenance Plans", d: "Regular checks for buildings and businesses to keep signal strong year round." },
-      { to: "/cctv-installation", img: "/images/cctv-camera-installation-buraydah.svg", alt: "CCTV camera installation in Buraydah", t: "CCTV Camera Installation", d: "Security camera installation and setup for homes, villas and shops, with viewing configured on your phone." },
+    kicker: "Local installation team · Buraydah, Qassim",
+    h: "Dish & CCTV installation services in Buraydah",
+    sub: "One local contact for satellite dish installation, receiver setup, dish repair and CCTV camera systems for your home or business.",
+    call: "Call now",
+    whats: "WhatsApp",
+    servicesK: "What we do",
+    servicesH: "Practical installation and repair services",
+    services: [
+      { to: "/dish-installation", img: "/images/dish-installation-buraydah.svg", alt: "Satellite dish installation on a property in Buraydah", t: "Dish installation", d: "New dish supply and installation for villas, apartments and shops, with secure mounting and tidy cable routing.", detail: "Explore dish installation" },
+      { t: "Dish repair & signal alignment", d: "Help with weak or lost signal, dish movement, damaged cables, LNB faults and picture interruptions." },
+      { t: "Receiver setup & programming", d: "Receiver configuration, channel tuning, satellite settings and help after a reset or missing channels." },
+      { t: "Multi-TV dish systems", d: "Dish and distribution setup for properties that need satellite signal on more than one television." },
+      { to: "/cctv-installation", img: "/images/cctv-camera-installation-buraydah.svg", alt: "Security camera installed outside a property in Buraydah", t: "CCTV camera installation", d: "Indoor and outdoor security camera installation for homes, villas and shops, with recording and mobile-viewing setup where supported.", detail: "Explore CCTV installation" },
+      { t: "CCTV troubleshooting & upgrades", d: "Assistance with camera positioning, recording setup, connection issues and adding cameras to compatible systems." },
     ],
+    whyK: "Why choose us",
+    whyH: "Clear service, careful work and local support",
+    why: [
+      { t: "Local Buraydah service", d: "A local point of contact for dish and CCTV work around Buraydah. Tell us your district when you call." },
+      { t: "Price explained before work", d: "We discuss the required work and confirm the price before starting." },
+      { t: "Installation checked", d: "We test the dish signal or camera system with you before wrapping up the visit." },
+      { t: "Two services, one contact", d: "Arrange dish, receiver and CCTV assistance through the same contact number." },
+    ],
+    processK: "Simple booking",
+    processH: "How it works",
+    steps: [
+      { n: "01", t: "Call or WhatsApp", d: "Tell us whether you need dish or CCTV service and share your Buraydah district." },
+      { n: "02", t: "Discuss the job", d: "We ask a few practical questions and explain the expected work and price." },
+      { n: "03", t: "Arrange a visit", d: "We confirm an available appointment that suits your location." },
+      { n: "04", t: "Test together", d: "We check the installation or repair with you before the job is complete." },
+    ],
+    areaK: "Local service area",
+    areaH: "Serving homes and businesses in Buraydah",
+    areaP: "We provide dish and CCTV services in Buraydah, Qassim, for residential and commercial properties. Availability for nearby districts and locations can be confirmed by phone.",
+    addressLabel: "Business address",
+    faqK: "FAQs",
+    faqH: "Questions customers often ask",
+    finalH: "Need a dish technician or CCTV installer in Buraydah?",
+    finalP: "Tell us what you need. Call or WhatsApp to discuss the service and arrange a visit.",
+    allDish: "Dish & receiver services",
+    allCctv: "CCTV camera services",
   },
   ar: {
-    k: "الخدمات",
-    h: "خدمات الدش والستلايت وكاميرات المراقبة في بريدة",
-    s: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة — بأيدي فنيين محليين في بريدة.",
-    cta: "احجز الخدمة",
-    items: [
-      { to: "/dish-installation", img: "/images/dish-installation-buraydah.svg", alt: "فني دش يركب دش في بريدة", t: "تركيب دش جديد", d: "توريد وتركيب الدش على الأسطح أو الجدران مع توصيل مرتب وضبط إشارة الدش على أقوى قمر." },
-      { t: "صيانة الدش", d: "إصلاح أو تبديل أذرع الدش المكسورة والقواعد الصدئة والوصلات والمحولات التالفة." },
-      { t: "ضبط إشارة الدش", d: "إعادة ضبط دقيقة لإشارة الدش بعد الرياح أو النقل لصورة ثابتة بدون تقطع." },
-      { t: "برمجة الرسيفر", d: "برمجة الرسيفر وضبط قوائم القنوات والمفضلة وإعدادات التلفاز." },
-      { t: "أنظمة مركزية لعدة شاشات", d: "دش واحد لعدة شاشات في الفلل والعمائر والمحلات." },
-      { t: "إصلاح ضعف إشارة الدش", d: "لا توجد إشارة أو ضعيفة؟ نفحص الكابلات والمحول واتجاه الدش ونعيد الإشارة بسرعة." },
-      { t: "نقل الدش", d: "ننقل الدش ونعيد تركيبه وضبط إشارته عند الانتقال أو أعمال السطح." },
-      { t: "عقود صيانة دش", d: "فحوصات دورية للعمائر والشركات لإشارة دش قوية طوال العام." },
-      { to: "/cctv-installation", img: "/images/cctv-camera-installation-buraydah.svg", alt: "تركيب كاميرات مراقبة بريدة", t: "تركيب كاميرات المراقبة", d: "تركيب وتشغيل كاميرات المراقبة للمنازل والفلل والمحلات مع مشاهدتها على الموبايل." },
+    kicker: "فني محلي · بريدة، القصيم",
+    h: "خدمات تركيب الدش وكاميرات المراقبة في بريدة",
+    sub: "جهة واحدة لخدمات تركيب وصيانة الدش وبرمجة الرسيفر وتركيب كاميرات المراقبة للمنازل والمحلات في بريدة.",
+    call: "اتصل الآن",
+    whats: "واتساب",
+    servicesK: "خدماتنا",
+    servicesH: "خدمات تركيب وصيانة تلبي احتياجك",
+    services: [
+      { to: "/dish-installation", img: "/images/dish-installation-buraydah.svg", alt: "تركيب دش على مبنى في بريدة", t: "تركيب الدش والستلايت", d: "توريد وتركيب الدش للفلل والشقق والمحلات مع تثبيت آمن وتمديد مرتب للكابلات.", detail: "تفاصيل تركيب الدش" },
+      { t: "صيانة الدش وضبط الإشارة", d: "معالجة ضعف أو انقطاع الإشارة وتحرك الدش وتلف الكابلات أو المحول وتقطّع الصورة." },
+      { t: "برمجة الرسيفر", d: "إعداد الرسيفر وضبط القنوات والأقمار والمساعدة عند اختفاء القنوات أو إعادة ضبط الجهاز." },
+      { t: "أنظمة دش لعدة شاشات", d: "تركيب وتوزيع إشارة الدش للعقارات التي تحتاج إلى تشغيل أكثر من تلفاز." },
+      { to: "/cctv-installation", img: "/images/cctv-camera-installation-buraydah.svg", alt: "كاميرا مراقبة مثبتة خارج مبنى في بريدة", t: "تركيب كاميرات المراقبة", d: "تركيب كاميرات داخلية وخارجية للمنازل والفلل والمحلات مع إعداد التسجيل والمشاهدة من الجوال حسب دعم النظام.", detail: "تفاصيل تركيب الكاميرات" },
+      { t: "صيانة وتطوير أنظمة المراقبة", d: "المساعدة في ضبط زوايا الكاميرات والتسجيل والاتصال وإضافة كاميرات للأنظمة المتوافقة." },
     ],
+    whyK: "لماذا تختارنا",
+    whyH: "خدمة واضحة وتركيب بعناية ومتابعة محلية",
+    why: [
+      { t: "خدمة محلية في بريدة", d: "جهة تواصل محلية لخدمات الدش وكاميرات المراقبة في بريدة. أخبرنا باسم الحي عند الاتصال." },
+      { t: "توضيح السعر قبل العمل", d: "نناقش العمل المطلوب ونوضح السعر قبل البدء." },
+      { t: "فحص الخدمة معك", d: "نفحص إشارة الدش أو نظام الكاميرات معك قبل إنهاء الزيارة." },
+      { t: "خدمتان ورقم واحد", d: "يمكنك طلب خدمات الدش والرسيفر وكاميرات المراقبة من خلال رقم تواصل واحد." },
+    ],
+    processK: "حجز سهل",
+    processH: "كيف تتم الخدمة؟",
+    steps: [
+      { n: "01", t: "اتصل أو راسلنا", d: "أخبرنا هل تحتاج خدمة دش أم كاميرات مراقبة، واذكر الحي في بريدة." },
+      { n: "02", t: "تحديد المطلوب", d: "نسألك عن تفاصيل بسيطة ونوضح طبيعة العمل والسعر المتوقع." },
+      { n: "03", t: "تأكيد الزيارة", d: "ننسق موعدًا متاحًا يناسب موقعك." },
+      { n: "04", t: "الفحص معك", d: "نفحص التركيب أو الصيانة معك قبل إتمام العمل." },
+    ],
+    areaK: "نطاق الخدمة المحلي",
+    areaH: "نخدم المنازل والأعمال في بريدة",
+    areaP: "نقدم خدمات الدش وكاميرات المراقبة في بريدة بمنطقة القصيم للمنازل والمنشآت التجارية. يمكنك الاتصال للتأكد من توفر الخدمة في الأحياء والمناطق القريبة.",
+    addressLabel: "عنوان النشاط",
+    faqK: "الأسئلة الشائعة",
+    faqH: "إجابات عن أسئلة العملاء",
+    finalH: "تحتاج فني دش أو تركيب كاميرات مراقبة في بريدة؟",
+    finalP: "أخبرنا بما تحتاج إليه. اتصل أو راسلنا على واتساب لمناقشة الخدمة وتنسيق الزيارة.",
+    allDish: "خدمات الدش والرسيفر",
+    allCctv: "خدمات كاميرات المراقبة",
   },
 } as const;
 
 export function ServicesPage() {
   const { lang } = useLang();
-  const t = c[lang];
+  const t = content[lang];
+  const questions = faqs[lang];
   return (
     <main>
-      <PageHero kicker={t.k} title={t.h} sub={t.s} />
-      <section className="mx-auto grid max-w-7xl gap-4 px-5 py-16 sm:grid-cols-2 sm:px-8">
-        {t.items.map((s, i) => (
-          <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-            {"img" in s ? (
-              <Link to={localizedPath(s.to, lang) as never}>
-                <img src={s.img} alt={s.alt} width={1400} height={933} loading="lazy" className="mb-4 h-auto w-full rounded-xl object-cover ring-1 ring-border" />
-              </Link>
-            ) : null}
-            <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
-            <h2 className="mt-3 font-display text-xl font-semibold">{s.t}</h2>
-            <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.d}</p>
-            {"to" in s ? (
-              <Link to={localizedPath(s.to, lang) as never} className="mt-4 inline-flex text-sm font-semibold text-teal hover:underline">{t.cta} →</Link>
-            ) : (
-              <a href={PHONE_TEL} className="mt-4 inline-flex text-sm font-semibold text-teal hover:underline">{t.cta} →</a>
-            )}
+      <PageHero kicker={t.kicker} title={t.h} sub={t.sub} />
+      <section className="mx-auto flex max-w-7xl flex-col gap-4 px-5 pb-12 pt-8 sm:flex-row sm:px-8">
+        <a href={PHONE_TEL} className="inline-flex items-center justify-center rounded-full bg-teal px-7 py-3 font-semibold text-white transition hover:opacity-90">{t.call} · {PHONE}</a>
+        <a href={whatsappUrl(lang)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full border border-border px-7 py-3 font-semibold transition hover:bg-card">{t.whats}</a>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">{t.servicesK}</p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.servicesH}</h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {t.services.map((s, i) => (
+            <article key={i} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
+              {"img" in s ? <Link to={localizedPath(s.to, lang) as never}><img src={s.img} alt={s.alt} width={1400} height={933} loading="lazy" className="aspect-[16/9] w-full object-cover" /></Link> : null}
+              <div className="p-6">
+                <span className="text-xs font-bold tracking-widest text-teal">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 font-display text-xl font-semibold">{s.t}</h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{s.d}</p>
+                {"to" in s ? <Link to={localizedPath(s.to, lang) as never} className="mt-4 inline-flex text-sm font-semibold text-teal hover:underline">{s.detail} →</Link> : <a href={PHONE_TEL} className="mt-4 inline-flex text-sm font-semibold text-teal hover:underline">{t.call} →</a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-card py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">{t.whyK}</p>
+          <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.whyH}</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {t.why.map((item, i) => <article key={i} className="rounded-2xl bg-background p-6 ring-1 ring-border"><span className="font-display text-2xl font-bold text-teal">0{i + 1}</span><h3 className="mt-3 font-display text-lg font-semibold">{item.t}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.d}</p></article>)}
           </div>
-        ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">{t.processK}</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.processH}</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {t.steps.map((step) => <article key={step.n} className="border-t-2 border-teal pt-5"><span className="text-sm font-bold text-teal">{step.n}</span><h3 className="mt-2 font-display text-lg font-semibold">{step.t}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{step.d}</p></article>)}
+        </div>
+      </section>
+
+      <section className="bg-card py-16">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">{t.areaK}</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">{t.areaH}</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">{t.areaP}</p>
+            <p className="mt-6 text-sm font-semibold">{t.addressLabel}</p>
+            <address className="mt-2 not-italic text-sm leading-7 text-muted-foreground">{lang === "ar" ? ADDRESS_AR : ADDRESS_EN}</address>
+            <a href="https://www.google.com/maps/search/?api=1&query=7279%20Al%20Imarah%2C%20At%20Taghirah%2C%20Buraydah%2052361%2C%20Saudi%20Arabia" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-sm font-semibold text-teal hover:underline">{lang === "ar" ? "عرض الموقع على خرائط Google" : "View location on Google Maps"} →</a>
+          </div>
+          <div className="rounded-2xl bg-background p-7 ring-1 ring-border">
+            <h3 className="font-display text-xl font-semibold">{t.allDish}</h3>
+            <Link to={localizedPath("/dish-installation", lang) as never} className="mt-2 inline-flex text-sm font-semibold text-teal hover:underline">{lang === "ar" ? "تركيب وصيانة الدش في بريدة" : "Dish installation & repair in Buraydah"} →</Link>
+            <div className="my-6 border-t border-border" />
+            <h3 className="font-display text-xl font-semibold">{t.allCctv}</h3>
+            <Link to={localizedPath("/cctv-installation", lang) as never} className="mt-2 inline-flex text-sm font-semibold text-teal hover:underline">{lang === "ar" ? "تركيب كاميرات مراقبة في بريدة" : "CCTV camera installation in Buraydah"} →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">{t.faqK}</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.faqH}</h2>
+        <div className="mt-8 divide-y divide-border border-y border-border">
+          {questions.map((f, i) => <details key={i} className="py-5"><summary className="cursor-pointer font-semibold">{f.q}</summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{f.a}</p></details>)}
+        </div>
+      </section>
+
+      <section className="bg-ink py-16 text-primary-foreground">
+        <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.finalH}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/70">{t.finalP}</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={PHONE_TEL} className="rounded-full bg-mint px-7 py-3 font-semibold text-ink">{t.call} · {PHONE}</a>
+            <a href={whatsappUrl(lang)} target="_blank" rel="noreferrer" className="rounded-full bg-primary-foreground/10 px-7 py-3 font-semibold text-primary-foreground ring-1 ring-primary-foreground/20">{t.whats}</a>
+          </div>
+        </div>
       </section>
     </main>
   );
