@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { ServiceHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/dish-installation")({
@@ -14,7 +14,7 @@ export function dishHead(lang: Lang) {
     {
       title: "Satellite Dish Installation & Repair in Buraydah | Dish Technician",
       description:
-        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits, price confirmed before work. Call +966 56 812 2512.",
+        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits daily 8am-10pm, price confirmed before work. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, signal alignment Buraydah",
       image: "/images/dish-installation-buraydah.svg",
@@ -34,8 +34,8 @@ export function dishHead(lang: Lang) {
       serviceType: lang === "ar" ? "تركيب دش وستلايت" : "Satellite dish installation",
       description:
         lang === "ar"
-          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم."
-          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits.",
+          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً."
+          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits daily 8am-10pm.",
       image: "/images/dish-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
@@ -46,9 +46,10 @@ const c = {
   en: {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
-    sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah.",
+    sub: "New satellite dishes mounted, receivers programmed and signals aligned to the strongest satellite — dish installation and dish repair across Buraydah — same-day visits, price confirmed before work.",
+    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
-      "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, keep cabling tidy.",
+      "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Arabsat, Nilesat and Hotbird, confirm the price before we start, and keep cabling tidy.",
     incK: "What's included",
     incH: "Everything a proper dish job needs.",
     inc: [
@@ -65,7 +66,7 @@ const c = {
       { t: "Call or WhatsApp", d: "Tell us your dish problem and your district in Buraydah." },
       { t: "Fixed quote", d: "You get a clear price before any work begins." },
       { t: "Same-day visit", d: "Our technician installs, wires and aligns your dish." },
-      { t: "Final testing", d: "We test every channel together before completing the job." },
+      { t: "Test together", d: "We test every channel with you before we leave." },
     ],
     areaK: "Areas we cover",
     areaH: "Dish installation across all of Buraydah.",
@@ -105,7 +106,7 @@ const c = {
     why: [
       { t: "Same-day visits", d: "Call between 8am and 10pm, every day, and in most of Buraydah we reach you the same day." },
       { t: "Price confirmed first", d: "You know the exact price before work begins — no hidden extras afterwards." },
-      { t: "Careful installation", d: "Every installation and repair is checked before completion." },
+      { t: "Open daily 8am-10pm", d: "Call or WhatsApp any day of the week for a same-day visit." },
       { t: "One call for dish & CCTV", d: "Dish, receiver and CCTV camera work from the same local team — call +966 56 812 2512." },
     ],
     ctaH: "Need a dish technician in Buraydah today?",
@@ -118,9 +119,10 @@ const c = {
   ar: {
     kicker: "تركيب دش وستلايت",
     h1: "فني دش بريدة — تركيب وصيانة الدش",
-    sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم.",
+    sub: "تركيب دش جديد، صيانة الدش، ضبط إشارة الدش وبرمجة الرسيفر في كل أحياء بريدة — زيارة في نفس اليوم والسعر مؤكد قبل العمل.",
+    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
-      "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب.",
+      "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط إشارة عربسات ونايلسات وهوتبيرد، ونؤكد السعر قبل بدء العمل، مع تمديد مرتب ونظيف.",
     incK: "ماذا يشمل العمل",
     incH: "كل ما تحتاجه خدمة الدش والستلايت.",
     inc: [
@@ -137,7 +139,7 @@ const c = {
       { t: "اتصل أو واتساب", d: "أخبرنا بمشكلة الدش وحيك في بريدة." },
       { t: "سعر ثابت", d: "تحصل على سعر واضح قبل بدء أي عمل." },
       { t: "زيارة في نفس اليوم", d: "يقوم فني الدش بالتركيب والتوصيل وضبط الإشارة." },
-      { t: "الفحص النهائي", d: "نفحص كل القنوات معك قبل إتمام العمل." },
+      { t: "فحص معك", d: "نفحص كل القنوات معك قبل أن نغادر." },
     ],
     areaK: "مناطق الخدمة",
     areaH: "تركيب وصيانة الدش في كل أحياء بريدة.",
@@ -177,7 +179,7 @@ const c = {
     why: [
       { t: "زيارة في نفس اليوم", d: "اتصل من 8 صباحًا حتى 10 مساءً كل يوم، وفي معظم أحياء بريدة نصلك في نفس اليوم." },
       { t: "السعر مؤكد قبل العمل", d: "تعرف السعر بالضبط قبل أن نبدأ — بدون أي مبالغ خفية بعد ذلك." },
-      { t: "تركيب متقن", d: "نفحص التركيب والصيانة قبل إتمام العمل." },
+      { t: "مفتوح يوميًا 8 صباحًا – 10 مساءً", d: "اتصل أو راسلنا واتساب في أي يوم لزيارة في نفس اليوم." },
       { t: "دش وكاميرات من فريق واحد", d: "تركيب الدش والرسيفر وكاميرات المراقبة من نفس الفريق المحلي — اتصل +966 56 812 2512." },
     ],
     ctaH: "تحتاج فني دش في بريدة اليوم؟",
@@ -194,49 +196,23 @@ export function DishPage() {
   const t = c[lang];
   return (
     <main>
-      <section className="relative isolate overflow-hidden bg-ink text-primary-foreground">
-        <div className="absolute inset-0 -z-10">
-          <img src="/images/dish-installation-buraydah.svg" alt={lang === "ar" ? "فني تركيب دش في بريدة" : "Satellite dish installation in Buraydah"} width={1920} height={1080} fetchPriority="high" className="h-full w-full object-cover opacity-45" />
-          <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/45" />
-        </div>
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold text-mint ring-1 ring-primary-foreground/20">
-              <span className="size-1.5 rounded-full bg-mint" />
-              {lang === "ar" ? "خدمة داخل بريدة · زيارة في نفس اليوم" : "Buraydah service · Same-day visits"}
-            </span>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-mint">{t.kicker}</p>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">{t.h1}</h1>
-            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-primary-foreground/75 text-pretty sm:text-lg">{t.sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={PHONE_TEL} className="inline-flex items-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-primary-foreground">
-                {t.call} <span dir="ltr" className="font-body">{PHONE}</span>
-              </a>
-              <a href={whatsappUrl(lang, "dish")} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/25 transition-colors hover:bg-primary-foreground/20">
-                {t.whats}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="bg-ink2 text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8">
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">01</span><div><p className="text-sm font-semibold">{lang === "ar" ? "زيارة في نفس اليوم" : "Same-day visits"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "في معظم أحياء بريدة" : "Across most of Buraydah"}</p></div></div>
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">02</span><div><p className="text-sm font-semibold">{lang === "ar" ? "سعر واضح قبل العمل" : "Clear price first"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "بدون مبالغ خفية" : "No hidden extras"}</p></div></div>
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "فحص نهائي" : "Final testing"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
-        </div>
-      </section>
+      <ServiceHero
+        kicker={t.kicker}
+        title={t.h1}
+        sub={t.sub}
+        image="/images/dish-installation-buraydah.svg"
+        imageAlt={t.img1Alt}
+        caption={t.img1Cap}
+        callLabel={t.call}
+        whatsLabel={t.whats}
+        whatsHref={whatsappUrl(lang, "dish")}
+        trust={t.heroTrust}
+      />
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
-        <figure>
-          <img src="/images/dish-installation-buraydah.svg" alt={t.img1Alt} width={1400} height={933} loading="eager" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img1Cap}</figcaption>
-        </figure>
-      </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.incK} title={t.incH} />
