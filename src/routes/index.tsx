@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useLang, SectionHead, PHONE, PHONE_TEL, MAP_EMBED, localizedPath, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead } from "@/lib/seo";
 
@@ -8,7 +8,13 @@ import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 
 export const Route = createFileRoute("/")({
-  head: () => homeHead("en"),
+  // Arabic is the default language: the root permanently redirects to /ar/.
+  // The English homepage remains reachable at /en/ (see routes/en/index.tsx),
+  // so there is no duplicate homepage content.
+  beforeLoad: () => {
+    throw redirect({ href: "/ar/", statusCode: 308 });
+  },
+  head: () => homeHead("ar"),
   component: IndexPage,
 });
 

@@ -22,10 +22,14 @@ export function whatsappUrl(lang: Lang, service: "dish" | "cctv" | "general" = "
   return `${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
-/** Prefix a path with /ar in Arabic mode so internal links stay in-language. */
+/**
+ * In-language URL for a path. Arabic is the default language: the root "/"
+ * redirects to "/ar/", the English homepage lives at "/en/", and other
+ * English pages keep their unprefixed paths.
+ */
 export function localizedPath(path: string, lang: Lang) {
-  if (lang !== "ar") return path;
-  return path === "/" ? "/ar/" : `/ar${path}`;
+  if (path === "/") return lang === "ar" ? "/ar/" : "/en/";
+  return lang === "ar" ? `/ar${path}` : path;
 }
 export const EMAIL = "info@dishinstallationrepair.online";
 export const SITE_URL = "https://dishinstallationrepair.online";
@@ -112,7 +116,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   const setLang = (next: Lang) => {
     if (next === lang) return;
-    const bare = isAr ? pathname.replace(/^\/ar/, "") || "/" : pathname;
+    const bare = pathname.replace(/^\/(ar|en)(?=\/|$)/, "") || "/";
     const to = localizedPath(bare, next);
     // Preserve query params (utm_*, gclid) and hash across the language switch.
     const search =

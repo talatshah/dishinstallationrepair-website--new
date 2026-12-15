@@ -8,12 +8,12 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: () => {
         const urls = PATHS.flatMap((p) => {
-          const en = p === "/" ? `${BASE}/` : `${BASE}${p}`;
+          const en = p === "/" ? `${BASE}/en/` : `${BASE}${p}`;
           const ar = p === "/" ? `${BASE}/ar/` : `${BASE}/ar${p}`;
           const alternates =
             `<xhtml:link rel="alternate" hreflang="en" href="${en}"/>` +
             `<xhtml:link rel="alternate" hreflang="ar" href="${ar}"/>` +
-            `<xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
+            `<xhtml:link rel="alternate" hreflang="x-default" href="${ar}"/>`;
           return [
             `  <url><loc>${en}</loc>${alternates}</url>`,
             `  <url><loc>${ar}</loc>${alternates}</url>`,

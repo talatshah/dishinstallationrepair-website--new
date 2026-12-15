@@ -17,7 +17,7 @@ export function pageHead(
   scripts?: { type: string; children: string }[],
 ) {
   const m = lang === "ar" ? ar : en;
-  const enUrl = path === "/" ? `${BASE}/` : `${BASE}${path}`;
+  const enUrl = path === "/" ? `${BASE}/en/` : `${BASE}${path}`;
   const arUrl = path === "/" ? `${BASE}/ar/` : `${BASE}/ar${path}`;
   const url = lang === "ar" ? arUrl : enUrl;
   return {
@@ -25,7 +25,7 @@ export function pageHead(
       { rel: "canonical", href: url },
       { rel: "alternate", hrefLang: "en", href: enUrl },
       { rel: "alternate", hrefLang: "ar", href: arUrl },
-      { rel: "alternate", hrefLang: "x-default", href: enUrl },
+      { rel: "alternate", hrefLang: "x-default", href: arUrl },
     ],
     meta: [
       { title: m.title },
