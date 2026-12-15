@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
@@ -194,7 +194,38 @@ export function CctvPage() {
   const t = c[lang];
   return (
     <main>
-      <PageHero kicker={t.kicker} title={t.h1} sub={t.sub} />
+      <section className="relative isolate overflow-hidden bg-ink text-primary-foreground">
+        <div className="absolute inset-0 -z-10">
+          <img src="/images/cctv-camera-installation-buraydah.svg" alt={lang === "ar" ? "تركيب كاميرات مراقبة في بريدة" : "CCTV camera installation in Buraydah"} width={1920} height={1080} fetchPriority="high" className="h-full w-full object-cover opacity-45" />
+          <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/45" />
+        </div>
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold text-mint ring-1 ring-primary-foreground/20">
+              <span className="size-1.5 rounded-full bg-mint" />
+              {lang === "ar" ? "خدمة داخل بريدة · زيارة في نفس اليوم" : "Buraydah service · Same-day visits"}
+            </span>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-mint">{t.kicker}</p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">{t.h1}</h1>
+            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-primary-foreground/75 text-pretty sm:text-lg">{t.sub}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={PHONE_TEL} className="inline-flex items-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-primary-foreground">
+                {t.call} <span dir="ltr" className="font-body">{PHONE}</span>
+              </a>
+              <a href={whatsappUrl(lang, "cctv")} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/25 transition-colors hover:bg-primary-foreground/20">
+                {t.whats}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="bg-ink2 text-primary-foreground">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8">
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">01</span><div><p className="text-sm font-semibold">{lang === "ar" ? "زيارة في نفس اليوم" : "Same-day visits"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "في معظم أحياء بريدة" : "Across most of Buraydah"}</p></div></div>
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">02</span><div><p className="text-sm font-semibold">{lang === "ar" ? "سعر واضح قبل العمل" : "Clear price first"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "بدون مبالغ خفية" : "No hidden extras"}</p></div></div>
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "ضمان مكتوب" : "Written warranty"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
