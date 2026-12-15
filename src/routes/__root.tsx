@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Professional satellite dish installation, alignment and repair in Buraydah, Saudi Arabia. Same-day response, written warranty, certified technicians. Call +966 56 812 2512.",
+          "Professional satellite dish installation, alignment and repair in Buraydah, Saudi Arabia. Same-day response and professional installation. Call +966 56 812 2512.",
       },
       { name: "author", content: "Buraydah Satellite Dish Installation Services" },
       { property: "og:site_name", content: "Buraydah Satellite Dish Installation Services" },
@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Dish installation, alignment and repair across Buraydah — same-day response and a written warranty. Call +966 56 812 2512.",
+          "Dish installation, alignment and repair across Buraydah — same-day response. Call +966 56 812 2512.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
