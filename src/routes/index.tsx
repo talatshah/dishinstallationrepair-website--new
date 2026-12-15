@@ -17,15 +17,15 @@ export function homeHead(lang: Lang) {
     lang,
     "/",
     {
-      title: "Satellite Dish Installation & Repair in Buraydah | +966 56 812 2512",
+      title: "Dish & CCTV Installation in Buraydah | Buraydah Satellite",
       description:
-        "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation in Buraydah. Same-day visits 8am-10pm. Call +966 56 812 2512.",
+        "Professional satellite dish installation and repair, plus CCTV camera installation in Buraydah. Same-day visits 8am-10pm. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, CCTV installation Buraydah",
       image: "/images/dish-installation-buraydah.svg",
     },
     {
-      title: "فني دش بريدة | تركيب وصيانة الدش وكاميرات المراقبة",
+      title: "تركيب الدش وكاميرات المراقبة في بريدة | Buraydah Satellite",
       description:
         "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر، وتركيب كاميرات مراقبة. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً. اتصل +966 56 812 2512.",
       keywords:
@@ -46,12 +46,12 @@ const slides = [
 const copy = {
   en: {
     brand: "Buraydah Satellite",
-    brandTag: "Dish Installation & Repair",
+    brandTag: "Dish & CCTV Services",
     langLabel: "عربي",
     callNow: "Call now",
     badge: "Signal locked · Buraydah",
-    h1: "Satellite dish installation & repair in Buraydah",
-    sub: "Crystal-clear signal, installed right the first time. Dish installation, signal alignment, receiver programming and CCTV cameras across Buraydah — same-day response.",
+    h1: "Dish & CCTV installation in Buraydah",
+    sub: "Professional satellite dish and receiver installation and repair, plus CCTV camera installation for homes and shops across Buraydah — same-day response.",
     ctaCall: "Call",
     ctaWhats: "WhatsApp us",
     trust: [
@@ -89,12 +89,12 @@ const copy = {
   },
   ar: {
     brand: "فني دش بريدة",
-    brandTag: "تركيب وصيانة الدش",
+    brandTag: "خدمات الدش وكاميرات المراقبة",
     langLabel: "EN",
     callNow: "اتصل الآن",
     badge: "إشارة ثابتة · بريدة",
-    h1: "فني تركيب دش بريدة — إشارة نقية من أول مرة",
-    sub: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة — زيارة في نفس اليوم.",
+    h1: "تركيب الدش وكاميرات المراقبة في بريدة",
+    sub: "تركيب وصيانة الدش والرسيفر، وتركيب كاميرات المراقبة للمنازل والمحلات في بريدة — زيارة في نفس اليوم.",
     ctaCall: "اتصل",
     ctaWhats: "راسلنا على واتساب",
     trust: [
@@ -398,7 +398,7 @@ const extra = {
   en: {
     whyK: "Why choose us",
     whyH: "Local technicians who treat your roof like their own.",
-    whyP: "We are a Buraydah-based team focused only on satellite dishes. Clear pricing before we start, tidy cabling.",
+    whyP: "We are a Buraydah-based team providing satellite dish and receiver services as well as CCTV camera installation. Clear pricing before we start and tidy work.",
     stats: [
       { n: "8am–10pm", l: "Open every day" },
       { n: "Same day", l: "Visits across Buraydah" },
