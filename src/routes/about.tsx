@@ -19,10 +19,10 @@ export function aboutHead(lang: Lang) {
 const c = {
   en: {
     k: "About us",
-    h: "Your local satellite dish specialists",
+    h: "Your local dish and CCTV installation team",
     s: "Based in At Taghirah, Buraydah — serving homes and businesses across the city.",
-    story: "Buraydah Satellite Dish Installation Services is a local business dedicated to one thing: giving every home and business a clear, reliable TV signal. Our technicians install, align and repair satellite dishes every day, so we know the roofs, weather and buildings of Buraydah well.",
-    story2: "We keep it simple — honest prices shared upfront, neat work, and a written warranty. Whether it is a single dish on a house or a central system for a building, we treat every job with the same care.",
+    story: "Buraydah Satellite is a local service team in Buraydah providing two core services: satellite dish and receiver installation and repair, plus CCTV security camera installation. We help homes, villas and businesses get reliable TV reception and practical property security.",
+    story2: "We keep it simple — clear prices shared upfront, neat installation and careful testing. Whether you need a new satellite dish, receiver setup, dish repair, or CCTV cameras connected for viewing on your phone, we treat every job with the same care.",
     valH: "What we stand for",
     vals: [
       { t: "Honest pricing", d: "Clear quote before we start. No surprises." },
@@ -33,7 +33,7 @@ const c = {
   },
   ar: {
     k: "من نحن",
-    h: "فني دش وكاميرات مراقبة محلي في بريدة",
+    h: "خدمات تركيب الدش وكاميرات المراقبة في بريدة",
     s: "مقرنا في التغيره، بريدة — نخدم المنازل والشركات في كل المدينة.",
     story: "نحن فريق محلي في بريدة متخصص في تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة. هدفنا إشارة تلفاز واضحة وموثوقة لكل منزل ومحل، وفنيونا يعرفون أسطح ومباني وطقس بريدة جيدًا.",
     story2: "نبقي الأمور بسيطة — سعر واضح قبل البدء، عمل مرتب، وضمان مكتوب. سواء دش واحد لمنزل أو نظام مركزي لعمارة أو كاميرات مراقبة لمحل، نعامل كل عمل بنفس الاهتمام.",
