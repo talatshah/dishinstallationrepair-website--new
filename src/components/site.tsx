@@ -112,6 +112,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   // state, kept while navigating); it is never persisted, so a reload
   // or new visit always returns to Arabic.
   const [lang, setLangState] = useState<Lang>("ar");
+  const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => {
     // Clear any language choice stored by earlier versions so it can
     // never override the Arabic default again.
@@ -158,13 +159,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           isAr ? "font-ar" : "font-body"
         }`}
       >
-        <header className="sticky top-0 z-40 border-b border-primary-foreground/10 bg-ink/85 backdrop-blur-md">
-          <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-            <Link to={localizedPath("/", lang) as never} className="flex items-center gap-3">
+        <header className="sticky top-0 z-40 border-b border-primary-foreground/10 bg-ink/95 backdrop-blur-md">
+          <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:h-24 sm:px-8">
+            <Link to={localizedPath("/", lang) as never} className="flex min-w-0 items-center">
               <img
                 src="/images/buraydah-satellite-wordmark.svg"
                 alt="Buraydah Satellite — Dish & CCTV Installation"
-                className="h-[68px] w-auto max-w-[290px] object-contain"
+                className="h-12 w-auto max-w-[205px] object-contain sm:h-[68px] sm:max-w-[290px]"
                 width="290"
                 height="62"
               />
@@ -175,41 +176,55 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   key={l.to}
                   to={localizedPath(l.to, lang) as never}
                   activeOptions={{ exact: true }}
-                  className="rounded-full px-4 py-2 text-sm font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground"
+                  className="rounded-full px-3 py-2 text-sm font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground lg:px-4"
                   activeProps={{ className: "bg-primary-foreground/10 text-mint" }}
                 >
                   {l.l}
                 </Link>
               ))}
             </nav>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <button
                 onClick={() => setLang(isAr ? "en" : "ar")}
-                className="rounded-full bg-primary-foreground/10 px-3 py-2 text-xs font-medium text-primary-foreground/80 ring-1 ring-primary-foreground/15 transition-colors hover:bg-primary-foreground/20"
+                className="min-h-10 rounded-full bg-primary-foreground/10 px-3 py-2 text-xs font-medium text-primary-foreground/80 ring-1 ring-primary-foreground/15 transition-colors hover:bg-primary-foreground/20"
               >
                 {t.langLabel}
               </button>
               <a
                 href={PHONE_TEL}
-                className="hidden rounded-full bg-mint px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:inline-flex"
+                className="hidden min-h-10 items-center rounded-full bg-mint px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:inline-flex"
               >
                 {t.call}
               </a>
+              <button
+                type="button"
+                onClick={() => setMobileOpen((open) => !open)}
+                aria-label={mobileOpen ? (isAr ? "إغلاق القائمة" : "Close menu") : (isAr ? "فتح القائمة" : "Open menu")}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-site-navigation"
+                className="inline-flex size-10 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground ring-1 ring-primary-foreground/15 md:hidden"
+              >
+                <span aria-hidden className="text-xl leading-none">{mobileOpen ? "×" : "☰"}</span>
+              </button>
             </div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto border-t border-primary-foreground/10 px-4 py-2 md:hidden">
-            {t.links.map((l) => (
-              <Link
-                key={l.to}
-                to={localizedPath(l.to, lang) as never}
-                activeOptions={{ exact: true }}
-                className="shrink-0 rounded-full px-3 py-1.5 text-xs font-medium text-primary-foreground/70"
-                activeProps={{ className: "bg-primary-foreground/10 text-mint" }}
-              >
-                {l.l}
-              </Link>
-            ))}
-          </nav>
+          {mobileOpen ? (
+            <nav id="mobile-site-navigation" className="grid gap-1 border-t border-primary-foreground/10 bg-ink px-4 py-3 md:hidden">
+              {t.links.map((l) => (
+                <Link
+                  key={l.to}
+                  to={localizedPath(l.to, lang) as never}
+                  onClick={() => setMobileOpen(false)}
+                  activeOptions={{ exact: true }}
+                  className="flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-medium text-primary-foreground/80 hover:bg-primary-foreground/10"
+                  activeProps={{ className: "bg-primary-foreground/10 text-mint" }}
+                >
+                  {l.l}
+                </Link>
+              ))}
+              <a href={PHONE_TEL} className="mt-1 flex min-h-11 items-center justify-center rounded-xl bg-mint px-4 py-2 text-sm font-bold text-ink">{t.call}</a>
+            </nav>
+          ) : null}
         </header>
 
         {children}
@@ -266,12 +281,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </footer>
 
         <div className="fixed inset-x-0 bottom-0 z-50 border-t border-primary-foreground/10 bg-ink/90 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-8">
             <p className="hidden text-sm text-primary-foreground/80 sm:block">{t.sticky}</p>
             <div className="flex w-full items-center gap-2 sm:w-auto">
               <a
                 href={PHONE_TEL}
-                className="inline-flex flex-1 items-center justify-center rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-ink hover:bg-primary-foreground sm:flex-none"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-mint px-3 py-2.5 text-sm font-semibold text-ink hover:bg-primary-foreground sm:flex-none sm:px-5"
               >
                 {t.call}
               </a>
@@ -279,7 +294,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 href={whatsappUrl(lang, pathname.includes("cctv") ? "cctv" : pathname.includes("dish") ? "dish" : "general")}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center rounded-full bg-primary-foreground/10 px-5 py-2.5 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 hover:bg-primary-foreground/20 sm:flex-none"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary-foreground/10 px-3 py-2.5 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 hover:bg-primary-foreground/20 sm:flex-none sm:px-5"
               >
                 {t.whats}
               </a>
@@ -294,9 +309,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 export function PageHero({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
     <section className="bg-ink text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mint">{kicker}</p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">{title}</h1>
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">{title}</h1>
         {sub && <p className="mt-4 max-w-2xl text-primary-foreground/70 text-pretty">{sub}</p>}
       </div>
     </section>
@@ -338,22 +353,22 @@ export function ServiceHero({
     <section className="relative overflow-hidden bg-ink text-primary-foreground">
       <div aria-hidden className="absolute -top-40 end-0 size-96 rounded-full bg-teal/20 blur-3xl" />
       <div aria-hidden className="absolute -bottom-48 start-0 size-96 rounded-full bg-mint/10 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
         <div>
           <span className="inline-flex animate-fade items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-medium text-mint ring-1 ring-primary-foreground/15">
             <span className="size-1.5 rounded-full bg-mint" />
             {kicker}
           </span>
-          <h1 className="mt-6 animate-rise font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+          <h1 className="mt-5 animate-rise font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:mt-6 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
             {title}
           </h1>
           <p className="mt-5 max-w-[52ch] animate-rise text-base text-pretty text-primary-foreground/70 [animation-delay:120ms] sm:text-lg">
             {sub}
           </p>
-          <div className="mt-8 flex animate-rise flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:flex-wrap">
+          <div className="mt-6 flex animate-rise flex-col gap-3 [animation-delay:240ms] sm:mt-8 sm:flex-row sm:flex-wrap">
             <a
               href={PHONE_TEL}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:py-3"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-mint px-4 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-primary-foreground sm:w-auto sm:px-6 sm:py-3"
             >
               {callLabel}
               <span dir="ltr" className="font-body">
@@ -364,7 +379,7 @@ export function ServiceHero({
               href={whatsHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-foreground/10 px-6 py-3.5 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20 sm:py-3"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary-foreground/10 px-6 py-3.5 text-sm font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-primary-foreground/20 sm:w-auto sm:py-3"
             >
               {whatsLabel}
             </a>
