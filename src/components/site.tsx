@@ -160,14 +160,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         }`}
       >
         <header className="sticky top-0 z-40 border-b border-primary-foreground/10 bg-ink/85 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+          <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
             <Link to={localizedPath("/", lang) as never} className="flex items-center gap-3">
               <img
-                src="/images/buraydah-satellite-logo.svg"
+                src="/images/buraydah-satellite-wordmark.svg"
                 alt="Buraydah Satellite — Dish Installation & Repair"
-                className="h-11 w-auto max-w-[230px] object-contain"
-                width="230"
-                height="48"
+                className="h-[68px] w-auto max-w-[290px] object-contain"
+                width="290"
+                height="62"
               />
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
