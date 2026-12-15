@@ -40,6 +40,7 @@ const slides = [
   { src: hero1, en: "Technician aligning a satellite dish on a rooftop at dusk", ar: "فني دش يضبط إشارة الدش على سطح منزل" },
   { src: hero2, en: "Close-up of hands calibrating a satellite dish LNB", ar: "لقطة قريبة لضبط محول الدش" },
   { src: hero3, en: "Rooftops covered with satellite dishes at golden hour", ar: "أسطح مملوءة بأطباق الدش وقت الغروب" },
+  { src: "/images/cctv-camera-installation-buraydah.svg", en: "CCTV security camera installation for a Buraydah property", ar: "تركيب كاميرات مراقبة في بريدة" },
 ];
 
 
@@ -49,7 +50,7 @@ const copy = {
     brandTag: "Dish & CCTV Services",
     langLabel: "عربي",
     callNow: "Call now",
-    badge: "Signal locked · Buraydah",
+    badge: "Dish & CCTV services · Buraydah",
     h1: "Dish & CCTV installation in Buraydah",
     sub: "Professional satellite dish and receiver installation and repair, plus CCTV camera installation for homes and shops across Buraydah — same-day response.",
     ctaCall: "Call",
@@ -60,7 +61,7 @@ const copy = {
       { t: "Certified technicians", d: "Trained & insured" },
     ],
     kicker: "What we do",
-    h2: "Every signal, handled end to end.",
+    h2: "Dish and CCTV solutions for homes and businesses.",
     services: [
       { t: "Dish Installation", d: "New dish mounted, cabled and locked to the strongest signal.", img: "/images/dish-installation-buraydah.svg", alt: "Dish technician installing a satellite dish in Buraydah", to: "/dish-installation" },
       { t: "TV Setup", d: "Receivers, decoders and channel lists configured for you." },
@@ -92,7 +93,7 @@ const copy = {
     brandTag: "خدمات الدش وكاميرات المراقبة",
     langLabel: "EN",
     callNow: "اتصل الآن",
-    badge: "إشارة ثابتة · بريدة",
+    badge: "خدمات الدش وكاميرات المراقبة · بريدة",
     h1: "تركيب الدش وكاميرات المراقبة في بريدة",
     sub: "تركيب وصيانة الدش والرسيفر، وتركيب كاميرات المراقبة للمنازل والمحلات في بريدة — زيارة في نفس اليوم.",
     ctaCall: "اتصل",
@@ -103,7 +104,7 @@ const copy = {
       { t: "فنيون معتمدون", d: "مدربون ومؤمنون" },
     ],
     kicker: "خدماتنا",
-    h2: "كل إشارة، نعتني بها من البداية للنهاية.",
+    h2: "خدمات الدش وكاميرات المراقبة للمنازل والمحلات.",
     services: [
       { t: "تركيب دش", d: "تركيب دش جديد مع التوصيل وضبط الإشارة على أقوى قمر.", img: "/images/dish-installation-buraydah.svg", alt: "فني دش يركب دش في بريدة", to: "/dish-installation" },
       { t: "برمجة الرسيفر", d: "برمجة الرسيفر وضبط قوائم القنوات والمفضلة لك." },
