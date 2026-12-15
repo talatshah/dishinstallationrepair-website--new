@@ -122,3 +122,45 @@
     font-family: var(--font-body);
   }
 }
+
+
+/* Small-screen layout safeguards */
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  summary,
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 380px) {
+  .font-ar h1 {
+    overflow-wrap: anywhere;
+  }
+}
