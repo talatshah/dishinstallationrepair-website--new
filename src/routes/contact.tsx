@@ -17,8 +17,8 @@ export function contactHead(lang: Lang) {
 }
 
 const c = {
-  en: { k: "Contact", h: "Get in touch", s: "Call or WhatsApp us — we usually reply within minutes.", phone: "Phone", email: "Email", addr: "Address", hours: "Hours", hoursV: "Daily, 8am – 10pm", call: "Call now", wa: "WhatsApp", map: "Our location on Google Maps" },
-  ar: { k: "اتصل بنا", h: "تواصل معنا", s: "اتصل أو راسلنا على واتساب — نرد عادة خلال دقائق.", phone: "الهاتف", email: "البريد الإلكتروني", addr: "العنوان", hours: "أوقات العمل", hoursV: "يوميًا، 8 صباحًا – 10 مساءً", call: "اتصل الآن", wa: "واتساب", map: "موقعنا على خرائط جوجل" },
+  en: { k: "Contact", h: "Contact our dish and CCTV team", s: "Need satellite dish or receiver installation and repair, or CCTV cameras? Call or WhatsApp us — we usually reply within minutes.", phone: "Phone", email: "Email", addr: "Address", hours: "Hours", hoursV: "Daily, 8am – 10pm", call: "Call now", wa: "WhatsApp", map: "Our location on Google Maps" },
+  ar: { k: "اتصل بنا", h: "تواصل معنا لخدمات الدش وكاميرات المراقبة", s: "تحتاج تركيب أو صيانة دش ورسيفر، أو تركيب كاميرات مراقبة؟ اتصل أو راسلنا على واتساب — نرد عادة خلال دقائق.", phone: "الهاتف", email: "البريد الإلكتروني", addr: "العنوان", hours: "أوقات العمل", hoursV: "يوميًا، 8 صباحًا – 10 مساءً", call: "اتصل الآن", wa: "واتساب", map: "موقعنا على خرائط جوجل" },
 } as const;
 
 export function ContactPage() {
