@@ -87,11 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Satellite dish and receiver installation and repair, plus CCTV security camera installation in Buraydah, Saudi Arabia. Same-day service. Call +966 56 812 2512.",
       },
-      { name: "author", content: "Buraydah Satellite Dish Installation Services" },
+      { name: "author", content: "Buraydah Satellite — Dish & CCTV Installation Services" },
       { property: "og:site_name", content: "Buraydah Satellite Dish Installation Services" },
       {
         property: "og:title",
-        content: "Buraydah Satellite Dish Installation & Repair Services",
+        content: "Buraydah Satellite — Dish & CCTV Installation Services",
       },
       {
         property: "og:description",
