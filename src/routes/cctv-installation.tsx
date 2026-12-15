@@ -14,7 +14,7 @@ export function cctvHead(lang: Lang) {
     {
       title: "CCTV Camera Installation in Buraydah | Security Cameras",
       description:
-        "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing, with a written warranty. Call +966 56 812 2512.",
+        "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing, Call +966 56 812 2512.",
       keywords:
         "CCTV installation Buraydah, security camera installation Buraydah, CCTV technician Buraydah, DVR setup Buraydah",
       image: "/images/cctv-camera-installation-buraydah.svg",
@@ -22,7 +22,7 @@ export function cctvHead(lang: Lang) {
     {
       title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة",
       description:
-        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل، مع ضمان مكتوب. اتصل +966 56 812 2512.",
+        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل. اتصل +966 56 812 2512.",
       keywords:
         "تركيب كاميرات مراقبة بريدة, فني كاميرات بريدة, كاميرات مراقبة بريدة, تركيب كاميرات بريدة",
       image: "/images/cctv-camera-installation-buraydah.svg",
@@ -34,8 +34,8 @@ export function cctvHead(lang: Lang) {
       serviceType: lang === "ar" ? "تركيب كاميرات مراقبة" : "CCTV camera installation",
       description:
         lang === "ar"
-          ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل وضمان مكتوب."
-          : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing and a written warranty.",
+          ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل."
+          : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing.",
       image: "/images/cctv-camera-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
@@ -46,9 +46,9 @@ const c = {
   en: {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
-    sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone, with a written warranty.",
+    sub: "Keep an eye on your home, shop or warehouse from anywhere. CCTV cameras installed, connected and configured on your phone.",
     intro:
-      "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working before we leave, and back every installation with a written warranty.",
+      "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working before we leave, and test every installation before completion.",
     incK: "What we install",
     incH: "A camera for every corner that matters.",
     inc: [
@@ -65,7 +65,7 @@ const c = {
       { t: "Call or WhatsApp", d: "Tell us the property and the areas you want covered." },
       { t: "Free advice & quote", d: "We suggest the right camera count and give a clear price." },
       { t: "Same-day install", d: "Cameras mounted, wired and connected the same visit." },
-      { t: "Training & warranty", d: "We set up viewing on your phone and hand you a written warranty." },
+      { t: "Phone setup & testing", d: "We set up viewing on your phone and test the system with you." },
     ],
     areaK: "Areas we cover",
     areaH: "CCTV installation across all of Buraydah.",
@@ -91,7 +91,7 @@ const c = {
     detailH: "Security camera installation for homes, shops and warehouses in Buraydah.",
     detail: [
       "Looking for CCTV camera installation in Buraydah? Our CCTV technician installs indoor and outdoor security cameras for homes and villas, shops, offices and warehouses across Buraydah. We help you choose the right number of cameras, mount them where they cover entrances, yards, parking and stock areas, and route the cabling neatly along walls and ceilings.",
-      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We confirm the price before installation begins, show you the system working, set up the app on your phone, and cover the work with a written warranty. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
+      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We confirm the price before installation begins, show you the system working, set up the app on your phone, and test the system before completion. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
     ],
     useK: "Where we install",
     useH: "Camera systems for every property type.",
@@ -118,9 +118,9 @@ const c = {
   ar: {
     kicker: "كاميرات المراقبة",
     h1: "تركيب كاميرات مراقبة بريدة",
-    sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل، مع ضمان مكتوب.",
+    sub: "فني كاميرات مراقبة في بريدة — راقب منزلك أو محلك أو مستودعك من أي مكان. تركيب الكاميرات وتوصيلها وضبط المشاهدة على الموبايل.",
     intro:
-      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر، وكل تركيب مغطى بضمان مكتوب.",
+      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر، ونفحص كل تركيب قبل المغادرة.",
     incK: "ماذا نركب",
     incH: "كاميرا لكل زاوية تهمك.",
     inc: [
@@ -137,7 +137,7 @@ const c = {
       { t: "اتصل أو واتساب", d: "أخبرنا بنوع العقار والمناطق التي تريد تغطيتها." },
       { t: "استشارة وسعر", d: "نقترح عدد الكاميرات المناسب ونعطيك سعرًا واضحًا." },
       { t: "تركيب في نفس اليوم", d: "نثبت الكاميرات ونوصلها في نفس الزيارة." },
-      { t: "شرح وضمان", d: "نضبط المشاهدة على موبايلك ونسلمك ضمانًا مكتوبًا." },
+      { t: "شرح وفحص", d: "نضبط المشاهدة على موبايلك ونفحص النظام معك." },
     ],
     areaK: "مناطق الخدمة",
     areaH: "تركيب كاميرات مراقبة في كل أحياء بريدة.",
@@ -163,7 +163,7 @@ const c = {
     detailH: "تركيب كاميرات مراقبة للمنازل والمحلات والمستودعات في بريدة.",
     detail: [
       "تبحث عن تركيب كاميرات مراقبة بريدة أو فني كاميرات بريدة يركب لك النظام كاملًا؟ نركب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة. نساعدك في اختيار عدد الكاميرات المناسب، ونثبتها بحيث تغطي المداخل والساحات والمواقف وأماكن البضاعة، مع تمديد مرتب للكابلات على الجدران والأسقف.",
-      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل، ونضبط التطبيق على موبايلك، والعمل مغطى بضمان مكتوب. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
+      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل، ونضبط التطبيق على موبايلك، ونفحص النظام قبل المغادرة. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
     ],
     useK: "أين نركب",
     useH: "أنظمة كاميرات لكل نوع عقار.",
@@ -223,7 +223,7 @@ export function CctvPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8">
           <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">01</span><div><p className="text-sm font-semibold">{lang === "ar" ? "زيارة في نفس اليوم" : "Same-day visits"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "في معظم أحياء بريدة" : "Across most of Buraydah"}</p></div></div>
           <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">02</span><div><p className="text-sm font-semibold">{lang === "ar" ? "سعر واضح قبل العمل" : "Clear price first"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "بدون مبالغ خفية" : "No hidden extras"}</p></div></div>
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "ضمان مكتوب" : "Written warranty"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-mint/15 font-display font-bold text-mint ring-1 ring-mint/30">03</span><div><p className="text-sm font-semibold">{lang === "ar" ? "فحص نهائي" : "Final testing"}</p><p className="text-xs text-primary-foreground/55">{lang === "ar" ? "على التركيب والصيانة" : "On installation and repairs"}</p></div></div>
         </div>
       </section>
 
