@@ -11,8 +11,8 @@ export function servicesHead(lang: Lang) {
   return pageHead(
     lang,
     "/services",
-    { title: "Dish, Receiver & CCTV Services in Buraydah", description: "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation across Buraydah. Same-day visits, written warranty. Call +966 56 812 2512.", keywords: "dish services Buraydah, satellite dish repair Buraydah, CCTV installation Buraydah" },
-    { title: "خدمات الدش والستلايت وكاميرات المراقبة في بريدة", description: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة. زيارة في نفس اليوم وضمان مكتوب. اتصل +966 56 812 2512.", keywords: "فني دش بريدة, تركيب دش بريدة, صيانة دش, تركيب كاميرات مراقبة بريدة" },
+    { title: "Dish, Receiver & CCTV Services in Buraydah", description: "Satellite dish installation, dish repair, signal alignment, receiver programming and CCTV camera installation across Buraydah. Same-day visits daily 8am-10pm, price confirmed before work. Call +966 56 812 2512.", keywords: "dish services Buraydah, satellite dish repair Buraydah, CCTV installation Buraydah" },
+    { title: "خدمات الدش والستلايت وكاميرات المراقبة في بريدة", description: "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة. زيارة في نفس اليوم والسعر مؤكد قبل العمل. اتصل +966 56 812 2512.", keywords: "فني دش بريدة, تركيب دش بريدة, صيانة دش, تركيب كاميرات مراقبة بريدة" },
   );
 }
 

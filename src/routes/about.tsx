@@ -22,13 +22,13 @@ const c = {
     h: "Your local satellite dish specialists",
     s: "Based in At Taghirah, Buraydah — serving homes and businesses across the city.",
     story: "Buraydah Satellite Dish Installation Services is a local business dedicated to one thing: giving every home and business a clear, reliable TV signal. Our technicians install, align and repair satellite dishes every day, so we know the roofs, weather and buildings of Buraydah well.",
-    story2: "We keep it simple — honest prices shared upfront, neat work, and a written warranty. Whether it is a single dish on a house or a central system for a building, we treat every job with the same care.",
+    story2: "We keep it simple — honest prices shared upfront and neat, tidy work. Whether it is a single dish on a house or a central system for a building, we treat every job with the same care.",
     valH: "What we stand for",
     vals: [
       { t: "Honest pricing", d: "Clear quote before we start. No surprises." },
       { t: "Quality work", d: "Proper mounts, sealed connectors, tidy cables." },
       { t: "Fast response", d: "Same-day visits across Buraydah." },
-      { t: "Real warranty", d: "Written warranty on every job." },
+      { t: "Open daily", d: "8am-10pm, every day of the week." },
     ],
   },
   ar: {
@@ -36,13 +36,13 @@ const c = {
     h: "فني دش وكاميرات مراقبة محلي في بريدة",
     s: "مقرنا في التغيره، بريدة — نخدم المنازل والشركات في كل المدينة.",
     story: "نحن فريق محلي في بريدة متخصص في تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة. هدفنا إشارة تلفاز واضحة وموثوقة لكل منزل ومحل، وفنيونا يعرفون أسطح ومباني وطقس بريدة جيدًا.",
-    story2: "نبقي الأمور بسيطة — سعر واضح قبل البدء، عمل مرتب، وضمان مكتوب. سواء دش واحد لمنزل أو نظام مركزي لعمارة أو كاميرات مراقبة لمحل، نعامل كل عمل بنفس الاهتمام.",
+    story2: "نبقي الأمور بسيطة — سعر واضح قبل البدء وعمل مرتب ونظيف. سواء دش واحد لمنزل أو نظام مركزي لعمارة أو كاميرات مراقبة لمحل، نعامل كل عمل بنفس الاهتمام.",
     valH: "قيمنا",
     vals: [
       { t: "أسعار صادقة", d: "سعر واضح قبل البدء. بدون مفاجآت." },
       { t: "جودة العمل", d: "قواعد متينة ووصلات محكمة وكابلات مرتبة." },
       { t: "استجابة سريعة", d: "زيارات في نفس اليوم في بريدة." },
-      { t: "ضمان حقيقي", d: "ضمان مكتوب على كل عمل." },
+      { t: "مفتوح يوميًا", d: "من 8 صباحًا حتى 10 مساءً كل يوم." },
     ],
   },
 } as const;
