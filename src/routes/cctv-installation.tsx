@@ -47,7 +47,7 @@ const c = {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
     sub: "Watch your home or shop from your phone — CCTV cameras with night vision installed in Buraydah, same-day visits and the price confirmed before we start.",
-    urgency: "We reply fast on calls and WhatsApp — send a photo of the problem and get the price before the visit.",
+    urgency: "Send a photo of the problem on WhatsApp and get instant guidance and the right solution before the visit.",
     midCta: "Want to watch your place from your phone? Book today's visit.",
     heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
@@ -122,7 +122,7 @@ const c = {
     kicker: "كاميرات المراقبة",
     h1: "تركيب كاميرات مراقبة بريدة",
     sub: "راقب منزلك أو محلك من جوالك — تركيب كاميرات مراقبة برؤية ليلية في بريدة، زيارة في نفس اليوم والسعر مؤكد قبل البدء.",
-    urgency: "نرد بسرعة على المكالمات ورسائل الواتساب — أرسل صورة المشكلة على الواتساب ونعطيك السعر قبل الزيارة.",
+    urgency: "أرسل صورة المشكلة على الواتساب واحصل على الحل والمشورة فورًا قبل الزيارة.",
     midCta: "تريد مشاهدة مكانك من جوالك؟ احجز زيارة اليوم.",
     heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:

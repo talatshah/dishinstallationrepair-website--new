@@ -47,7 +47,7 @@ const c = {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
     sub: "Weak signal or a picture that keeps freezing? We fix it today in Buraydah — dish installation, repair, signal alignment and receiver programming, with the price confirmed before we start.",
-    urgency: "We reply fast on calls and WhatsApp — send a photo of the problem and get the price before the visit.",
+    urgency: "Send a photo of the problem on WhatsApp and get instant guidance and the right solution before the visit.",
     midCta: "Signal still weak? Get it fixed today in Buraydah.",
     heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
@@ -122,7 +122,7 @@ const c = {
     kicker: "تركيب دش وستلايت",
     h1: "فني دش بريدة — تركيب وصيانة الدش",
     sub: "إشارة ضعيفة أو صورة تتقطع؟ نصلحها اليوم في بريدة — تركيب وصيانة الدش وضبط الإشارة وبرمجة الرسيفر، والسعر مؤكد قبل البدء.",
-    urgency: "نرد بسرعة على المكالمات ورسائل الواتساب — أرسل صورة المشكلة على الواتساب ونعطيك السعر قبل الزيارة.",
+    urgency: "أرسل صورة المشكلة على الواتساب واحصل على الحل والمشورة فورًا قبل الزيارة.",
     midCta: "الإشارة ما زالت ضعيفة؟ أصلحها اليوم في بريدة.",
     heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
