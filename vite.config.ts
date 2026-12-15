@@ -12,7 +12,13 @@ export default defineConfig({
     tsConfigPaths(),
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
-    nitro({ preset: process.env.NITRO_PRESET ?? "node-server" }),
+    nitro({
+      preset: process.env.NITRO_PRESET ?? "node-server",
+      // Cloudflare preview deploys (wrangler versions upload) require a
+      // previews block in the generated wrangler config; empty = same
+      // settings as production (no separate preview bindings needed).
+      cloudflare: { wrangler: { previews: {} } },
+    }),
     viteReact(),
   ],
 });

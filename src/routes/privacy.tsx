@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/seo";
 import { LegalBody, PageHero, PHONE, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => privacyHead("en"),
+  head: () => privacyHead("ar"),
   component: PrivacyPage,
 });
 

@@ -3,7 +3,7 @@ import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsa
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
-  head: () => cctvHead("en"),
+  head: () => cctvHead("ar"),
   component: CctvPage,
 });
 
@@ -17,6 +17,7 @@ export function cctvHead(lang: Lang) {
         "CCTV camera installation in Buraydah for homes, villas and shops. Indoor and outdoor cameras, DVR/NVR setup, night vision and mobile viewing, with a written warranty. Call +966 56 812 2512.",
       keywords:
         "CCTV installation Buraydah, security camera installation Buraydah, CCTV technician Buraydah, DVR setup Buraydah",
+      image: "/images/cctv-camera-installation-buraydah.svg",
     },
     {
       title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة",
@@ -24,6 +25,7 @@ export function cctvHead(lang: Lang) {
         "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل، مع ضمان مكتوب. اتصل +966 56 812 2512.",
       keywords:
         "تركيب كاميرات مراقبة بريدة, فني كاميرات بريدة, كاميرات مراقبة بريدة, تركيب كاميرات بريدة",
+      image: "/images/cctv-camera-installation-buraydah.svg",
     },
     serviceFaqScripts({
       lang,
@@ -34,6 +36,7 @@ export function cctvHead(lang: Lang) {
         lang === "ar"
           ? "تركيب كاميرات مراقبة داخلية وخارجية في بريدة مع ضبط DVR/NVR والرؤية الليلية والمشاهدة من الموبايل وضمان مكتوب."
           : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing and a written warranty.",
+      image: "/images/cctv-camera-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
   );
@@ -75,6 +78,35 @@ const c = {
       { q: "How long do recordings stay?", a: "We set the storage so recordings keep for the period you want, typically 2 to 4 weeks." },
       { q: "Do the cameras work at night?", a: "Yes, we install infrared night-vision cameras that record clearly even in full darkness." },
       { q: "When will I know the price?", a: "We confirm the price before installation begins, after checking how many cameras and how much cabling your property needs." },
+      { q: "Do you install CCTV cameras for shops and warehouses in Buraydah?", a: "Yes. We install camera systems for homes, villas, shops, offices and warehouses across Buraydah, with DVR/NVR setup and mobile viewing." },
+      { q: "Can you repair my existing CCTV cameras?", a: "Yes. Our CCTV maintenance service covers cameras that stop recording, dark or blurry pictures, cabling faults and mobile app problems." },
+      { q: "Are night-vision cameras included?", a: "We install infrared night-vision cameras that record clearly in darkness, for entrances, yards and parking areas." },
+      { q: "What hours do you work?", a: "We work every day from 8am to 10pm, and same-day installation is available across most of Buraydah." },
+    ],
+    img1Alt: "CCTV technician installing a security camera on a villa wall in Buraydah",
+    img1Cap: "CCTV camera installation in Buraydah — outdoor cameras mounted and wired neatly.",
+    img2Alt: "Watching CCTV camera feeds on a smartphone after installation in Buraydah",
+    img2Cap: "Mobile viewing — watch your Buraydah home or shop cameras live from your phone.",
+    detailK: "CCTV services in detail",
+    detailH: "Security camera installation for homes, shops and warehouses in Buraydah.",
+    detail: [
+      "Looking for CCTV camera installation in Buraydah? Our CCTV technician installs indoor and outdoor security cameras for homes and villas, shops, offices and warehouses across Buraydah. We help you choose the right number of cameras, mount them where they cover entrances, yards, parking and stock areas, and route the cabling neatly along walls and ceilings.",
+      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We confirm the price before installation begins, show you the system working, set up the app on your phone, and cover the work with a written warranty. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
+    ],
+    useK: "Where we install",
+    useH: "Camera systems for every property type.",
+    uses: [
+      { t: "Homes & villas", d: "Outdoor cameras for entrances, driveways and yards, with mobile viewing so you can check your home from anywhere." },
+      { t: "Shops & offices", d: "Indoor and outdoor cameras covering the till, entrance and stock areas, recording day and night." },
+      { t: "Warehouses & yards", d: "Wide-coverage cameras for gates, loading areas and parking, with storage set for the retention period you want." },
+    ],
+    maintK: "Maintenance & support",
+    maintH: "CCTV maintenance in Buraydah, same team, same day.",
+    maint: [
+      { t: "Camera not recording", d: "We check the camera, cabling, power and recorder, then repair or replace the faulty part and test recording again." },
+      { t: "Dark or blurry picture", d: "Night-vision faults, dirty lenses and wrong angles fixed on site so footage stays clear day and night." },
+      { t: "Mobile app problems", d: "If you cannot watch cameras on your phone, we reconnect the system and set up mobile viewing again." },
+      { t: "Adding more cameras", d: "Extend an existing system with extra cameras and more storage, priced clearly before we start." },
     ],
     ctaH: "Protect your property today.",
     ctaP: "Call or WhatsApp us — we'll recommend the right setup and price it on the spot.",
@@ -118,6 +150,35 @@ const c = {
       { q: "كم تبقى التسجيلات محفوظة؟", a: "نضبط التخزين بحيث تبقى التسجيلات للمدة التي تريدها، عادة من أسبوعين إلى 4 أسابيع." },
       { q: "هل تعمل الكاميرات ليلًا؟", a: "نعم، نركب كاميرات رؤية ليلية بالأشعة تحت الحمراء تسجل بوضوح حتى في الظلام الكامل." },
       { q: "متى أعرف سعر تركيب الكاميرات؟", a: "نؤكد السعر قبل بدء التركيب، بعد معرفة عدد الكاميرات وطول التمديدات التي يحتاجها عقارك." },
+      { q: "هل تركبون كاميرات مراقبة للمحلات والمستودعات في بريدة؟", a: "نعم. نركب أنظمة كاميرات للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة، مع ضبط DVR/NVR والمشاهدة من الجوال." },
+      { q: "هل تصلحون كاميرات المراقبة الموجودة عندي؟", a: "نعم. صيانة كاميرات مراقبة لدينا تشمل الكاميرات التي توقفت عن التسجيل، والصورة المظلمة أو غير الواضحة، وأعطال الكابلات، ومشاكل تطبيق الجوال." },
+      { q: "هل الكاميرات فيها رؤية ليلية؟", a: "نركب كاميرات رؤية ليلية بالأشعة تحت الحمراء تسجل بوضوح في الظلام، للمداخل والساحات والمواقف." },
+      { q: "ما هي أوقات عملكم؟", a: "نعمل كل يوم من 8 صباحًا حتى 10 مساءً، والتركيب في نفس اليوم متاح في معظم أحياء بريدة." },
+    ],
+    img1Alt: "فني كاميرات مراقبة يركب كاميرا على جدار فيلا في بريدة",
+    img1Cap: "تركيب كاميرات مراقبة بريدة — كاميرات خارجية مثبتة وموصلة بتمديد مرتب.",
+    img2Alt: "مشاهدة كاميرات المراقبة من الجوال بعد التركيب في بريدة",
+    img2Cap: "مشاهدة الكاميرات من الجوال — راقب منزلك أو محلك في بريدة مباشرة من هاتفك.",
+    detailK: "خدمات الكاميرات بالتفصيل",
+    detailH: "تركيب كاميرات مراقبة للمنازل والمحلات والمستودعات في بريدة.",
+    detail: [
+      "تبحث عن تركيب كاميرات مراقبة بريدة أو فني كاميرات بريدة يركب لك النظام كاملًا؟ نركب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة. نساعدك في اختيار عدد الكاميرات المناسب، ونثبتها بحيث تغطي المداخل والساحات والمواقف وأماكن البضاعة، مع تمديد مرتب للكابلات على الجدران والأسقف.",
+      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل، ونضبط التطبيق على موبايلك، والعمل مغطى بضمان مكتوب. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
+    ],
+    useK: "أين نركب",
+    useH: "أنظمة كاميرات لكل نوع عقار.",
+    uses: [
+      { t: "المنازل والفلل", d: "كاميرات خارجية للمداخل والمواقف والساحات، مع مشاهدة من الجوال لتطمئن على منزلك من أي مكان." },
+      { t: "المحلات والمكاتب", d: "كاميرات داخلية وخارجية تغطي الكاشير والمدخل وأماكن البضاعة، بتسجيل ليلًا ونهارًا." },
+      { t: "المستودعات والساحات", d: "كاميرات بتغطية واسعة للبوابات ومناطق التحميل والمواقف، مع تخزين مضبوط لمدة الحفظ التي تريدها." },
+    ],
+    maintK: "الصيانة والدعم",
+    maintH: "صيانة كاميرات مراقبة في بريدة، نفس الفريق وفي نفس اليوم.",
+    maint: [
+      { t: "كاميرا لا تسجل", d: "نفحص الكاميرا والكابلات والكهرباء وجهاز التسجيل، ثم نصلح أو نستبدل القطعة التالفة ونختبر التسجيل من جديد." },
+      { t: "صورة مظلمة أو غير واضحة", d: "نصلح أعطال الرؤية الليلية وننظف العدسات ونضبط الزوايا في الموقع لتبقى الصورة واضحة ليلًا ونهارًا." },
+      { t: "مشاكل تطبيق الجوال", d: "إذا لم تستطع مشاهدة الكاميرات من الجوال، نعيد توصيل النظام ونضبط المشاهدة من جديد." },
+      { t: "إضافة كاميرات جديدة", d: "نوسع النظام الحالي بكاميرات إضافية وتخزين أكبر، بسعر واضح قبل أن نبدأ." },
     ],
     ctaH: "تحتاج فني كاميرات مراقبة في بريدة؟",
     ctaP: "اتصل أو راسلنا على واتساب — نقترح النظام المناسب ونعطيك السعر فورًا.",
@@ -139,10 +200,57 @@ export function CctvPage() {
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
 
+      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
+        <figure>
+          <img src="/images/cctv-camera-installation-buraydah.svg" alt={t.img1Alt} width={1400} height={933} loading="eager" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img1Cap}</figcaption>
+        </figure>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.incK} title={t.incH} />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.inc.map((s, i) => (
+            <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
+              <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 font-display text-lg font-semibold">{s.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 pb-16 sm:px-8">
+        <SectionHead kicker={t.detailK} title={t.detailH} />
+        {t.detail.map((d, i) => (
+          <p key={i} className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty">{d}</p>
+        ))}
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
+        <figure>
+          <img src="/images/cctv-mobile-monitoring-buraydah.svg" alt={t.img2Alt} width={1400} height={933} loading="lazy" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img2Cap}</figcaption>
+        </figure>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <SectionHead kicker={t.useK} title={t.useH} />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.uses.map((s, i) => (
+            <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
+              <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 font-display text-lg font-semibold">{s.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <SectionHead kicker={t.maintK} title={t.maintH} />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.maint.map((s, i) => (
             <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
               <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-display text-lg font-semibold">{s.t}</h3>

@@ -3,7 +3,7 @@ import { PageHero, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsa
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/dish-installation")({
-  head: () => dishHead("en"),
+  head: () => dishHead("ar"),
   component: DishPage,
 });
 
@@ -17,6 +17,7 @@ export function dishHead(lang: Lang) {
         "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits, price confirmed before work, written warranty. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, signal alignment Buraydah",
+      image: "/images/dish-installation-buraydah.svg",
     },
     {
       title: "فني دش بريدة | تركيب وصيانة الدش والستلايت وضبط الإشارة",
@@ -24,6 +25,7 @@ export function dishHead(lang: Lang) {
         "فني دش في بريدة لتركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر. زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً، سعر واضح قبل العمل وضمان مكتوب. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, ضبط إشارة الدش, برمجة رسيفر بريدة, تركيب ستلايت بريدة",
+      image: "/images/dish-installation-buraydah.svg",
     },
     serviceFaqScripts({
       lang,
@@ -34,6 +36,7 @@ export function dishHead(lang: Lang) {
         lang === "ar"
           ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم وضمان مكتوب."
           : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits and a written warranty.",
+      image: "/images/dish-installation-buraydah.svg",
       faqs: c[lang].faqs,
     }),
   );
@@ -75,6 +78,35 @@ const c = {
       { q: "Which satellites can you set up?", a: "Arabsat, Nilesat, Hotbird, Eutelsat and others — just tell us the channels you want." },
       { q: "Do you also fix receivers?", a: "Yes, we configure and troubleshoot receivers, decoders and TV settings on site, including receiver programming and channel lists." },
       { q: "My dish lost signal. Can you fix it?", a: "Yes. We check the dish alignment, LNB and cables, then re-align the dish and restore the signal, usually in the same visit." },
+      { q: "Do you install Nilesat, Arabsat and Hotbird in Buraydah?", a: "Yes. We install and align dishes for Nilesat, Arabsat, Hotbird and other satellites, then programme the receiver with the channels you want." },
+      { q: "Can you move my dish to a new home in Buraydah?", a: "Yes. We remove the dish, reinstall it at the new home, re-align the signal and programme the receiver in the same visit." },
+      { q: "Why is my picture freezing even though the dish looks fine?", a: "Freezing usually means weak signal, a worn LNB or a damaged cable. Our technician tests the signal strength and replaces faulty parts where needed." },
+      { q: "What hours do you work?", a: "We work every day from 8am to 10pm, and same-day visits are available across most of Buraydah." },
+    ],
+    img1Alt: "Dish technician installing a satellite dish on a villa rooftop in Buraydah",
+    img1Cap: "Satellite dish installation in Buraydah — secure rooftop mounting by our dish technician.",
+    img2Alt: "Dish technician aligning the LNB and checking signal strength in Buraydah",
+    img2Cap: "Signal alignment in Buraydah — precise LNB adjustment for a stable picture.",
+    detailK: "Dish services in detail",
+    detailH: "Dish installation, satellite setup and dish repair in Buraydah.",
+    detail: [
+      "Looking for satellite dish installation in Buraydah? Our dish technician installs new dishes for villas, apartments and shops, mounts them securely on roofs, walls or balconies, and routes the cable neatly to your receiver. We set up Nilesat, Arabsat and Hotbird, programme the receiver with your favourite channels, and test every channel with you before we leave.",
+      "Already have a dish but the picture keeps freezing? Our dish repair and signal alignment service in Buraydah covers weak signal, signal loss after wind, damaged LNBs and worn cables. We re-align the dish, replace faulty parts where needed, and confirm the price before any work starts. Receiver programming in Buraydah is also available on its own if your channels have disappeared or the receiver was reset.",
+    ],
+    probK: "Common problems",
+    probH: "Dish problems we fix the same day.",
+    probs: [
+      { t: "Signal lost after wind", d: "Strong wind can shift the dish out of alignment. We re-align it, re-secure the mount and restore the signal, usually in the same visit." },
+      { t: "Weak or freezing picture", d: "Pixelation and freezing usually mean weak signal, a worn LNB or a damaged cable. We test the signal, find the cause and fix it on site." },
+      { t: "Receiver not working", d: "Missing channels, a reset receiver or wrong satellite settings — we reprogramme the receiver and rebuild your channel list." },
+    ],
+    whyK: "Why choose us",
+    whyH: "A Buraydah dish technician you can call any day.",
+    why: [
+      { t: "Same-day visits", d: "Call between 8am and 10pm, every day, and in most of Buraydah we reach you the same day." },
+      { t: "Price confirmed first", d: "You know the exact price before work begins — no hidden extras afterwards." },
+      { t: "Written warranty", d: "Every installation and repair is covered by a written warranty." },
+      { t: "One call for dish & CCTV", d: "Dish, receiver and CCTV camera work from the same local team — call +966 56 812 2512." },
     ],
     ctaH: "Need a dish technician in Buraydah today?",
     ctaP: "Call or WhatsApp us — we'll give you the price right on the phone.",
@@ -118,6 +150,35 @@ const c = {
       { q: "ما الأقمار التي تضبطونها؟", a: "عربسات، نايلسات، هوتبيرد، يوتلسات وغيرها — فقط أخبرنا بالقنوات التي تريدها." },
       { q: "هل تصلحون الرسيفرات أيضًا؟", a: "نعم، نقوم ببرمجة الرسيفر وضبط القنوات وإعدادات التلفاز في الموقع." },
       { q: "الدش لا توجد فيه إشارة، هل تصلحونه؟", a: "نعم. نفحص اتجاه الدش والمحول والكابلات، ثم نعيد ضبط إشارة الدش ونستعيد الصورة، غالبًا في نفس الزيارة." },
+      { q: "هل تركبون نايل سات وعرب سات وهوتبيرد في بريدة؟", a: "نعم. نركب ونضبط الدش على نايل سات وعرب سات وهوتبيرد وأقمار أخرى، ثم نبرمج الرسيفر بالقنوات التي تريدها." },
+      { q: "هل يمكن نقل الدش إلى منزل جديد في بريدة؟", a: "نعم. نفك الدش ونركبه في المنزل الجديد ونضبط الإشارة ونبرمج الرسيفر في نفس الزيارة." },
+      { q: "لماذا تقطع الصورة مع أن الدش يبدو سليمًا؟", a: "التقطيع غالبًا سببه ضعف الإشارة أو محول مستهلك أو كابل تالف. يفحص فني الدش قوة الإشارة ويستبدل القطع التالفة عند الحاجة." },
+      { q: "ما هي أوقات عملكم؟", a: "نعمل كل يوم من 8 صباحًا حتى 10 مساءً، والزيارة في نفس اليوم متاحة في معظم أحياء بريدة." },
+    ],
+    img1Alt: "فني دش يركب صحن دش على سطح فيلا في بريدة",
+    img1Cap: "تركيب دش بريدة — تثبيت آمن على السطح بواسطة فني دش متخصص.",
+    img2Alt: "فني دش يضبط المحول ويقيس قوة إشارة الدش في بريدة",
+    img2Cap: "ضبط إشارة الدش في بريدة — معايرة دقيقة للمحول لصورة ثابتة بدون تقطيع.",
+    detailK: "خدمات الدش بالتفصيل",
+    detailH: "تركيب دش وستلايت وصيانة دش في بريدة.",
+    detail: [
+      "تبحث عن تركيب دش بريدة أو فني دش بريدة يصلك اليوم؟ نركب صحون الدش الجديدة للفلل والشقق والمحلات، ونثبتها بإحكام على السطح أو الجدار أو الشرفة، مع تمديد مرتب للكابل حتى الرسيفر. نضبط تركيب نايل سات وعرب سات وهوتبيرد، ونبرمج الرسيفر بقنواتك المفضلة، ونختبر كل القنوات معك قبل أن نغادر.",
+      "عندك دش لكن الصورة تقطع أو الإشارة ضعيفة؟ خدمة صيانة دش بريدة وضبط إشارة الدش لدينا تشمل فقدان الإشارة بعد الرياح، وضعف الإشارة، وتلف المحول أو الكابلات. نعيد ضبط اتجاه الدش، ونستبدل القطع التالفة عند الحاجة، ونؤكد السعر قبل بدء العمل. كما تتوفر برمجة رسيفر بريدة كخدمة مستقلة إذا اختفت القنوات أو تمت إعادة ضبط الرسيفر.",
+    ],
+    probK: "مشاكل شائعة",
+    probH: "مشاكل دش نصلحها في نفس اليوم.",
+    probs: [
+      { t: "فقدان الإشارة بعد الرياح", d: "الرياح القوية قد تحرك الدش عن اتجاهه الصحيح. نعيد ضبط إشارة الدش ونثبته من جديد ونعيد الصورة، غالبًا في نفس الزيارة." },
+      { t: "صورة ضعيفة أو تقطيع", d: "التقطيع وتجمد الصورة غالبًا سببه ضعف الإشارة أو محول مستهلك أو كابل تالف. نفحص الإشارة ونحدد السبب ونصلحه في الموقع." },
+      { t: "الرسيفر لا يعمل", d: "قنوات مفقودة أو رسيفر أعيد ضبطه أو إعدادات قمر خاطئة — نعيد برمجة الرسيفر ونرتب قائمة القنوات من جديد." },
+    ],
+    whyK: "لماذا تختارنا",
+    whyH: "فني دش في بريدة تتصل به في أي يوم.",
+    why: [
+      { t: "زيارة في نفس اليوم", d: "اتصل من 8 صباحًا حتى 10 مساءً كل يوم، وفي معظم أحياء بريدة نصلك في نفس اليوم." },
+      { t: "السعر مؤكد قبل العمل", d: "تعرف السعر بالضبط قبل أن نبدأ — بدون أي مبالغ خفية بعد ذلك." },
+      { t: "ضمان مكتوب", d: "كل تركيب وصيانة مغطى بضمان مكتوب." },
+      { t: "دش وكاميرات من فريق واحد", d: "تركيب الدش والرسيفر وكاميرات المراقبة من نفس الفريق المحلي — اتصل +966 56 812 2512." },
     ],
     ctaH: "تحتاج فني دش في بريدة اليوم؟",
     ctaP: "اتصل أو راسلنا على واتساب — نعطيك السعر من أول مكالمة.",
@@ -139,10 +200,57 @@ export function DishPage() {
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
 
+      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
+        <figure>
+          <img src="/images/dish-installation-buraydah.svg" alt={t.img1Alt} width={1400} height={933} loading="eager" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img1Cap}</figcaption>
+        </figure>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <SectionHead kicker={t.incK} title={t.incH} />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.inc.map((s, i) => (
+            <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
+              <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 font-display text-lg font-semibold">{s.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 pb-16 sm:px-8">
+        <SectionHead kicker={t.detailK} title={t.detailH} />
+        {t.detail.map((d, i) => (
+          <p key={i} className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty">{d}</p>
+        ))}
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
+        <figure>
+          <img src="/images/dish-signal-alignment-buraydah.svg" alt={t.img2Alt} width={1400} height={933} loading="lazy" className="h-auto w-full rounded-2xl object-cover ring-1 ring-border" />
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.img2Cap}</figcaption>
+        </figure>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <SectionHead kicker={t.probK} title={t.probH} />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.probs.map((s, i) => (
+            <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
+              <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 font-display text-lg font-semibold">{s.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <SectionHead kicker={t.whyK} title={t.whyH} />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.why.map((s, i) => (
             <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
               <span className="font-display text-sm font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-display text-lg font-semibold">{s.t}</h3>

@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/seo";
 import { LegalBody, PageHero, useLang, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/cookies")({
-  head: () => cookiesHead("en"),
+  head: () => cookiesHead("ar"),
   component: CookiesPage,
 });
 

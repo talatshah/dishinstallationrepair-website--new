@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/seo";
 import { ADDRESS_AR, ADDRESS_EN, EMAIL, MAP_EMBED, PageHero, PHONE, PHONE_TEL, useLang, whatsappUrl, type Lang } from "@/components/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => contactHead("en"),
+  head: () => contactHead("ar"),
   component: ContactPage,
 });
 

@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { IndexPage, homeHead } from "../index";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Arabic version of / — same component and design,
-// Arabic copy and meta come from the language in the URL.
+// Legacy language-prefixed URL: permanently redirect to the clean Arabic
+// URL, preserving query params (utm_*, gclid) and hash.
 export const Route = createFileRoute("/ar/")({
-  head: () => homeHead("ar"),
-  component: IndexPage,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      href: "/" + (location.searchStr ?? "") + (location.hash ? `#${location.hash}` : ""),
+      statusCode: 308,
+    });
+  },
 });
