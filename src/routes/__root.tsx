@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Buraydah Satellite — فني دش وكاميرات مراقبة في بريدة: تركيب وصيانة الدش والستلايت وبرمجة الرسيفر وتركيب كاميرات المراقبة. يوميًا 8 صباحًا – 10 مساءً. اتصل +966 56 812 2512.",
+          "Buraydah Satellite — فني دش وكاميرات مراقبة في بريدة: تركيب وصيانة الدش والستلايت وبرمجة الرسيفر وتركيب كاميرات المراقبة. خدمة ٢٤ ساعة. اتصل +966 56 812 2512.",
       },
       { name: "author", content: "Buraydah Satellite" },
       { property: "og:site_name", content: "Buraydah Satellite" },
@@ -141,12 +141,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             addressCountry: "SA",
           },
           geo: { "@type": "GeoCoordinates", latitude: 26.33366, longitude: 43.97178 },
-          openingHours: "Mo-Su 08:00-22:00",
+          openingHours: "Mo-Su 00:00-24:00",
           openingHoursSpecification: {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            opens: "08:00",
-            closes: "22:00",
+            opens: "00:00",
+            closes: "23:59",
           },
           areaServed: { "@type": "City", name: "Buraydah" },
         }),

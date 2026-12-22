@@ -22,7 +22,7 @@ export function cctvHead(lang: Lang) {
     {
       title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة للمنازل والمحلات",
       description:
-        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات والمستودعات. فني كاميرات مراقبة بريدة لأنظمة 4 و8 و16 كاميرا برؤية ليلية وربط الكاميرات بالجوال وصيانة كاميرات مراقبة. يوميًا 8 صباحًا – 10 مساءً. اتصل +966 56 812 2512.",
+        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات والمستودعات. فني كاميرات مراقبة بريدة لأنظمة 4 و8 و16 كاميرا برؤية ليلية وربط الكاميرات بالجوال وصيانة كاميرات مراقبة. خدمة ٢٤ ساعة. اتصل +966 56 812 2512.",
       keywords:
         "تركيب كاميرات مراقبة بريدة, فني كاميرات مراقبة بريدة, كاميرات مراقبة للمنازل والفلل, كاميرات مراقبة للمحلات والمستودعات, صيانة كاميرات مراقبة بريدة, ربط الكاميرات بالجوال",
       image: "/images/cctv-camera-installation-buraydah.svg",
@@ -47,10 +47,10 @@ const c = {
   en: {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
-    sub: "Watch your home, villa, shop or warehouse from your phone — CCTV cameras with night vision installed in Buraydah, same-day visits daily 8am-10pm, and the price confirmed before work.",
+    sub: "Watch your home, villa, shop or warehouse from your phone — CCTV cameras with night vision installed in Buraydah, same-day visits, open 24 hours a day, and the price confirmed before work.",
     urgency: "Send a photo of the problem on WhatsApp and get instant guidance and the right solution before the visit.",
     midCta: "Want to watch your place from your phone? Book today's visit.",
-    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
+    heroTrust: ["Same-day visits", "Open 24 hours", "Price confirmed before work"],
     intro:
       "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working, set up mobile viewing, and change the default password with you before we leave.",
     incK: "What we install",
@@ -86,7 +86,7 @@ const c = {
       { q: "Are night-vision cameras included?", a: "We install infrared night-vision cameras that record clearly in darkness, for entrances, yards and parking areas." },
       { q: "How do camera resolution and storage affect recordings?", a: "Higher resolution shows faces and plates more clearly but uses more storage, so retention days depend on camera count, resolution and recording mode. We balance resolution and storage so recordings stay for the period you want." },
       { q: "Do you change the default camera password?", a: "Yes. When we connect cameras to your phone we change the default password with you, so only your account can view the system." },
-      { q: "What hours do you work?", a: "We work every day from 8am to 10pm, and same-day installation is available across most of Buraydah." },
+      { q: "What hours do you work?", a: "We work 24 hours a day, every day, and same-day installation is available across most of Buraydah." },
     ],
     img1Alt: "CCTV technician installing a security camera on a villa wall in Buraydah",
     img1Cap: "CCTV camera installation in Buraydah — outdoor cameras mounted and wired neatly.",
@@ -135,7 +135,7 @@ const c = {
     sub: "راقب منزلك أو محلك من جوالك — تركيب كاميرات مراقبة برؤية ليلية في بريدة للمنازل والفلل والمحلات والمستودعات، زيارة في نفس اليوم والسعر مؤكد قبل العمل.",
     urgency: "أرسل صورة المشكلة على الواتساب واحصل على الحل والمشورة فورًا قبل الزيارة.",
     midCta: "تريد مشاهدة مكانك من جوالك؟ احجز زيارة اليوم.",
-    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
+    heroTrust: ["زيارة في نفس اليوم", "خدمة ٢٤ ساعة", "السعر مؤكد قبل العمل"],
     intro:
       "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نظهر لك النظام يعمل، ونربط الكاميرات بالجوال، ونغيّر كلمة المرور الافتراضية معك قبل أن نغادر.",
     incK: "ماذا نركب",
@@ -171,7 +171,7 @@ const c = {
       { q: "هل الكاميرات فيها رؤية ليلية؟", a: "نركب كاميرات رؤية ليلية بالأشعة تحت الحمراء تسجل بوضوح في الظلام، للمداخل والساحات والمواقف." },
       { q: "كيف تؤثر دقة الكاميرات على مدة حفظ التسجيلات؟", a: "الدقة الأعلى تظهر الوجوه واللوحات بوضوح أكبر لكنها تستهلك تخزينًا أكثر، لذلك تعتمد مدة حفظ التسجيلات على عدد الكاميرات والدقة ووضع التسجيل. نوازن بين الدقة والتخزين لتبقى التسجيلات للمدة التي تريدها." },
       { q: "هل تغيرون كلمة المرور الافتراضية للكاميرات؟", a: "نعم. عند ربط الكاميرات بالجوال نغيّر كلمة المرور الافتراضية معك، حتى لا يشاهد النظام إلا حسابك." },
-      { q: "ما هي أوقات عملكم؟", a: "نعمل كل يوم من 8 صباحًا حتى 10 مساءً، والتركيب في نفس اليوم متاح في معظم أحياء بريدة." },
+      { q: "ما هي أوقات عملكم؟", a: "نعمل على مدار ٢٤ ساعة كل يوم، والتركيب في نفس اليوم متاح في معظم أحياء بريدة." },
     ],
     img1Alt: "فني كاميرات مراقبة بريدة يركب كاميرا مراقبة برؤية ليلية على جدار فيلا في بريدة",
     img1Cap: "تركيب كاميرات مراقبة بريدة — كاميرات خارجية مثبتة وموصلة بتمديد مرتب.",

@@ -87,7 +87,7 @@ const content: Record<Lang, GuideContent> = {
         h: "متى تتصل بفني دش في بريدة؟",
         p: [
           "اتصل إذا اختفت الإشارة كاملة، أو استمر التقطيع بعد الفحوصات البسيطة، أو كان الصحن في مكان مرتفع أو صعب الوصول، أو احتجت تمديد دش لعدة غرف. فني الدش يقيس الإشارة بجهاز، ويعيد وزن الصحن، ويفحص المحول والكيبل والوصلات في زيارة واحدة، ثم يختبر القنوات معك قبل المغادرة.",
-          "نعمل في بريدة يوميًا من 8 صباحًا حتى 10 مساءً، والزيارة في نفس اليوم متاحة في معظم الأحياء.",
+          "نعمل في بريدة على مدار ٢٤ ساعة كل يوم، والزيارة في نفس اليوم متاحة في معظم الأحياء.",
         ],
       },
     ],
@@ -106,7 +106,7 @@ const content: Record<Lang, GuideContent> = {
       { q: "هل الغبار وحده يسبب تقطيع الصورة؟", a: "نعم، تراكم الغبار على وجه الصحن وعدسة رأس الدش يضعف الإشارة تدريجيًا، خصوصًا بعد موجات الغبار. التنظيف الآمن قد يكفي، وإذا استمر التقطيع نفحص المحول والكيبل ووزن الصحن." },
       { q: "كيف أعرف أن الكيبل تالف؟", a: "علامات تلف الكيبل: تشقق الغلاف الخارجي من الشمس، أجزاء مكشوفة، تقطيع يزداد مع الوقت أو على قنوات معينة. الفحص بجهاز قياس الإشارة يؤكد السبب قبل تبديل أي جزء." },
       { q: "هل أحتاج تبديل المحول LNB أم ضبط الصحن فقط؟", a: "يعتمد على القياس: إذا كان وزن الصحن صحيحًا والإشارة ما زالت ضعيفة، فالمحول غالبًا ضعيف ويحتاج تبديلًا. نفحص الاثنين في الزيارة ولا نبدل إلا ما ثبت تلفه." },
-      { q: "كم تستغرق زيارة إصلاح ضعف الإشارة؟", a: "معظم زيارات وزن الصحن وإصلاح تقطيع الصورة في بريدة تنتهي في نفس الزيارة، ونختبر القنوات معك قبل المغادرة. نعمل يوميًا من 8 صباحًا حتى 10 مساءً." },
+      { q: "كم تستغرق زيارة إصلاح ضعف الإشارة؟", a: "معظم زيارات وزن الصحن وإصلاح تقطيع الصورة في بريدة تنتهي في نفس الزيارة، ونختبر القنوات معك قبل المغادرة. نعمل على مدار ٢٤ ساعة كل يوم." },
     ],
     relatedH: "خدمات وأدلة ذات صلة",
     related: [
@@ -167,7 +167,7 @@ const content: Record<Lang, GuideContent> = {
         h: "When to call a dish technician in Buraydah",
         p: [
           "Call if the signal is gone completely, freezing continues after simple checks, the dish is high or hard to reach, or you need the feed extended to several rooms. A technician measures the signal, re-aligns the dish, and checks the LNB, cable and connectors in one visit, then tests channels with you.",
-          "We work in Buraydah daily from 8am to 10pm, with same-day visits across most districts.",
+          "We work in Buraydah 24 hours a day, with same-day visits across most districts.",
         ],
       },
     ],
@@ -186,7 +186,7 @@ const content: Record<Lang, GuideContent> = {
       { q: "Can dust alone cause freezing?", a: "Yes, dust on the dish face and LNB lens weakens the signal gradually, especially after dust waves. Safe cleaning may be enough; if freezing continues we check the LNB, cable and alignment." },
       { q: "How do I know the cable is damaged?", a: "Signs include a sun-cracked outer jacket, exposed sections, and freezing that worsens over time or on certain channels. A signal-meter test confirms the cause before replacing anything." },
       { q: "Do I need a new LNB or just alignment?", a: "It depends on measurement: if alignment is correct and the signal is still weak, the LNB is usually at fault. We test both during the visit and replace only what is proven faulty." },
-      { q: "How long does a weak-signal repair visit take?", a: "Most alignment and freezing-picture visits in Buraydah finish in the same visit, and we test channels with you before leaving. We work daily from 8am to 10pm." },
+      { q: "How long does a weak-signal repair visit take?", a: "Most alignment and freezing-picture visits in Buraydah finish in the same visit, and we test channels with you before leaving. We work daily 24 hours a day." },
     ],
     relatedH: "Related services and guides",
     related: [
