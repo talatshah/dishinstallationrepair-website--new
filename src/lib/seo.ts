@@ -57,6 +57,7 @@ export function serviceFaqScripts(opts: {
   description: string;
   image?: string;
   faqs: readonly { q: string; a: string }[];
+  breadcrumb?: readonly { name: string; path: string }[];
 }) {
   void opts.lang;
   const url = opts.path === "/" ? `${BASE}/` : `${BASE}${opts.path}`;
@@ -75,7 +76,8 @@ export function serviceFaqScripts(opts: {
         areaServed: { "@type": "City", name: "Buraydah" },
         provider: {
           "@type": "LocalBusiness",
-          name: "Buraydah Satellite Dish Installation Services",
+          name: "Buraydah Satellite",
+          alternateName: "Buraydah Satellite Dish Installation Services",
           telephone: "+966568122512",
           url: BASE,
           ...(opts.image ? { image: opts.image.startsWith("http") ? opts.image : `${BASE}${opts.image}` } : {}),
@@ -87,9 +89,17 @@ export function serviceFaqScripts(opts: {
             addressCountry: "SA",
           },
           openingHours: "Mo-Su 08:00-22:00",
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "08:00",
+            closes: "22:00",
+          },
+          areaServed: { "@type": "City", name: "Buraydah" },
         },
       }),
     },
+    ...(opts.breadcrumb ? [breadcrumbScript(opts.breadcrumb)] : []),
     {
       type: "application/ld+json",
       children: JSON.stringify({
@@ -103,5 +113,70 @@ export function serviceFaqScripts(opts: {
         })),
       }),
     },
+  ];
+}
+
+/** BreadcrumbList structured data matching the visible breadcrumb trail. */
+export function breadcrumbScript(items: readonly { name: string; path: string }[]) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        item: item.path === "/" ? `${BASE}/` : `${BASE}${item.path}`,
+      })),
+    }),
+  };
+}
+
+/** FAQPage structured data matching visible FAQ text. */
+export function faqScript(faqs: readonly { q: string; a: string }[]) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: "ar-SA",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    }),
+  };
+}
+
+/** Article + FAQPage + BreadcrumbList for guide pages. */
+export function guideScripts(opts: {
+  path: string;
+  title: string;
+  description: string;
+  image?: string;
+  faqs: readonly { q: string; a: string }[];
+  breadcrumb: readonly { name: string; path: string }[];
+}) {
+  const url = `${BASE}${opts.path}`;
+  return [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: opts.title,
+        description: opts.description,
+        url,
+        inLanguage: "ar-SA",
+        ...(opts.image ? { image: opts.image.startsWith("http") ? opts.image : `${BASE}${opts.image}` } : {}),
+        author: { "@type": "Organization", name: "Buraydah Satellite", url: BASE },
+        publisher: { "@type": "Organization", name: "Buraydah Satellite", url: BASE },
+        mainEntityOfPage: url,
+      }),
+    },
+    breadcrumbScript(opts.breadcrumb),
+    faqScript(opts.faqs),
   ];
 }

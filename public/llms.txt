@@ -1,0 +1,42 @@
+# Buraydah Satellite
+
+> Buraydah Satellite is a local satellite dish and CCTV camera service in Buraydah, Saudi Arabia. Arabic is the default language of the website; English is available via an in-session toggle on the same clean URLs.
+
+## Business facts
+
+- Business name: Buraydah Satellite
+- Service: فني دش وكاميرات مراقبة في بريدة (satellite dish technician and CCTV camera technician in Buraydah)
+- Phone / WhatsApp: +966 56 812 2512
+- Email: info@dishinstallationrepair.online
+- Address: 7279 Al Imarah, At Taghirah, Buraydah 52361, Saudi Arabia (7279 حي العمارة، التغيره، بريدة 52361)
+- Hours: Open daily, 8am–10pm (يوميًا من 8 صباحًا حتى 10 مساءً)
+- Service area: Buraydah city neighbourhoods and suburbs only (أحياء بريدة وضواحيها), including At Taghirah, Al Imarah, Al Safra, Al Rayyan, Al Nahdah, Al Khalij, Al Naqa, Al Ofuq, Al Shamas, Al Aziziyah, Al Rawdah, Al Rabwah, Al Nakheel, Qurtubah, Al Fakhriyah, Al Rehab, Al Muntazah, Al Wadi, Al Jamieen, Al Iskan, King Abdulaziz, King Fahd, Al Hamra, Al Bishr, Al Dahi, Al Muwatta, Al Fayziyah, Al Quway, Al Shiqah, Al Tarfiyah, Al Basr, Al Mulayda and Qusayba.
+- Same-day visits are available across most of Buraydah when calling between 8am and 10pm.
+- Customers can send a photo of the problem on WhatsApp to get guidance and the right solution before the visit.
+
+## Services
+
+- Satellite dish installation and repair in Buraydah (تركيب وصيانة الدش والستلايت): new dish installation, dish alignment / wazn al-sahn (وزن الصحن وضبط وزنية الصحن), LNB head installation and replacement (تركيب رأس الدش وتبديل المحول LNB), sun-cracked cable replacement, extending a dish feed to several rooms with a distributor for multiple screens (تمديد دش لعدة غرف), and removing and moving a dish when moving house (فك ونقل الدش).
+- Satellites set up: Nilesat (نايل سات), Arabsat Badr (عرب سات بدر) and Hotbird (هوتبيرد).
+- Receiver programming (برمجة الرسيفر): downloading channels (تنزيل القنوات), sorting channels and favourites (ترتيب القنوات), and updating channel frequencies (تحديث الترددات).
+- CCTV camera installation and maintenance in Buraydah (تركيب وصيانة كاميرات مراقبة): cameras for homes and villas, shops and warehouses (كاميرات مراقبة للمنازل والفلل والمحلات والمستودعات), 4, 8 and 16 camera systems, night vision (رؤية ليلية), DVR/NVR setup, resolution and recording retention advice, continuous or motion recording, connecting cameras to a phone (ربط الكاميرات بالجوال) with the default password changed, and repair of existing camera systems (إصلاح نظام كاميرات قائم).
+- Dish and CCTV work can usually be done in a single visit by the same local team.
+
+## Key pages
+
+- Home — فني دش وكاميرات مراقبة في بريدة: https://dishinstallationrepair.online/
+- Services: https://dishinstallationrepair.online/services
+- Dish installation & repair — تركيب وصيانة الدش ووزن الصحن وبرمجة الرسيفر: https://dishinstallationrepair.online/dish-installation
+- CCTV installation — تركيب كاميرات مراقبة بريدة: https://dishinstallationrepair.online/cctv-installation
+- About: https://dishinstallationrepair.online/about
+- Contact: https://dishinstallationrepair.online/contact
+
+## Guides
+
+- أسباب ضعف إشارة الدش وتقطيع الصورة في بريدة (weak dish signal and freezing picture causes: wind, dust, heat, sun-cracked cable, LNB, alignment): https://dishinstallationrepair.online/guides/dish-signal-problems
+- برمجة الرسيفر وتنزيل القنوات وترتيبها (receiver programming, channel download and sorting for Nilesat, Arabsat Badr and Hotbird): https://dishinstallationrepair.online/guides/receiver-programming
+- كيف تختار كاميرات مراقبة لمنزلك في بريدة (choosing CCTV cameras: how many, night vision, resolution, retention, mobile viewing, placement): https://dishinstallationrepair.online/guides/choosing-cctv-cameras
+
+## Sitemap
+
+- https://dishinstallationrepair.online/sitemap.xml

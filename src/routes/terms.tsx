@@ -20,7 +20,7 @@ const c = {
   en: {
     k: "Legal", h: "Terms of Service", s: "Last updated: September 2026",
     sections: [
-      { h: "Services", p: "We provide satellite dish installation, alignment, repair, receiver setup and maintenance in Buraydah and nearby areas of the Qassim region." },
+      { h: "Services", p: "We provide satellite dish installation, alignment, repair, receiver setup and maintenance in Buraydah." },
       { h: "Quotes & pricing", p: "A price is agreed with you before work begins. If extra parts or work are needed, we will ask for your approval first." },
       { h: "Payment", p: "Payment is due when the job is completed, unless agreed otherwise in writing." },
       { h: "Appointments", p: "We aim to visit on the same day. Please let us know as early as possible if you need to cancel or reschedule." },
@@ -32,7 +32,7 @@ const c = {
   ar: {
     k: "قانوني", h: "الشروط والأحكام", s: "آخر تحديث: سبتمبر 2026",
     sections: [
-      { h: "الخدمات", p: "نقدم تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة والمناطق القريبة في القصيم." },
+      { h: "الخدمات", p: "نقدم تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب كاميرات مراقبة في بريدة." },
       { h: "الأسعار", p: "يتم الاتفاق على السعر قبل بدء العمل. إذا احتجنا قطعًا أو عملًا إضافيًا نطلب موافقتك أولًا." },
       { h: "الدفع", p: "يتم الدفع عند إنجاز العمل ما لم يُتفق على غير ذلك كتابيًا." },
       { h: "المواعيد", p: "نسعى للزيارة في نفس اليوم. يرجى إبلاغنا مبكرًا عند الإلغاء أو تغيير الموعد." },

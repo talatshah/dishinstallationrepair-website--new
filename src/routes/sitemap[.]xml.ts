@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const BASE = "https://dishinstallationrepair.online";
-const PATHS = ["/", "/services", "/dish-installation", "/cctv-installation", "/about", "/contact", "/privacy", "/terms", "/cookies", "/disclaimer", "/refund-policy"];
+const PATHS = ["/", "/services", "/dish-installation", "/cctv-installation", "/about", "/contact", "/privacy", "/terms", "/cookies", "/disclaimer", "/refund-policy", "/guides/dish-signal-problems", "/guides/receiver-programming", "/guides/choosing-cctv-cameras"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
