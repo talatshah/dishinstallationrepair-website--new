@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportError } from "../lib/error-reporting";
 import { SiteLayout } from "../components/site";
 
-const GTM_ID = "GTM-NBH6J2SK";
+const GTM_ID = "GTM-TS8DF9G7";
 
 function NotFoundComponent() {
   return (
