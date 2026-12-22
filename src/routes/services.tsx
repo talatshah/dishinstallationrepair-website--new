@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang, ADDRESS_EN, ADDRESS_AR } from "@/components/site";
+import { PageHero, AreasSection, Breadcrumbs, GuidesSection, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang, ADDRESS_EN, ADDRESS_AR } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
@@ -11,14 +11,14 @@ const faqs = {
   en: [
     { q: "What services do you provide in Buraydah?", a: "We provide satellite dish installation and repair, signal alignment, receiver programming, and CCTV camera installation for homes, villas and shops in Buraydah." },
     { q: "Can I book a dish or CCTV visit on the same day?", a: "Same-day visits are available in most parts of Buraydah, subject to technician availability. Call or WhatsApp to confirm a suitable time." },
-    { q: "How much does installation or repair cost?", a: "The price depends on the equipment and work required. Contact us with your requirements and we will explain the price before work begins." },
+    { q: "Can dish and CCTV work be done in one visit?", a: "Yes. Buraydah Satellite provides dish, receiver and CCTV camera services with the same local team in Buraydah, so both jobs can usually be completed in a single visit." },
     { q: "Can you set up CCTV viewing on my phone?", a: "Yes. Where the camera system and internet connection support it, we can configure mobile viewing and show you how to use it." },
     { q: "Which areas do you serve?", a: "We serve customers in Buraydah, including homes, villas, apartments and shops. Contact us to confirm availability for your district or nearby location." },
   ],
   ar: [
     { q: "ما الخدمات التي تقدمونها في بريدة؟", a: "نقدم تركيب وصيانة الدش والستلايت وضبط الإشارة وبرمجة الرسيفر وتركيب كاميرات المراقبة للمنازل والفلل والمحلات في بريدة." },
     { q: "هل يمكن حجز زيارة في نفس اليوم؟", a: "تتوفر الزيارة في نفس اليوم في معظم أحياء بريدة حسب توفر الفني. اتصل أو راسلنا على واتساب لتأكيد الموعد المناسب." },
-    { q: "كم تكلفة التركيب أو الصيانة؟", a: "تختلف التكلفة حسب الأجهزة والعمل المطلوب. تواصل معنا واشرح احتياجك وسنوضح السعر قبل بدء العمل." },
+    { q: "هل يمكن عمل الدش والكاميرات في زيارة واحدة؟", a: "نعم. Buraydah Satellite يقدم خدمات فني دش وكاميرات مراقبة في بريدة من نفس الفريق المحلي، فيمكن إنجاز العملين غالبًا في زيارة واحدة." },
     { q: "هل يمكن مشاهدة كاميرات المراقبة من الجوال؟", a: "نعم، إذا كان نظام الكاميرات واتصال الإنترنت يدعمان ذلك، يمكننا ضبط المشاهدة من الجوال وشرح طريقة الاستخدام." },
     { q: "ما المناطق التي تخدمونها؟", a: "نخدم العملاء في بريدة للمنازل والفلل والشقق والمحلات. تواصل معنا لتأكيد توفر الخدمة في حيك أو منطقتك القريبة." },
   ],
@@ -29,15 +29,15 @@ export function servicesHead(lang: Lang) {
     lang,
     "/services",
     {
-      title: "Dish & CCTV Installation Services in Buraydah, Qassim",
+      title: "Dish & CCTV Installation Services in Buraydah | Buraydah Satellite",
       description: "Looking for a dish technician or CCTV installer in Buraydah? Explore satellite dish installation, dish repair, receiver setup and security camera services. Call or WhatsApp +966 56 812 2512.",
-      keywords: "dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, CCTV installation Buraydah, security camera installer Buraydah, Qassim",
+      keywords: "dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, CCTV installation Buraydah, CCTV technician Buraydah",
       image: "/images/buraydah-satellite-wordmark.svg",
     },
     {
-      title: "خدمات تركيب الدش وكاميرات المراقبة في بريدة | القصيم",
-      description: "تحتاج فني دش أو تركيب كاميرات مراقبة في بريدة؟ نقدم تركيب وصيانة الدش وبرمجة الرسيفر وتركيب أنظمة المراقبة للمنازل والمحلات. اتصل أو واتساب +966 56 812 2512.",
-      keywords: "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة, فني كاميرات مراقبة القصيم",
+      title: "خدمات فني دش وكاميرات مراقبة في بريدة | Buraydah Satellite",
+      description: "تحتاج فني دش وكاميرات مراقبة في بريدة؟ نقدم تركيب دش وستلايت ووزن الصحن وبرمجة الرسيفر وتنزيل القنوات وتركيب وصيانة كاميرات مراقبة للمنازل والفلل والمحلات والمستودعات. اتصل أو واتساب +966 56 812 2512.",
+      keywords: "فني دش وكاميرات مراقبة بريدة, تركيب دش بريدة, تركيب ستلايت بريدة, وزن الصحن, برمجة رسيفر بريدة, تركيب كاميرات مراقبة بريدة, فني كاميرات مراقبة بريدة",
       image: "/images/buraydah-satellite-wordmark.svg",
     },
     serviceFaqScripts({
@@ -50,15 +50,16 @@ export function servicesHead(lang: Lang) {
         : "Satellite dish installation and repair, receiver setup and CCTV camera installation for homes, villas and shops in Buraydah.",
       image: "/images/buraydah-satellite-wordmark.svg",
       faqs: faqs[lang],
+      breadcrumb: [{ name: "الرئيسية", path: "/" }, { name: "الخدمات", path: "/services" }],
     }),
   );
 }
 
 const content = {
   en: {
-    kicker: "Local installation team · Buraydah, Qassim",
+    kicker: "Local installation team · Buraydah",
     h: "Dish & CCTV installation services in Buraydah",
-    sub: "One local contact for satellite dish installation, receiver setup, dish repair and CCTV camera systems for your home or business.",
+    sub: "Buraydah Satellite — one local contact for satellite dish installation, receiver programming, dish repair and CCTV camera systems for your home, villa, shop or warehouse in Buraydah, in a single visit.",
     call: "Call now",
     whats: "WhatsApp",
     servicesK: "What we do",
@@ -75,7 +76,7 @@ const content = {
     whyH: "Clear service, careful work and local support",
     why: [
       { t: "Local Buraydah service", d: "A local point of contact for dish and CCTV work around Buraydah. Tell us your district when you call." },
-      { t: "Price explained before work", d: "We discuss the required work and confirm the price before starting." },
+      { t: "Work confirmed before we start", d: "We discuss the required work and agree exactly what will be done before starting." },
       { t: "Installation checked", d: "We test the dish signal or camera system with you before wrapping up the visit." },
       { t: "Two services, one contact", d: "Arrange dish, receiver and CCTV assistance through the same contact number." },
     ],
@@ -83,13 +84,13 @@ const content = {
     processH: "How it works",
     steps: [
       { n: "01", t: "Call or WhatsApp", d: "Tell us whether you need dish or CCTV service and share your Buraydah district." },
-      { n: "02", t: "Discuss the job", d: "We ask a few practical questions and explain the expected work and price." },
+      { n: "02", t: "Discuss the job", d: "We ask a few practical questions and explain the expected work." },
       { n: "03", t: "Arrange a visit", d: "We confirm an available appointment that suits your location." },
       { n: "04", t: "Test together", d: "We check the installation or repair with you before the job is complete." },
     ],
     areaK: "Local service area",
     areaH: "Serving homes and businesses in Buraydah",
-    areaP: "We provide dish and CCTV services in Buraydah, Qassim, for residential and commercial properties. Availability for nearby districts and locations can be confirmed by phone.",
+    areaP: "We provide dish and CCTV services across Buraydah neighbourhoods and suburbs, for homes, villas, shops and warehouses. Tell us your district when you call and we will confirm the visit time.",
     addressLabel: "Business address",
     faqK: "FAQs",
     faqH: "Questions customers often ask",
@@ -99,26 +100,26 @@ const content = {
     allCctv: "CCTV camera services",
   },
   ar: {
-    kicker: "فني محلي · بريدة، القصيم",
-    h: "خدمات تركيب الدش وكاميرات المراقبة في بريدة",
-    sub: "جهة واحدة لخدمات تركيب وصيانة الدش وبرمجة الرسيفر وتركيب كاميرات المراقبة للمنازل والمحلات في بريدة.",
+    kicker: "فني محلي · بريدة",
+    h: "خدمات فني دش وكاميرات مراقبة في بريدة",
+    sub: "Buraydah Satellite — جهة واحدة لخدمات تركيب دش وستلايت ووزن الصحن وبرمجة الرسيفر وتنزيل القنوات وتركيب وصيانة كاميرات مراقبة للمنازل والفلل والمحلات والمستودعات في بريدة، في زيارة واحدة.",
     call: "اتصل الآن",
     whats: "واتساب",
     servicesK: "خدماتنا",
     servicesH: "خدمات تركيب وصيانة تلبي احتياجك",
     services: [
-      { to: "/dish-installation", img: "/images/dish-installation-buraydah.svg", alt: "تركيب دش على مبنى في بريدة", t: "تركيب الدش والستلايت", d: "توريد وتركيب الدش للفلل والشقق والمحلات مع تثبيت آمن وتمديد مرتب للكابلات.", detail: "تفاصيل تركيب الدش" },
-      { t: "صيانة الدش وضبط الإشارة", d: "معالجة ضعف أو انقطاع الإشارة وتحرك الدش وتلف الكابلات أو المحول وتقطّع الصورة." },
-      { t: "برمجة الرسيفر", d: "إعداد الرسيفر وضبط القنوات والأقمار والمساعدة عند اختفاء القنوات أو إعادة ضبط الجهاز." },
-      { t: "أنظمة دش لعدة شاشات", d: "تركيب وتوزيع إشارة الدش للعقارات التي تحتاج إلى تشغيل أكثر من تلفاز." },
-      { to: "/cctv-installation", img: "/images/cctv-camera-installation-buraydah.svg", alt: "كاميرا مراقبة مثبتة خارج مبنى في بريدة", t: "تركيب كاميرات المراقبة", d: "تركيب كاميرات داخلية وخارجية للمنازل والفلل والمحلات مع إعداد التسجيل والمشاهدة من الجوال حسب دعم النظام.", detail: "تفاصيل تركيب الكاميرات" },
-      { t: "صيانة وتطوير أنظمة المراقبة", d: "المساعدة في ضبط زوايا الكاميرات والتسجيل والاتصال وإضافة كاميرات للأنظمة المتوافقة." },
+      { to: "/dish-installation", img: "/images/dish-installation-buraydah.svg", alt: "فني دش بريدة يركب صحن دش وستلايت على مبنى في بريدة", t: "تركيب الدش والستلايت", d: "توريد وتركيب الدش للفلل والشقق والمحلات مع تثبيت آمن وتمديد مرتب للكابلات.", detail: "تفاصيل تركيب الدش" },
+      { t: "صيانة الدش ووزن الصحن", d: "معالجة ضعف أو انقطاع الإشارة ووزن الصحن وضبط وزنية الصحن وتركيب رأس الدش وتبديل المحول LNB والكيبل المتشقق من الشمس." },
+      { t: "برمجة الرسيفر وتنزيل القنوات", d: "برمجة الرسيفر وتنزيل وترتيب القنوات وتحديث الترددات على نايل سات وعرب سات بدر وهوتبيرد، والمساعدة عند اختفاء القنوات." },
+      { t: "تمديد دش لعدة غرف", d: "تمديد دش لعدة غرف بموزع لعدة شاشات، وفك ونقل الدش عند الانتقال لبيت جديد داخل بريدة." },
+      { to: "/cctv-installation", img: "/images/cctv-camera-installation-buraydah.svg", alt: "فني كاميرات مراقبة بريدة يثبت كاميرا مراقبة برؤية ليلية خارج مبنى في بريدة", t: "تركيب كاميرات مراقبة", d: "كاميرات مراقبة للمنازل والفلل والمحلات والمستودعات برؤية ليلية وأنظمة 4 و8 و16 كاميرا وربط الكاميرات بالجوال.", detail: "تفاصيل تركيب الكاميرات" },
+      { t: "صيانة كاميرات مراقبة", d: "صيانة كاميرات مراقبة وإصلاح نظام قائم: ضبط الزوايا والتسجيل وربط الجوال وتغيير كلمة المرور وإضافة كاميرات." },
     ],
     whyK: "لماذا تختارنا",
     whyH: "خدمة واضحة وتركيب بعناية ومتابعة محلية",
     why: [
       { t: "خدمة محلية في بريدة", d: "جهة تواصل محلية لخدمات الدش وكاميرات المراقبة في بريدة. أخبرنا باسم الحي عند الاتصال." },
-      { t: "توضيح السعر قبل العمل", d: "نناقش العمل المطلوب ونوضح السعر قبل البدء." },
+      { t: "تأكيد العمل قبل البدء", d: "نناقش العمل المطلوب ونتفق عليه بالضبط قبل أن نبدأ." },
       { t: "فحص الخدمة معك", d: "نفحص إشارة الدش أو نظام الكاميرات معك قبل إنهاء الزيارة." },
       { t: "خدمتان ورقم واحد", d: "يمكنك طلب خدمات الدش والرسيفر وكاميرات المراقبة من خلال رقم تواصل واحد." },
     ],
@@ -126,13 +127,13 @@ const content = {
     processH: "كيف تتم الخدمة؟",
     steps: [
       { n: "01", t: "اتصل أو راسلنا", d: "أخبرنا هل تحتاج خدمة دش أم كاميرات مراقبة، واذكر الحي في بريدة." },
-      { n: "02", t: "تحديد المطلوب", d: "نسألك عن تفاصيل بسيطة ونوضح طبيعة العمل والسعر المتوقع." },
+      { n: "02", t: "تحديد المطلوب", d: "نسألك عن تفاصيل بسيطة ونوضح طبيعة العمل المطلوب." },
       { n: "03", t: "تأكيد الزيارة", d: "ننسق موعدًا متاحًا يناسب موقعك." },
       { n: "04", t: "الفحص معك", d: "نفحص التركيب أو الصيانة معك قبل إتمام العمل." },
     ],
     areaK: "نطاق الخدمة المحلي",
     areaH: "نخدم المنازل والأعمال في بريدة",
-    areaP: "نقدم خدمات الدش وكاميرات المراقبة في بريدة بمنطقة القصيم للمنازل والمنشآت التجارية. يمكنك الاتصال للتأكد من توفر الخدمة في الأحياء والمناطق القريبة.",
+    areaP: "نقدم خدمات الدش وكاميرات المراقبة في أحياء بريدة وضواحيها للمنازل والفلل والمحلات والمستودعات. اذكر اسم حيك عند الاتصال وسنؤكد لك موعد الزيارة.",
     addressLabel: "عنوان النشاط",
     faqK: "الأسئلة الشائعة",
     faqH: "إجابات عن أسئلة العملاء",
@@ -150,6 +151,7 @@ export function ServicesPage() {
   return (
     <main>
       <PageHero kicker={t.kicker} title={t.h} sub={t.sub} />
+      <Breadcrumbs lang={lang} items={[{ to: "/", label: lang === "ar" ? "الرئيسية" : "Home" }, { label: t.h }]} />
       <section className="mx-auto flex max-w-7xl flex-col gap-4 px-5 pb-12 pt-8 sm:flex-row sm:px-8">
         <a href={PHONE_TEL} className="inline-flex items-center justify-center rounded-full bg-teal px-7 py-3 font-semibold text-white transition hover:opacity-90">{t.call} · {PHONE}</a>
         <a href={whatsappUrl(lang)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full border border-border px-7 py-3 font-semibold transition hover:bg-card">{t.whats}</a>
@@ -213,6 +215,8 @@ export function ServicesPage() {
         </div>
       </section>
 
+      <AreasSection lang={lang} kicker={t.areaK} title={lang === "ar" ? "أحياء بريدة التي نخدمها" : "Buraydah neighbourhoods we serve"} intro={t.areaP} />
+      <GuidesSection lang={lang} />
       <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">{t.faqK}</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.faqH}</h2>

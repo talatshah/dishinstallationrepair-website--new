@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ServiceHero, CtaStrip, SectionHead, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
+import { ServiceHero, CtaStrip, SectionHead, AreasSection, GuidesSection, Breadcrumbs, AnswerBlocks, PHONE, PHONE_TEL, localizedPath, useLang, whatsappUrl, type Lang } from "@/components/site";
 import { pageHead, serviceFaqScripts } from "@/lib/seo";
 
 export const Route = createFileRoute("/cctv-installation")({
@@ -20,11 +20,11 @@ export function cctvHead(lang: Lang) {
       image: "/images/cctv-camera-installation-buraydah.svg",
     },
     {
-      title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة",
+      title: "تركيب كاميرات مراقبة بريدة | فني كاميرات مراقبة للمنازل والمحلات",
       description:
-        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات. كاميرات داخلية وخارجية، ضبط DVR/NVR، رؤية ليلية ومشاهدة من الموبايل. زيارة في نفس اليوم والسعر مؤكد قبل العمل. اتصل +966 56 812 2512.",
+        "تركيب كاميرات مراقبة في بريدة للمنازل والفلل والمحلات والمستودعات. فني كاميرات مراقبة بريدة لأنظمة 4 و8 و16 كاميرا برؤية ليلية وربط الكاميرات بالجوال وصيانة كاميرات مراقبة. يوميًا 8 صباحًا – 10 مساءً. اتصل +966 56 812 2512.",
       keywords:
-        "تركيب كاميرات مراقبة بريدة, فني كاميرات بريدة, كاميرات مراقبة بريدة, تركيب كاميرات بريدة",
+        "تركيب كاميرات مراقبة بريدة, فني كاميرات مراقبة بريدة, كاميرات مراقبة للمنازل والفلل, كاميرات مراقبة للمحلات والمستودعات, صيانة كاميرات مراقبة بريدة, ربط الكاميرات بالجوال",
       image: "/images/cctv-camera-installation-buraydah.svg",
     },
     serviceFaqScripts({
@@ -38,6 +38,7 @@ export function cctvHead(lang: Lang) {
           : "Indoor and outdoor CCTV camera installation in Buraydah with DVR/NVR setup, night vision, mobile viewing, with same-day visits.",
       image: "/images/cctv-camera-installation-buraydah.svg",
       faqs: c[lang].faqs,
+      breadcrumb: [{ name: "الرئيسية", path: "/" }, { name: "الخدمات", path: "/services" }, { name: "تركيب كاميرات مراقبة في بريدة", path: "/cctv-installation" }],
     }),
   );
 }
@@ -46,19 +47,19 @@ const c = {
   en: {
     kicker: "CCTV cameras",
     h1: "CCTV camera installation in Buraydah",
-    sub: "Watch your home or shop from your phone — CCTV cameras with night vision installed in Buraydah, same-day visits and the price confirmed before we start.",
+    sub: "Watch your home, villa, shop or warehouse from your phone — CCTV cameras with night vision installed in Buraydah, same-day visits daily 8am-10pm, and the price confirmed before work.",
     urgency: "Send a photo of the problem on WhatsApp and get instant guidance and the right solution before the visit.",
     midCta: "Want to watch your place from your phone? Book today's visit.",
     heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
     intro:
-      "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We confirm the price before we start and show you the system working before we leave.",
+      "Security starts with a camera you can actually trust. Our Buraydah team installs indoor and outdoor cameras with clean cabling, night vision and mobile viewing — so you can watch your property live from anywhere. We show you the system working, set up mobile viewing, and change the default password with you before we leave.",
     incK: "What we install",
     incH: "A camera for every corner that matters.",
     inc: [
       { t: "Outdoor cameras", d: "Weatherproof cameras for entrances, driveways, yards and parking areas." },
       { t: "Indoor cameras", d: "Discreet cameras for shops, offices and home interiors." },
-      { t: "DVR / NVR setup", d: "Recorder configured with the right storage, retention days and camera layout." },
-      { t: "Mobile viewing", d: "Watch live and recorded footage on your phone, wherever you are." },
+      { t: "4, 8 and 16 camera systems", d: "Recorder and storage sized for 4, 8 or 16 camera systems, with retention days set to suit your property." },
+      { t: "Mobile viewing & password setup", d: "Watch live and recorded footage on your phone, with the default password changed for account security." },
       { t: "Night vision cameras", d: "Clear recording day and night, with infrared for dark areas." },
       { t: "Cabling & tidy routing", d: "Concealed, organised cabling along walls and ceilings — no messy wires." },
     ],
@@ -66,13 +67,12 @@ const c = {
     procH: "Four steps to full peace of mind.",
     steps: [
       { t: "Call or WhatsApp", d: "Tell us the property and the areas you want covered." },
-      { t: "Free advice & quote", d: "We suggest the right camera count and give a clear price." },
+      { t: "Plan the system", d: "We suggest the right camera count — 4, 8 or 16 camera systems — for your property." },
       { t: "Same-day install", d: "Cameras mounted, wired and connected the same visit." },
       { t: "Training & handover", d: "We set up viewing on your phone and show you how everything works." },
     ],
     areaK: "Areas we cover",
     areaH: "CCTV installation across all of Buraydah.",
-    areas: ["At Taghirah", "Al Imarah", "Al Rayyan", "Al Nahdah", "Al Safra", "Al Iskan", "Al Fayziyah", "Al Khubaib", "Al Hilal", "Qassim region"],
     faqK: "FAQ",
     faqH: "Common questions",
     faqs: [
@@ -80,10 +80,12 @@ const c = {
       { q: "How many cameras do I need?", a: "It depends on the property. We visit, look at the layout and recommend the right number — no overselling." },
       { q: "How long do recordings stay?", a: "We set the storage so recordings keep for the period you want, typically 2 to 4 weeks." },
       { q: "Do the cameras work at night?", a: "Yes, we install infrared night-vision cameras that record clearly even in full darkness." },
-      { q: "When will I know the price?", a: "We confirm the price before installation begins, after checking how many cameras and how much cabling your property needs." },
+      { q: "Should recording be continuous or motion-based?", a: "Both are possible. Continuous recording keeps everything, while motion recording saves storage and makes events easier to find. We set the mode per camera with you during installation." },
       { q: "Do you install CCTV cameras for shops and warehouses in Buraydah?", a: "Yes. We install camera systems for homes, villas, shops, offices and warehouses across Buraydah, with DVR/NVR setup and mobile viewing." },
       { q: "Can you repair my existing CCTV cameras?", a: "Yes. Our CCTV maintenance service covers cameras that stop recording, dark or blurry pictures, cabling faults and mobile app problems." },
       { q: "Are night-vision cameras included?", a: "We install infrared night-vision cameras that record clearly in darkness, for entrances, yards and parking areas." },
+      { q: "How do camera resolution and storage affect recordings?", a: "Higher resolution shows faces and plates more clearly but uses more storage, so retention days depend on camera count, resolution and recording mode. We balance resolution and storage so recordings stay for the period you want." },
+      { q: "Do you change the default camera password?", a: "Yes. When we connect cameras to your phone we change the default password with you, so only your account can view the system." },
       { q: "What hours do you work?", a: "We work every day from 8am to 10pm, and same-day installation is available across most of Buraydah." },
     ],
     img1Alt: "CCTV technician installing a security camera on a villa wall in Buraydah",
@@ -94,7 +96,7 @@ const c = {
     detailH: "Security camera installation for homes, shops and warehouses in Buraydah.",
     detail: [
       "Looking for CCTV camera installation in Buraydah? Our CCTV technician installs indoor and outdoor security cameras for homes and villas, shops, offices and warehouses across Buraydah. We help you choose the right number of cameras, mount them where they cover entrances, yards, parking and stock areas, and route the cabling neatly along walls and ceilings.",
-      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We confirm the price before installation begins, show you the system working, and set up the app on your phone before we leave. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
+      "Every system includes DVR/NVR setup with the storage you need, night-vision cameras for clear recording after dark, and mobile viewing so you can watch live and recorded footage from your phone anywhere. We show you the system working, set up the app on your phone, and change the default password with you before we leave. CCTV maintenance in Buraydah is also available if a camera stops recording or the picture goes dark.",
     ],
     useK: "Where we install",
     useH: "Camera systems for every property type.",
@@ -109,10 +111,19 @@ const c = {
       { t: "Camera not recording", d: "We check the camera, cabling, power and recorder, then repair or replace the faulty part and test recording again." },
       { t: "Dark or blurry picture", d: "Night-vision faults, dirty lenses and wrong angles fixed on site so footage stays clear day and night." },
       { t: "Mobile app problems", d: "If you cannot watch cameras on your phone, we reconnect the system and set up mobile viewing again." },
-      { t: "Adding more cameras", d: "Extend an existing system with extra cameras and more storage, priced clearly before we start." },
+      { t: "Adding more cameras", d: "Extend an existing system with extra cameras and more storage, planned with you before we start." },
     ],
+    ansK: "Direct answers",
+    ansH: "CCTV questions, answered directly.",
+    answers: [
+      { q: "How many cameras does a home need?", a: "Most homes start with cameras on the main entrance, side gate, yard and parking area — often a 4 camera system, while larger villas and shops use 8 or 16 camera systems. We walk the property with you and cover entrances and blind spots without overselling." },
+      { q: "Do the cameras work in darkness and dust?", a: "Yes. Night-vision cameras record in darkness using infrared, and outdoor cameras are built for Buraydah dust and heat. Keeping lenses clean and angles set correctly keeps the picture clear; we check both during maintenance visits." },
+      { q: "How long are recordings kept?", a: "Retention depends on storage size, camera count, resolution and whether recording is continuous or motion-based. We size the recorder so recordings typically stay for the period you want, commonly two to four weeks." },
+      { q: "Can I watch the cameras from my phone?", a: "Yes. We connect the system to your phone for live and recorded viewing, show you how to use the app, and change the default password with you so only your account has access." },
+    ],
+    areaIntro: "Buraydah Satellite installs and maintains CCTV cameras for homes, villas, shops and warehouses across Buraydah. Tell us your district when you call or WhatsApp, and we will confirm the visit time.",
     ctaH: "Protect your property today.",
-    ctaP: "Call or WhatsApp us — we'll recommend the right setup and price it on the spot.",
+    ctaP: "Call or WhatsApp us — send a photo of the area you want covered and get guidance before the visit.",
     call: "Call now",
     whats: "WhatsApp",
     back: "All services",
@@ -121,19 +132,19 @@ const c = {
   ar: {
     kicker: "كاميرات المراقبة",
     h1: "تركيب كاميرات مراقبة بريدة",
-    sub: "راقب منزلك أو محلك من جوالك — تركيب كاميرات مراقبة برؤية ليلية في بريدة، زيارة في نفس اليوم والسعر مؤكد قبل البدء.",
+    sub: "راقب منزلك أو محلك من جوالك — تركيب كاميرات مراقبة برؤية ليلية في بريدة للمنازل والفلل والمحلات والمستودعات، زيارة في نفس اليوم والسعر مؤكد قبل العمل.",
     urgency: "أرسل صورة المشكلة على الواتساب واحصل على الحل والمشورة فورًا قبل الزيارة.",
     midCta: "تريد مشاهدة مكانك من جوالك؟ احجز زيارة اليوم.",
     heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
     intro:
-      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل قبل أن نغادر.",
+      "الأمان يبدأ بكاميرا تثق بها فعلًا. فريقنا في بريدة متخصص في تركيب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات، بتوصيلات مرتبة ورؤية ليلية ومشاهدة من الموبايل لتشاهد عقارك مباشرة من أي مكان. نظهر لك النظام يعمل، ونربط الكاميرات بالجوال، ونغيّر كلمة المرور الافتراضية معك قبل أن نغادر.",
     incK: "ماذا نركب",
     incH: "كاميرا لكل زاوية تهمك.",
     inc: [
-      { t: "كاميرات خارجية", d: "كاميرات مقاومة للطقس للمداخل والمواقف والساحات." },
-      { t: "كاميرات داخلية", d: "كاميرات مناسبة للمحلات والمكاتب وداخل المنازل." },
-      { t: "ضبط DVR / NVR", d: "ضبط جهاز التسجيل بالتخزين المناسب وعدد أيام الحفظ وتوزيع الكاميرات." },
-      { t: "المشاهدة من الموبايل", d: "شاهد البث المباشر والتسجيلات من هاتفك أينما كنت." },
+      { t: "كاميرات للمنازل والفلل", d: "كاميرات مراقبة للمنازل والفلل مقاومة للطقس للمداخل والمواقف والساحات والحوش." },
+      { t: "كاميرات للمحلات والمستودعات", d: "كاميرات مراقبة للمحلات والمستودعات والمكاتب تغطي المدخل ونقطة البيع ومناطق التحميل." },
+      { t: "أنظمة 4 و8 و16 كاميرا", d: "ضبط جهاز التسجيل DVR/NVR والتخزين لأنظمة 4 أو 8 أو 16 كاميرا، مع مدة حفظ التسجيلات المناسبة لعقارك." },
+      { t: "ربط الكاميرات بالجوال", d: "شاهد البث المباشر والتسجيلات من جوالك أينما كنت، مع تغيير كلمة المرور الافتراضية لحماية حسابك." },
       { t: "كاميرات الرؤية الليلية", d: "تسجيل واضح ليلًا ونهارًا مع الأشعة تحت الحمراء للأماكن المظلمة." },
       { t: "الكابلات والتمديد", d: "تمديد كابلات مرتب ومخفي على الجدران والأسقف — بدون أسلاك مبعثرة." },
     ],
@@ -141,13 +152,12 @@ const c = {
     procH: "أربع خطوات لراحة بال كاملة.",
     steps: [
       { t: "اتصل أو واتساب", d: "أخبرنا بنوع العقار والمناطق التي تريد تغطيتها." },
-      { t: "استشارة وسعر", d: "نقترح عدد الكاميرات المناسب ونعطيك سعرًا واضحًا." },
+      { t: "تخطيط النظام", d: "نقترح عدد الكاميرات المناسب — أنظمة 4 أو 8 أو 16 كاميرا — حسب عقارك." },
       { t: "تركيب في نفس اليوم", d: "نثبت الكاميرات ونوصلها في نفس الزيارة." },
       { t: "شرح وتسليم", d: "نضبط المشاهدة على موبايلك ونشرح لك طريقة الاستخدام." },
     ],
     areaK: "مناطق الخدمة",
     areaH: "تركيب كاميرات مراقبة في كل أحياء بريدة.",
-    areas: ["التغيره", "العمارة", "الريان", "النهضة", "الصفراء", "الإسكان", "الفايزية", "الخبيب", "الهلال", "منطقة القصيم"],
     faqK: "الأسئلة الشائعة",
     faqH: "أسئلة متكررة",
     faqs: [
@@ -155,21 +165,23 @@ const c = {
       { q: "كم كاميرا أحتاج؟", a: "حسب العقار. نزور ونتفحص المكان ونقترح العدد المناسب — بدون مبالغة." },
       { q: "كم تبقى التسجيلات محفوظة؟", a: "نضبط التخزين بحيث تبقى التسجيلات للمدة التي تريدها، عادة من أسبوعين إلى 4 أسابيع." },
       { q: "هل تعمل الكاميرات ليلًا؟", a: "نعم، نركب كاميرات رؤية ليلية بالأشعة تحت الحمراء تسجل بوضوح حتى في الظلام الكامل." },
-      { q: "متى أعرف سعر تركيب الكاميرات؟", a: "نؤكد السعر قبل بدء التركيب، بعد معرفة عدد الكاميرات وطول التمديدات التي يحتاجها عقارك." },
+      { q: "هل التسجيل مستمر أم عند الحركة؟", a: "الخياران متاحان: التسجيل المستمر يحفظ كل شيء، والتسجيل عند الحركة يوفر مساحة التخزين ويسهل إيجاد الأحداث. نضبط الوضع لكل كاميرا معك أثناء التركيب." },
       { q: "هل تركبون كاميرات مراقبة للمحلات والمستودعات في بريدة؟", a: "نعم. نركب أنظمة كاميرات للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة، مع ضبط DVR/NVR والمشاهدة من الجوال." },
       { q: "هل تصلحون كاميرات المراقبة الموجودة عندي؟", a: "نعم. صيانة كاميرات مراقبة لدينا تشمل الكاميرات التي توقفت عن التسجيل، والصورة المظلمة أو غير الواضحة، وأعطال الكابلات، ومشاكل تطبيق الجوال." },
       { q: "هل الكاميرات فيها رؤية ليلية؟", a: "نركب كاميرات رؤية ليلية بالأشعة تحت الحمراء تسجل بوضوح في الظلام، للمداخل والساحات والمواقف." },
+      { q: "كيف تؤثر دقة الكاميرات على مدة حفظ التسجيلات؟", a: "الدقة الأعلى تظهر الوجوه واللوحات بوضوح أكبر لكنها تستهلك تخزينًا أكثر، لذلك تعتمد مدة حفظ التسجيلات على عدد الكاميرات والدقة ووضع التسجيل. نوازن بين الدقة والتخزين لتبقى التسجيلات للمدة التي تريدها." },
+      { q: "هل تغيرون كلمة المرور الافتراضية للكاميرات؟", a: "نعم. عند ربط الكاميرات بالجوال نغيّر كلمة المرور الافتراضية معك، حتى لا يشاهد النظام إلا حسابك." },
       { q: "ما هي أوقات عملكم؟", a: "نعمل كل يوم من 8 صباحًا حتى 10 مساءً، والتركيب في نفس اليوم متاح في معظم أحياء بريدة." },
     ],
-    img1Alt: "فني كاميرات مراقبة يركب كاميرا على جدار فيلا في بريدة",
+    img1Alt: "فني كاميرات مراقبة بريدة يركب كاميرا مراقبة برؤية ليلية على جدار فيلا في بريدة",
     img1Cap: "تركيب كاميرات مراقبة بريدة — كاميرات خارجية مثبتة وموصلة بتمديد مرتب.",
-    img2Alt: "مشاهدة كاميرات المراقبة من الجوال بعد التركيب في بريدة",
+    img2Alt: "ربط الكاميرات بالجوال ومشاهدة كاميرات المراقبة مباشرة بعد التركيب في بريدة",
     img2Cap: "مشاهدة الكاميرات من الجوال — راقب منزلك أو محلك في بريدة مباشرة من هاتفك.",
     detailK: "خدمات الكاميرات بالتفصيل",
-    detailH: "تركيب كاميرات مراقبة للمنازل والمحلات والمستودعات في بريدة.",
+    detailH: "كاميرات مراقبة للمنازل والفلل والمحلات والمستودعات في بريدة.",
     detail: [
-      "تبحث عن تركيب كاميرات مراقبة بريدة أو فني كاميرات بريدة يركب لك النظام كاملًا؟ نركب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة. نساعدك في اختيار عدد الكاميرات المناسب، ونثبتها بحيث تغطي المداخل والساحات والمواقف وأماكن البضاعة، مع تمديد مرتب للكابلات على الجدران والأسقف.",
-      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نؤكد السعر قبل بدء التركيب، ونظهر لك النظام يعمل، ونضبط التطبيق على موبايلك قبل أن نغادر. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
+      "تبحث عن تركيب كاميرات مراقبة بريدة أو فني كاميرات مراقبة بريدة يركب لك النظام كاملًا؟ نركب كاميرات مراقبة داخلية وخارجية للمنازل والفلل والمحلات والمكاتب والمستودعات في كل أحياء بريدة. نساعدك في اختيار عدد الكاميرات المناسب، ونثبتها بحيث تغطي المداخل والساحات والمواقف وأماكن البضاعة، مع تمديد مرتب للكابلات على الجدران والأسقف.",
+      "كل نظام يشمل ضبط DVR/NVR بالتخزين المناسب، وكاميرات رؤية ليلية لتسجيل واضح بعد الظلام، ومشاهدة الكاميرات من الجوال لمتابعة البث المباشر والتسجيلات من أي مكان. نظهر لك النظام يعمل، ونربط الكاميرات بالجوال، ونغيّر كلمة المرور الافتراضية معك قبل أن نغادر. كما تتوفر صيانة كاميرات مراقبة في بريدة إذا توقفت كاميرا عن التسجيل أو أصبحت الصورة مظلمة.",
     ],
     useK: "أين نركب",
     useH: "أنظمة كاميرات لكل نوع عقار.",
@@ -179,15 +191,24 @@ const c = {
       { t: "المستودعات والساحات", d: "كاميرات بتغطية واسعة للبوابات ومناطق التحميل والمواقف، مع تخزين مضبوط لمدة الحفظ التي تريدها." },
     ],
     maintK: "الصيانة والدعم",
-    maintH: "صيانة كاميرات مراقبة في بريدة، نفس الفريق وفي نفس اليوم.",
+    maintH: "صيانة كاميرات مراقبة وإصلاح نظام قائم في بريدة.",
     maint: [
       { t: "كاميرا لا تسجل", d: "نفحص الكاميرا والكابلات والكهرباء وجهاز التسجيل، ثم نصلح أو نستبدل القطعة التالفة ونختبر التسجيل من جديد." },
       { t: "صورة مظلمة أو غير واضحة", d: "نصلح أعطال الرؤية الليلية وننظف العدسات ونضبط الزوايا في الموقع لتبقى الصورة واضحة ليلًا ونهارًا." },
       { t: "مشاكل تطبيق الجوال", d: "إذا لم تستطع مشاهدة الكاميرات من الجوال، نعيد توصيل النظام ونضبط المشاهدة من جديد." },
-      { t: "إضافة كاميرات جديدة", d: "نوسع النظام الحالي بكاميرات إضافية وتخزين أكبر، بسعر واضح قبل أن نبدأ." },
+      { t: "إضافة كاميرات جديدة", d: "نوسع النظام الحالي بكاميرات إضافية وتخزين أكبر، بعد الاتفاق على العمل قبل أن نبدأ." },
     ],
+    ansK: "إجابات مباشرة",
+    ansH: "أسئلة كاميرات المراقبة بإجابات مباشرة.",
+    answers: [
+      { q: "كم كاميرا يحتاج المنزل؟", a: "أغلب المنازل تبدأ بكاميرات على المدخل الرئيسي والباب الجانبي والحوش والمواقف، وغالبًا يكفيها نظام 4 كاميرات، بينما الفلل الكبيرة والمحلات تحتاج أنظمة 8 أو 16 كاميرا. نمشي في العقار معك ونغطي المداخل والنقاط العمياء دون مبالغة." },
+      { q: "هل تعمل الكاميرات في الظلام والغبار؟", a: "نعم. كاميرات الرؤية الليلية تسجل في الظلام بالأشعة تحت الحمراء، والكاميرات الخارجية مصممة لغبار بريدة وحرارتها. نظافة العدسة وضبط الزاوية يحافظان على وضوح الصورة، ونفحصهما في زيارات صيانة كاميرات المراقبة." },
+      { q: "كم مدة حفظ التسجيلات؟", a: "مدة حفظ التسجيلات تعتمد على سعة التخزين وعدد الكاميرات ودقة الكاميرات ووضع التسجيل المستمر أو عند الحركة. نضبط جهاز التسجيل لتبقى التسجيلات عادة من أسبوعين إلى أربعة أسابيع حسب احتياجك." },
+      { q: "هل يمكن ربط الكاميرات بالجوال؟", a: "نعم. نربط الكاميرات بالجوال للمشاهدة المباشرة والتسجيلات، ونشرح لك استخدام التطبيق، ونغيّر كلمة المرور الافتراضية معك حتى لا يصل إلى النظام إلا حسابك." },
+    ],
+    areaIntro: "تقدم Buraydah Satellite خدمة تركيب وصيانة كاميرات مراقبة للمنازل والفلل والمحلات والمستودعات في أحياء بريدة. اذكر اسم حيك عند الاتصال أو مراسلتنا على واتساب، وسنؤكد لك موعد الزيارة.",
     ctaH: "تحتاج فني كاميرات مراقبة في بريدة؟",
-    ctaP: "اتصل أو راسلنا على واتساب — نقترح النظام المناسب ونعطيك السعر فورًا.",
+    ctaP: "اتصل أو راسلنا على واتساب — أرسل صورة المكان الذي تريد تغطيته واحصل على المشورة قبل الزيارة.",
     call: "اتصل الآن",
     whats: "واتساب",
     back: "كل الخدمات",
@@ -214,9 +235,11 @@ export function CctvPage() {
         urgency={t.urgency}
       />
 
+      <Breadcrumbs lang={lang} items={[{ to: "/", label: lang === "ar" ? "الرئيسية" : "Home" }, { to: "/services", label: lang === "ar" ? "الخدمات" : "Services" }, { label: t.h1 }]} />
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
         <p className="text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
       </section>
+      <AnswerBlocks kicker={t.ansK} title={t.ansH} items={t.answers} />
 
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
@@ -290,14 +313,8 @@ export function CctvPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <SectionHead kicker={t.areaK} title={t.areaH} />
-        <div className="mt-8 flex flex-wrap gap-2">
-          {t.areas.map((a) => (
-            <span key={a} className="rounded-full bg-card px-4 py-2 text-sm ring-1 ring-border">{a}</span>
-          ))}
-        </div>
-      </section>
+      <AreasSection lang={lang} kicker={t.areaK} title={t.areaH} intro={t.areaIntro} />
+      <GuidesSection lang={lang} service="cctv" />
 
       <section className="bg-ink/5">
         <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
@@ -332,6 +349,7 @@ export function CctvPage() {
           <div>
             <Link to={localizedPath("/services", lang) as never} className="mt-6 inline-block text-sm text-mint hover:underline">{t.back} →</Link>
             <Link to={localizedPath("/dish-installation", lang) as never} className="mt-6 ms-5 inline-block text-sm text-mint hover:underline">{t.other} →</Link>
+            <Link to={"/guides/choosing-cctv-cameras" as never} className="mt-6 ms-5 inline-block text-sm text-mint hover:underline">{lang === "ar" ? "كيف تختار كاميرات مراقبة لمنزلك في بريدة" : "Choosing CCTV cameras guide"} →</Link>
           </div>
         </div>
       </section>

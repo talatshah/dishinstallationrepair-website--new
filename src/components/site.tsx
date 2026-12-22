@@ -32,7 +32,7 @@ export function localizedPath(path: string, _lang?: Lang) {
 }
 export const EMAIL = "info@dishinstallationrepair.online";
 export const SITE_URL = "https://dishinstallationrepair.online";
-export const BIZ_NAME = "Buraydah Satellite | Dish & CCTV Installation Services";
+export const BIZ_NAME = "Buraydah Satellite";
 export const ADDRESS_EN = "7279 Al Imarah, At Taghirah, Buraydah 52361, Saudi Arabia";
 export const ADDRESS_AR = "7279 حي العمارة، التغيره، بريدة 52361، المملكة العربية السعودية";
 export const MAP_EMBED =
@@ -75,7 +75,7 @@ const nav = {
     contactH: "Contact",
   },
   ar: {
-    brand: "فني دش بريدة",
+    brand: "Buraydah Satellite",
     tag: "تركيب الدش وكاميرات المراقبة",
     langLabel: "EN",
     call: "اتصل الآن",
@@ -242,6 +242,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 {t.links.map((l) => (
                   <li key={l.to}>
                     <Link to={localizedPath(l.to, lang) as never} className="text-primary-foreground/70 hover:text-mint">{l.l}</Link>
+                  </li>
+                ))}
+                {GUIDES.map((g) => (
+                  <li key={g.to}>
+                    <Link to={g.to as never} className="text-primary-foreground/70 hover:text-mint">{g[lang].t}</Link>
                   </li>
                 ))}
               </ul>
@@ -466,6 +471,142 @@ export function LegalBody({ sections }: { sections: readonly { h: string; p: str
           <div key={i}>
             <h2 className="font-display text-xl font-semibold">{s.h}</h2>
             <p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Buraydah neighbourhoods served, grouped for readability (no doorway pages). */
+export const AREA_GROUPS: Record<Lang, { h: string; areas: string[] }[]> = {
+  ar: [
+    {
+      h: "أحياء نخدمها في بريدة",
+      areas: ["التغيره", "العمارة", "الخبيب", "الهلال", "الصفراء", "الريان", "النهضة", "الخليج", "النقع", "الأفق", "الشماس", "العزيزية", "الروضة", "الربوة", "النخيل"],
+    },
+    {
+      h: "أحياء أخرى في بريدة",
+      areas: ["قرطبة", "الفاخرية", "الرحاب", "المنتزه", "الوادي", "الجامعيين", "الإسكان", "الملك عبدالعزيز", "الملك فهد", "الحمراء", "البشر", "الضاحي", "الموطأ", "الفايزية", "القويع"],
+    },
+    {
+      h: "ضواحي وأطراف بريدة",
+      areas: ["الشقة", "الطرفية", "البصر", "المليداء", "قصيباء"],
+    },
+  ],
+  en: [
+    {
+      h: "Neighbourhoods we serve in Buraydah",
+      areas: ["At Taghirah", "Al Imarah", "Al Khubaib", "Al Hilal", "Al Safra", "Al Rayyan", "Al Nahdah", "Al Khalij", "Al Naqa", "Al Ofuq", "Al Shamas", "Al Aziziyah", "Al Rawdah", "Al Rabwah", "Al Nakheel"],
+    },
+    {
+      h: "More Buraydah districts",
+      areas: ["Qurtubah", "Al Fakhriyah", "Al Rehab", "Al Muntazah", "Al Wadi", "Al Jamieen", "Al Iskan", "King Abdulaziz", "King Fahd", "Al Hamra", "Al Bishr", "Al Dahi", "Al Muwatta", "Al Fayziyah", "Al Quway"],
+    },
+    {
+      h: "Buraydah suburbs and outskirts",
+      areas: ["Al Shiqah", "Al Tarfiyah", "Al Basr", "Al Mulayda", "Qusayba"],
+    },
+  ],
+};
+
+export function AreasSection({ lang, kicker, title, intro }: { lang: Lang; kicker: string; title: string; intro: string }) {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <SectionHead kicker={kicker} title={title} />
+      <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground text-pretty">{intro}</p>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
+        {AREA_GROUPS[lang].map((g) => (
+          <div key={g.h} className="rounded-2xl bg-card p-6 ring-1 ring-border">
+            <h3 className="font-display text-lg font-semibold">{g.h}</h3>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {g.areas.map((a) => (
+                <span key={a} className="rounded-full bg-background px-3 py-1.5 text-sm ring-1 ring-border">{a}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export const GUIDES = [
+  {
+    to: "/guides/dish-signal-problems",
+    service: "dish",
+    ar: { t: "أسباب ضعف إشارة الدش وتقطيع الصورة في بريدة", d: "الرياح والغبار وحرارة الشمس والكيبل المتشقق والمحول ووزن الصحن: فحوصات آمنة، ومتى تتصل بفني دش." },
+    en: { t: "Why your dish signal is weak or the picture freezes in Buraydah", d: "Wind, dust, sun-cracked cable, LNB faults and dish alignment: safe checks and when to call a dish technician." },
+  },
+  {
+    to: "/guides/receiver-programming",
+    service: "dish",
+    ar: { t: "برمجة الرسيفر وتنزيل القنوات وترتيبها", d: "تنزيل قنوات نايل سات وعرب سات بدر وهوتبيرد، وترتيب القنوات والمفضلة، وتحديث الترددات خطوة بخطوة." },
+    en: { t: "Receiver programming: downloading and sorting channels", d: "Nilesat, Arabsat Badr and Hotbird channel downloads, favourites sorting and frequency updates, step by step." },
+  },
+  {
+    to: "/guides/choosing-cctv-cameras",
+    service: "cctv",
+    ar: { t: "كيف تختار كاميرات مراقبة لمنزلك في بريدة", d: "كم كاميرا يحتاج المنزل، والرؤية الليلية، والدقة ومدة حفظ التسجيلات، والمشاهدة من الجوال، وأماكن التثبيت." },
+    en: { t: "How to choose CCTV cameras for your home in Buraydah", d: "How many cameras a home needs, night vision, resolution and recording retention, mobile viewing and placement." },
+  },
+] as const;
+
+export function GuidesSection({ lang, service }: { lang: Lang; service?: "dish" | "cctv" }) {
+  const items = GUIDES.filter((g) => !service || g.service === service);
+  const ar = lang === "ar";
+  return (
+    <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+      <SectionHead
+        kicker={ar ? "أدلة مفيدة" : "Helpful guides"}
+        title={ar ? "أدلة الدش وكاميرات المراقبة في بريدة" : "Dish and CCTV guides for Buraydah"}
+      />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((g) => (
+          <article key={g.to} className="rounded-2xl bg-card p-6 ring-1 ring-border transition-transform duration-300 hover:-translate-y-1">
+            <h3 className="font-display text-lg font-semibold">
+              <Link to={g.to as never} className="hover:text-teal">{g[lang].t}</Link>
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground text-pretty">{g[lang].d}</p>
+            <Link to={g.to as never} className="mt-4 inline-flex text-sm font-semibold text-teal hover:underline">
+              {ar ? "اقرأ الدليل" : "Read the guide"} →
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Breadcrumbs({ lang, items }: { lang: Lang; items: { to?: string; label: string }[] }) {
+  return (
+    <nav aria-label={lang === "ar" ? "مسار التنقل" : "Breadcrumb"} className="mx-auto max-w-7xl px-5 pt-6 sm:px-8">
+      <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        {items.map((item, i) => (
+          <li key={i} className="flex items-center gap-2">
+            {i > 0 ? <span aria-hidden>/</span> : null}
+            {item.to ? (
+              <Link to={item.to as never} className="hover:text-teal hover:underline">{item.label}</Link>
+            ) : (
+              <span aria-current="page" className="font-medium text-foreground">{item.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** Direct-answer blocks: question H2s with concise answers (AEO). */
+export function AnswerBlocks({ kicker, title, items }: { kicker: string; title: string; items: readonly { q: string; a: string }[] }) {
+  return (
+    <section className="mx-auto max-w-4xl px-5 pb-16 sm:px-8">
+      <SectionHead kicker={kicker} title={title} />
+      <div className="mt-8 space-y-4">
+        {items.map((item, i) => (
+          <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border">
+            <h3 className="font-display text-lg font-semibold">{item.q}</h3>
+            <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{item.a}</p>
           </div>
         ))}
       </div>

@@ -81,22 +81,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Buraydah Satellite | Dish & CCTV Installation Services" },
+      { title: "فني دش وكاميرات مراقبة في بريدة | Buraydah Satellite" },
       {
         name: "description",
         content:
-          "Satellite dish and receiver installation and repair, plus CCTV security camera installation in Buraydah, Saudi Arabia. Same-day service. Call +966 56 812 2512.",
+          "Buraydah Satellite — فني دش وكاميرات مراقبة في بريدة: تركيب وصيانة الدش والستلايت وبرمجة الرسيفر وتركيب كاميرات المراقبة. يوميًا 8 صباحًا – 10 مساءً. اتصل +966 56 812 2512.",
       },
-      { name: "author", content: "Buraydah Satellite — Dish & CCTV Installation Services" },
-      { property: "og:site_name", content: "Buraydah Satellite Dish Installation Services" },
+      { name: "author", content: "Buraydah Satellite" },
+      { property: "og:site_name", content: "Buraydah Satellite" },
       {
         property: "og:title",
-        content: "Buraydah Satellite — Dish & CCTV Installation Services",
+        content: "Buraydah Satellite",
       },
       {
         property: "og:description",
         content:
-          "Dish and receiver installation and repair, plus CCTV camera installation across Buraydah — same-day response. Call +966 56 812 2512.",
+          "تركيب وصيانة الدش والرسيفر وكاميرات المراقبة في بريدة — زيارة في نفس اليوم. اتصل +966 56 812 2512.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -124,10 +124,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          name: "Buraydah Satellite Dish Installation Services",
+          name: "Buraydah Satellite",
+          alternateName: "Buraydah Satellite Dish Installation Services",
+          description:
+            "فني دش وكاميرات مراقبة في بريدة: تركيب وصيانة الدش والستلايت وضبط إشارة الدش وبرمجة الرسيفر وتركيب وصيانة كاميرات المراقبة للمنازل والفلل والمحلات والمستودعات في بريدة.",
           url: "https://dishinstallationrepair.online",
           telephone: "+966568122512",
           email: "info@dishinstallationrepair.online",
+          image: "https://dishinstallationrepair.online/images/dish-installation-buraydah.svg",
+          logo: "https://dishinstallationrepair.online/images/buraydah-satellite-logo.svg",
           address: {
             "@type": "PostalAddress",
             streetAddress: "7279 Al Imarah, At Taghirah",
@@ -137,7 +142,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           },
           geo: { "@type": "GeoCoordinates", latitude: 26.33366, longitude: 43.97178 },
           openingHours: "Mo-Su 08:00-22:00",
-          areaServed: "Buraydah",
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "08:00",
+            closes: "22:00",
+          },
+          areaServed: { "@type": "City", name: "Buraydah" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Buraydah Satellite",
+          alternateName: "فني دش وكاميرات مراقبة في بريدة",
+          url: "https://dishinstallationrepair.online",
+          inLanguage: "ar-SA",
+          publisher: { "@type": "Organization", name: "Buraydah Satellite", url: "https://dishinstallationrepair.online" },
         }),
       },
     ],

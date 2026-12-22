@@ -21,6 +21,23 @@ import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ArIndexRouteImport } from './routes/ar/index'
+import { Route as ArSplatRouteImport } from './routes/ar/$'
+import { Route as ArAboutRouteImport } from './routes/ar/about'
+import { Route as ArCctvInstallationRouteImport } from './routes/ar/cctv-installation'
+import { Route as ArContactRouteImport } from './routes/ar/contact'
+import { Route as ArCookiesRouteImport } from './routes/ar/cookies'
+import { Route as ArDisclaimerRouteImport } from './routes/ar/disclaimer'
+import { Route as ArDishInstallationRouteImport } from './routes/ar/dish-installation'
+import { Route as ArPrivacyRouteImport } from './routes/ar/privacy'
+import { Route as ArRefundPolicyRouteImport } from './routes/ar/refund-policy'
+import { Route as ArServicesRouteImport } from './routes/ar/services'
+import { Route as ArTermsRouteImport } from './routes/ar/terms'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnSplatRouteImport } from './routes/en/$'
+import { Route as GuidesChoosingCctvCamerasRouteImport } from './routes/guides/choosing-cctv-cameras'
+import { Route as GuidesDishSignalProblemsRouteImport } from './routes/guides/dish-signal-problems'
+import { Route as GuidesReceiverProgrammingRouteImport } from './routes/guides/receiver-programming'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +99,94 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArIndexRoute = ArIndexRouteImport.update({
+  id: '/ar/',
+  path: '/ar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArSplatRoute = ArSplatRouteImport.update({
+  id: '/ar/$',
+  path: '/ar/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArAboutRoute = ArAboutRouteImport.update({
+  id: '/ar/about',
+  path: '/ar/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArCctvInstallationRoute = ArCctvInstallationRouteImport.update({
+  id: '/ar/cctv-installation',
+  path: '/ar/cctv-installation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArContactRoute = ArContactRouteImport.update({
+  id: '/ar/contact',
+  path: '/ar/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArCookiesRoute = ArCookiesRouteImport.update({
+  id: '/ar/cookies',
+  path: '/ar/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArDisclaimerRoute = ArDisclaimerRouteImport.update({
+  id: '/ar/disclaimer',
+  path: '/ar/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArDishInstallationRoute = ArDishInstallationRouteImport.update({
+  id: '/ar/dish-installation',
+  path: '/ar/dish-installation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArPrivacyRoute = ArPrivacyRouteImport.update({
+  id: '/ar/privacy',
+  path: '/ar/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArRefundPolicyRoute = ArRefundPolicyRouteImport.update({
+  id: '/ar/refund-policy',
+  path: '/ar/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArServicesRoute = ArServicesRouteImport.update({
+  id: '/ar/services',
+  path: '/ar/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArTermsRoute = ArTermsRouteImport.update({
+  id: '/ar/terms',
+  path: '/ar/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnSplatRoute = EnSplatRouteImport.update({
+  id: '/en/$',
+  path: '/en/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesChoosingCctvCamerasRoute =
+  GuidesChoosingCctvCamerasRouteImport.update({
+    id: '/guides/choosing-cctv-cameras',
+    path: '/guides/choosing-cctv-cameras',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesDishSignalProblemsRoute =
+  GuidesDishSignalProblemsRouteImport.update({
+    id: '/guides/dish-signal-problems',
+    path: '/guides/dish-signal-problems',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesReceiverProgrammingRoute =
+  GuidesReceiverProgrammingRouteImport.update({
+    id: '/guides/receiver-programming',
+    path: '/guides/receiver-programming',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +201,23 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/ar/$': typeof ArSplatRoute
+  '/ar/about': typeof ArAboutRoute
+  '/ar/cctv-installation': typeof ArCctvInstallationRoute
+  '/ar/contact': typeof ArContactRoute
+  '/ar/cookies': typeof ArCookiesRoute
+  '/ar/disclaimer': typeof ArDisclaimerRoute
+  '/ar/dish-installation': typeof ArDishInstallationRoute
+  '/ar/privacy': typeof ArPrivacyRoute
+  '/ar/refund-policy': typeof ArRefundPolicyRoute
+  '/ar/services': typeof ArServicesRoute
+  '/ar/terms': typeof ArTermsRoute
+  '/en/$': typeof EnSplatRoute
+  '/guides/choosing-cctv-cameras': typeof GuidesChoosingCctvCamerasRoute
+  '/guides/dish-signal-problems': typeof GuidesDishSignalProblemsRoute
+  '/guides/receiver-programming': typeof GuidesReceiverProgrammingRoute
+  '/ar/': typeof ArIndexRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +232,23 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/ar/$': typeof ArSplatRoute
+  '/ar/about': typeof ArAboutRoute
+  '/ar/cctv-installation': typeof ArCctvInstallationRoute
+  '/ar/contact': typeof ArContactRoute
+  '/ar/cookies': typeof ArCookiesRoute
+  '/ar/disclaimer': typeof ArDisclaimerRoute
+  '/ar/dish-installation': typeof ArDishInstallationRoute
+  '/ar/privacy': typeof ArPrivacyRoute
+  '/ar/refund-policy': typeof ArRefundPolicyRoute
+  '/ar/services': typeof ArServicesRoute
+  '/ar/terms': typeof ArTermsRoute
+  '/en/$': typeof EnSplatRoute
+  '/guides/choosing-cctv-cameras': typeof GuidesChoosingCctvCamerasRoute
+  '/guides/dish-signal-problems': typeof GuidesDishSignalProblemsRoute
+  '/guides/receiver-programming': typeof GuidesReceiverProgrammingRoute
+  '/ar': typeof ArIndexRoute
+  '/en': typeof EnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +264,23 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/ar/$': typeof ArSplatRoute
+  '/ar/about': typeof ArAboutRoute
+  '/ar/cctv-installation': typeof ArCctvInstallationRoute
+  '/ar/contact': typeof ArContactRoute
+  '/ar/cookies': typeof ArCookiesRoute
+  '/ar/disclaimer': typeof ArDisclaimerRoute
+  '/ar/dish-installation': typeof ArDishInstallationRoute
+  '/ar/privacy': typeof ArPrivacyRoute
+  '/ar/refund-policy': typeof ArRefundPolicyRoute
+  '/ar/services': typeof ArServicesRoute
+  '/ar/terms': typeof ArTermsRoute
+  '/en/$': typeof EnSplatRoute
+  '/guides/choosing-cctv-cameras': typeof GuidesChoosingCctvCamerasRoute
+  '/guides/dish-signal-problems': typeof GuidesDishSignalProblemsRoute
+  '/guides/receiver-programming': typeof GuidesReceiverProgrammingRoute
+  '/ar/': typeof ArIndexRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +297,23 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/ar/$'
+    | '/ar/about'
+    | '/ar/cctv-installation'
+    | '/ar/contact'
+    | '/ar/cookies'
+    | '/ar/disclaimer'
+    | '/ar/dish-installation'
+    | '/ar/privacy'
+    | '/ar/refund-policy'
+    | '/ar/services'
+    | '/ar/terms'
+    | '/en/$'
+    | '/guides/choosing-cctv-cameras'
+    | '/guides/dish-signal-problems'
+    | '/guides/receiver-programming'
+    | '/ar/'
+    | '/en/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +328,23 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/ar/$'
+    | '/ar/about'
+    | '/ar/cctv-installation'
+    | '/ar/contact'
+    | '/ar/cookies'
+    | '/ar/disclaimer'
+    | '/ar/dish-installation'
+    | '/ar/privacy'
+    | '/ar/refund-policy'
+    | '/ar/services'
+    | '/ar/terms'
+    | '/en/$'
+    | '/guides/choosing-cctv-cameras'
+    | '/guides/dish-signal-problems'
+    | '/guides/receiver-programming'
+    | '/ar'
+    | '/en'
   id:
     | '__root__'
     | '/'
@@ -169,6 +359,23 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/ar/$'
+    | '/ar/about'
+    | '/ar/cctv-installation'
+    | '/ar/contact'
+    | '/ar/cookies'
+    | '/ar/disclaimer'
+    | '/ar/dish-installation'
+    | '/ar/privacy'
+    | '/ar/refund-policy'
+    | '/ar/services'
+    | '/ar/terms'
+    | '/en/$'
+    | '/guides/choosing-cctv-cameras'
+    | '/guides/dish-signal-problems'
+    | '/guides/receiver-programming'
+    | '/ar/'
+    | '/en/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +391,23 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ArSplatRoute: typeof ArSplatRoute
+  ArAboutRoute: typeof ArAboutRoute
+  ArCctvInstallationRoute: typeof ArCctvInstallationRoute
+  ArContactRoute: typeof ArContactRoute
+  ArCookiesRoute: typeof ArCookiesRoute
+  ArDisclaimerRoute: typeof ArDisclaimerRoute
+  ArDishInstallationRoute: typeof ArDishInstallationRoute
+  ArPrivacyRoute: typeof ArPrivacyRoute
+  ArRefundPolicyRoute: typeof ArRefundPolicyRoute
+  ArServicesRoute: typeof ArServicesRoute
+  ArTermsRoute: typeof ArTermsRoute
+  EnSplatRoute: typeof EnSplatRoute
+  GuidesChoosingCctvCamerasRoute: typeof GuidesChoosingCctvCamerasRoute
+  GuidesDishSignalProblemsRoute: typeof GuidesDishSignalProblemsRoute
+  GuidesReceiverProgrammingRoute: typeof GuidesReceiverProgrammingRoute
+  ArIndexRoute: typeof ArIndexRoute
+  EnIndexRoute: typeof EnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -272,6 +496,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ar/': {
+      id: '/ar/'
+      path: '/ar'
+      fullPath: '/ar/'
+      preLoaderRoute: typeof ArIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/$': {
+      id: '/ar/$'
+      path: '/ar/$'
+      fullPath: '/ar/$'
+      preLoaderRoute: typeof ArSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/about': {
+      id: '/ar/about'
+      path: '/ar/about'
+      fullPath: '/ar/about'
+      preLoaderRoute: typeof ArAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/cctv-installation': {
+      id: '/ar/cctv-installation'
+      path: '/ar/cctv-installation'
+      fullPath: '/ar/cctv-installation'
+      preLoaderRoute: typeof ArCctvInstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/contact': {
+      id: '/ar/contact'
+      path: '/ar/contact'
+      fullPath: '/ar/contact'
+      preLoaderRoute: typeof ArContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/cookies': {
+      id: '/ar/cookies'
+      path: '/ar/cookies'
+      fullPath: '/ar/cookies'
+      preLoaderRoute: typeof ArCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/disclaimer': {
+      id: '/ar/disclaimer'
+      path: '/ar/disclaimer'
+      fullPath: '/ar/disclaimer'
+      preLoaderRoute: typeof ArDisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/dish-installation': {
+      id: '/ar/dish-installation'
+      path: '/ar/dish-installation'
+      fullPath: '/ar/dish-installation'
+      preLoaderRoute: typeof ArDishInstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/privacy': {
+      id: '/ar/privacy'
+      path: '/ar/privacy'
+      fullPath: '/ar/privacy'
+      preLoaderRoute: typeof ArPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/refund-policy': {
+      id: '/ar/refund-policy'
+      path: '/ar/refund-policy'
+      fullPath: '/ar/refund-policy'
+      preLoaderRoute: typeof ArRefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/services': {
+      id: '/ar/services'
+      path: '/ar/services'
+      fullPath: '/ar/services'
+      preLoaderRoute: typeof ArServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/terms': {
+      id: '/ar/terms'
+      path: '/ar/terms'
+      fullPath: '/ar/terms'
+      preLoaderRoute: typeof ArTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/$': {
+      id: '/en/$'
+      path: '/en/$'
+      fullPath: '/en/$'
+      preLoaderRoute: typeof EnSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/choosing-cctv-cameras': {
+      id: '/guides/choosing-cctv-cameras'
+      path: '/guides/choosing-cctv-cameras'
+      fullPath: '/guides/choosing-cctv-cameras'
+      preLoaderRoute: typeof GuidesChoosingCctvCamerasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/dish-signal-problems': {
+      id: '/guides/dish-signal-problems'
+      path: '/guides/dish-signal-problems'
+      fullPath: '/guides/dish-signal-problems'
+      preLoaderRoute: typeof GuidesDishSignalProblemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/receiver-programming': {
+      id: '/guides/receiver-programming'
+      path: '/guides/receiver-programming'
+      fullPath: '/guides/receiver-programming'
+      preLoaderRoute: typeof GuidesReceiverProgrammingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -288,6 +631,23 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ArSplatRoute: ArSplatRoute,
+  ArAboutRoute: ArAboutRoute,
+  ArCctvInstallationRoute: ArCctvInstallationRoute,
+  ArContactRoute: ArContactRoute,
+  ArCookiesRoute: ArCookiesRoute,
+  ArDisclaimerRoute: ArDisclaimerRoute,
+  ArDishInstallationRoute: ArDishInstallationRoute,
+  ArPrivacyRoute: ArPrivacyRoute,
+  ArRefundPolicyRoute: ArRefundPolicyRoute,
+  ArServicesRoute: ArServicesRoute,
+  ArTermsRoute: ArTermsRoute,
+  EnSplatRoute: EnSplatRoute,
+  GuidesChoosingCctvCamerasRoute: GuidesChoosingCctvCamerasRoute,
+  GuidesDishSignalProblemsRoute: GuidesDishSignalProblemsRoute,
+  GuidesReceiverProgrammingRoute: GuidesReceiverProgrammingRoute,
+  ArIndexRoute: ArIndexRoute,
+  EnIndexRoute: EnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
