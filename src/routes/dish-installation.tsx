@@ -14,7 +14,7 @@ export function dishHead(lang: Lang) {
     {
       title: "Satellite Dish Installation & Repair in Buraydah | Dish Technician",
       description:
-        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits daily 8am-10pm, price confirmed before work. Call +966 56 812 2512.",
+        "Satellite dish installation, dish repair, signal alignment and receiver programming in Buraydah. Same-day visits 24 hours a day, price confirmed before work. Call +966 56 812 2512.",
       keywords:
         "satellite dish installation Buraydah, dish repair Buraydah, dish technician Buraydah, receiver programming Buraydah, signal alignment Buraydah",
       image: "/images/dish-installation-buraydah.svg",
@@ -22,7 +22,7 @@ export function dishHead(lang: Lang) {
     {
       title: "فني دش بريدة | تركيب دش وستلايت ووزن الصحن وبرمجة الرسيفر",
       description:
-        "فني دش في بريدة لتركيب الدش والستلايت ووزن الصحن وضبط إشارة الدش وتركيب رأس الدش وبرمجة الرسيفر وتنزيل القنوات على نايل سات وعرب سات بدر وهوتبيرد. زيارة في نفس اليوم 8 صباحًا – 10 مساءً. اتصل +966 56 812 2512.",
+        "فني دش في بريدة لتركيب الدش والستلايت ووزن الصحن وضبط إشارة الدش وتركيب رأس الدش وبرمجة الرسيفر وتنزيل القنوات على نايل سات وعرب سات بدر وهوتبيرد. زيارة في نفس اليوم على مدار ٢٤ ساعة. اتصل +966 56 812 2512.",
       keywords:
         "فني دش بريدة, تركيب دش بريدة, صيانة دش بريدة, وزن الصحن, ضبط وزنية الصحن, تركيب رأس الدش, برمجة رسيفر بريدة, تنزيل القنوات, تركيب ستلايت بريدة",
       image: "/images/dish-installation-buraydah.svg",
@@ -34,8 +34,8 @@ export function dishHead(lang: Lang) {
       serviceType: lang === "ar" ? "تركيب دش وستلايت" : "Satellite dish installation",
       description:
         lang === "ar"
-          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم من 8 صباحًا حتى 10 مساءً."
-          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits daily 8am-10pm.",
+          ? "تركيب الدش والستلايت وصيانة الدش وضبط إشارة الدش وبرمجة الرسيفر في بريدة، مع زيارة في نفس اليوم على مدار ٢٤ ساعة."
+          : "Satellite dish installation, repair, signal alignment and receiver programming in Buraydah, with same-day visits, open 24 hours a day.",
       image: "/images/dish-installation-buraydah.svg",
       faqs: c[lang].faqs,
       breadcrumb: [{ name: "الرئيسية", path: "/" }, { name: "الخدمات", path: "/services" }, { name: "تركيب وصيانة الدش في بريدة", path: "/dish-installation" }],
@@ -47,10 +47,10 @@ const c = {
   en: {
     kicker: "Dish & receiver installation",
     h1: "Satellite dish & receiver installation in Buraydah",
-    sub: "Weak signal or a picture that keeps freezing? We fix it today in Buraydah — dish installation, repair, dish alignment (wazn al-sahn) and receiver programming. Same-day visits, daily 8am-10pm.",
+    sub: "Weak signal or a picture that keeps freezing? We fix it today in Buraydah — dish installation, repair, dish alignment (wazn al-sahn) and receiver programming. Same-day visits, 24 hours a day.",
     urgency: "Send a photo of the problem on WhatsApp and get instant guidance and the right solution before the visit.",
     midCta: "Signal still weak? Get it fixed today in Buraydah.",
-    heroTrust: ["Same-day visits", "Daily 8am – 10pm", "Price confirmed before work"],
+    heroTrust: ["Same-day visits", "Open 24 hours", "Price confirmed before work"],
     intro:
       "Whether you need a brand-new satellite dish on a new home, receiver programming with your favourite channels, dish repair, or signal alignment after the wind moved your dish — our Buraydah dish technicians handle it the same day. We align Nilesat, Arabsat Badr and Hotbird, replace worn LNBs, extend the dish feed to several rooms, and keep cabling tidy.",
     incK: "What's included",
@@ -77,7 +77,7 @@ const c = {
     faqH: "Common questions",
     faqs: [
       { q: "How long does a dish installation visit take?", a: "Most single-dish installations and alignment visits in Buraydah are finished in the same visit. The exact time depends on mounting, cable length and how many rooms need a feed, and we test every channel with you before leaving." },
-      { q: "Can you come today?", a: "Yes. In most parts of Buraydah we reach you the same day when you call between 8am and 10pm." },
+      { q: "Can you come today?", a: "Yes. In most parts of Buraydah we reach you the same day when you call any time, day or night." },
       { q: "Which satellites can you set up?", a: "Nilesat, Arabsat Badr and Hotbird — just tell us the channels you want and we align the dish and programme the receiver for them." },
       { q: "Do you also fix receivers?", a: "Yes, we configure and troubleshoot receivers, decoders and TV settings on site, including receiver programming and channel lists." },
       { q: "My dish lost signal. Can you fix it?", a: "Yes. We check the dish alignment, LNB and cables, then re-align the dish and restore the signal, usually in the same visit." },
@@ -86,7 +86,7 @@ const c = {
       { q: "Why is my picture freezing even though the dish looks fine?", a: "Freezing usually means weak signal, a worn LNB or a damaged cable. Our technician tests the signal strength and replaces faulty parts where needed." },
       { q: "Can one dish feed several rooms or TVs?", a: "Yes. We extend the dish feed to several rooms with a splitter/distributor for multiple screens, so each TV can use its own receiver independently." },
       { q: "Can you sort channels and update frequencies on my receiver?", a: "Yes. Receiver programming includes downloading channels, sorting them into favourites, and updating channel frequencies for Nilesat, Arabsat Badr and Hotbird." },
-      { q: "What hours do you work?", a: "We work every day from 8am to 10pm, and same-day visits are available across most of Buraydah." },
+      { q: "What hours do you work?", a: "We work 24 hours a day, every day, and same-day visits are available across most of Buraydah." },
     ],
     img1Alt: "Dish technician installing a satellite dish on a villa rooftop in Buraydah",
     img1Cap: "Satellite dish installation in Buraydah — secure rooftop mounting by our dish technician.",
@@ -110,9 +110,9 @@ const c = {
     whyK: "Why choose us",
     whyH: "A Buraydah dish technician you can call any day.",
     why: [
-      { t: "Same-day visits", d: "Call between 8am and 10pm, every day, and in most of Buraydah we reach you the same day." },
+      { t: "Same-day visits", d: "Call any time, day or night, every day, and in most of Buraydah we reach you the same day." },
       { t: "Tested before we leave", d: "We check signal strength and test your channels with you before completing the visit." },
-      { t: "Open daily 8am-10pm", d: "Call or WhatsApp any day of the week for a same-day visit." },
+      { t: "Open 24 hours a day", d: "Call or WhatsApp any day of the week for a same-day visit." },
       { t: "One call for dish & CCTV", d: "Dish, receiver and CCTV camera work from the same local team — call +966 56 812 2512." },
     ],
     ansK: "Direct answers",
@@ -137,7 +137,7 @@ const c = {
     sub: "إشارة ضعيفة أو صورة تتقطع؟ نصلحها اليوم في بريدة — تركيب دش وستلايت ووزن الصحن وضبط إشارة الدش وبرمجة الرسيفر وتنزيل القنوات، والسعر مؤكد قبل العمل.",
     urgency: "أرسل صورة المشكلة على الواتساب واحصل على الحل والمشورة فورًا قبل الزيارة.",
     midCta: "الإشارة ما زالت ضعيفة؟ أصلحها اليوم في بريدة.",
-    heroTrust: ["زيارة في نفس اليوم", "يوميًا 8 صباحًا – 10 مساءً", "السعر مؤكد قبل العمل"],
+    heroTrust: ["زيارة في نفس اليوم", "خدمة ٢٤ ساعة", "السعر مؤكد قبل العمل"],
     intro:
       "إذا كنت تحتاج تركيب دش جديد لمنزل جديد، أو برمجة رسيفر بقنواتك المفضلة، أو صيانة دش فقد الإشارة بعد الرياح والغبار، ففني الدش لدينا في بريدة يصلك في نفس اليوم. نضبط وزنية الصحن على نايل سات وعرب سات بدر وهوتبيرد، ونركب رأس الدش ونبدل المحول LNB عند الحاجة، مع تمديد مرتب ونظيف.",
     incK: "ماذا يشمل العمل",
@@ -164,7 +164,7 @@ const c = {
     faqH: "أسئلة متكررة",
     faqs: [
       { q: "كم تستغرق زيارة تركيب الدش في بريدة؟", a: "معظم زيارات تركيب دش واحد أو وزن الصحن في بريدة تنتهي في نفس الزيارة. الوقت يعتمد على مكان التثبيت وطول الكيبل وعدد الغرف، ونختبر كل القنوات معك قبل أن نغادر." },
-      { q: "هل يمكنكم الحضور اليوم؟", a: "نعم. في معظم أحياء بريدة نصل إليك في نفس اليوم عند الاتصال من 8 صباحًا حتى 10 مساءً." },
+      { q: "هل يمكنكم الحضور اليوم؟", a: "نعم. في معظم أحياء بريدة نصل إليك في نفس اليوم عند الاتصال في أي وقت على مدار ٢٤ ساعة." },
       { q: "ما الأقمار التي تضبطونها؟", a: "نايل سات وعرب سات بدر وهوتبيرد — أخبرنا بالقنوات التي تريدها ونضبط الصحن ونبرمج الرسيفر عليها." },
       { q: "هل تصلحون الرسيفرات أيضًا؟", a: "نعم، نقوم ببرمجة الرسيفر وضبط القنوات وإعدادات التلفاز في الموقع." },
       { q: "الدش لا توجد فيه إشارة، هل تصلحونه؟", a: "نعم. نفحص اتجاه الدش والمحول والكابلات، ثم نعيد ضبط إشارة الدش ونستعيد الصورة، غالبًا في نفس الزيارة." },
@@ -173,7 +173,7 @@ const c = {
       { q: "لماذا تقطع الصورة مع أن الدش يبدو سليمًا؟", a: "التقطيع غالبًا سببه ضعف الإشارة أو محول مستهلك أو كابل تالف. يفحص فني الدش قوة الإشارة ويستبدل القطع التالفة عند الحاجة." },
       { q: "هل يمكن تمديد الدش لعدة غرف أو شاشات؟", a: "نعم. نمدد الدش لعدة غرف بموزع لعدة شاشات، بحيث يعمل كل تلفاز برسيفر مستقل دون أن يؤثر على بقية الغرف." },
       { q: "هل ترتبون القنوات وتحدثون الترددات في الرسيفر؟", a: "نعم. برمجة الرسيفر تشمل تنزيل القنوات وترتيبها في المفضلة وتحديث ترددات القنوات على نايل سات وعرب سات بدر وهوتبيرد." },
-      { q: "ما هي أوقات عملكم؟", a: "نعمل كل يوم من 8 صباحًا حتى 10 مساءً، والزيارة في نفس اليوم متاحة في معظم أحياء بريدة." },
+      { q: "ما هي أوقات عملكم؟", a: "نعمل على مدار ٢٤ ساعة كل يوم، والزيارة في نفس اليوم متاحة في معظم أحياء بريدة." },
     ],
     img1Alt: "فني دش بريدة يركب صحن دش وستلايت على سطح فيلا في بريدة",
     img1Cap: "تركيب دش بريدة — تثبيت آمن على السطح بواسطة فني دش متخصص.",
@@ -197,9 +197,9 @@ const c = {
     whyK: "لماذا تختارنا",
     whyH: "فني دش في بريدة تتصل به في أي يوم.",
     why: [
-      { t: "زيارة في نفس اليوم", d: "اتصل من 8 صباحًا حتى 10 مساءً كل يوم، وفي معظم أحياء بريدة نصلك في نفس اليوم." },
+      { t: "زيارة في نفس اليوم", d: "اتصل على مدار ٢٤ ساعة كل يوم، وفي معظم أحياء بريدة نصلك في نفس اليوم." },
       { t: "فحص قبل المغادرة", d: "نقيس قوة الإشارة ونختبر قنواتك معك قبل إتمام الزيارة." },
-      { t: "مفتوح يوميًا 8 صباحًا – 10 مساءً", d: "اتصل أو راسلنا واتساب في أي يوم لزيارة في نفس اليوم." },
+      { t: "خدمة على مدار ٢٤ ساعة", d: "اتصل أو راسلنا واتساب في أي يوم لزيارة في نفس اليوم." },
       { t: "دش وكاميرات من فريق واحد", d: "تركيب الدش والرسيفر وكاميرات المراقبة من نفس الفريق المحلي — اتصل +966 56 812 2512." },
     ],
     ansK: "إجابات مباشرة",

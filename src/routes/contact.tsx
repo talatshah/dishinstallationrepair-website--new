@@ -12,14 +12,14 @@ export function contactHead(lang: Lang) {
   return pageHead(
     lang,
     "/contact",
-    { title: "Contact Us | Buraydah Dish Technician | +966 56 812 2512", description: "Call or WhatsApp +966 56 812 2512 for dish installation, dish repair and CCTV cameras in Buraydah. 7279 Al Imarah, At Taghirah, Buraydah 52361. Open daily 8am-10pm." },
-    { title: "اتصل بنا | فني دش بريدة | +966 56 812 2512", description: "اتصل أو راسلنا واتساب على +966 56 812 2512 لتركيب وصيانة الدش وكاميرات المراقبة في بريدة. 7279 حي العمارة، التغيره، بريدة 52361. مفتوح يوميًا من 8 صباحًا حتى 10 مساءً." },
+    { title: "Contact Us | Buraydah Dish Technician | +966 56 812 2512", description: "Call or WhatsApp +966 56 812 2512 for dish installation, dish repair and CCTV cameras in Buraydah. 7279 Al Imarah, At Taghirah, Buraydah 52361. Open 24 hours a day." },
+    { title: "اتصل بنا | فني دش بريدة | +966 56 812 2512", description: "اتصل أو راسلنا واتساب على +966 56 812 2512 لتركيب وصيانة الدش وكاميرات المراقبة في بريدة. 7279 حي العمارة، التغيره، بريدة 52361. مفتوح على مدار ٢٤ ساعة كل يوم." },
   );
 }
 
 const c = {
-  en: { k: "Contact", h: "Contact our dish and CCTV team", s: "Buraydah Satellite — need satellite dish or receiver installation and repair, or CCTV cameras in Buraydah? Call or WhatsApp us, or send a photo of the problem and get guidance before the visit.", phone: "Phone", email: "Email", addr: "Address", hours: "Hours", hoursV: "Daily, 8am – 10pm", call: "Call now", wa: "WhatsApp", map: "Our location on Google Maps" },
-  ar: { k: "اتصل بنا", h: "تواصل معنا لخدمات الدش وكاميرات المراقبة", s: "Buraydah Satellite — تحتاج فني دش وكاميرات مراقبة في بريدة؟ اتصل أو راسلنا على واتساب، أو أرسل صورة المشكلة واحصل على المشورة والحل المناسب قبل الزيارة.", phone: "الهاتف", email: "البريد الإلكتروني", addr: "العنوان", hours: "أوقات العمل", hoursV: "يوميًا، 8 صباحًا – 10 مساءً", call: "اتصل الآن", wa: "واتساب", map: "موقعنا على خرائط جوجل" },
+  en: { k: "Contact", h: "Contact our dish and CCTV team", s: "Buraydah Satellite — need satellite dish or receiver installation and repair, or CCTV cameras in Buraydah? Call or WhatsApp us, or send a photo of the problem and get guidance before the visit.", phone: "Phone", email: "Email", addr: "Address", hours: "Hours", hoursV: "24 hours, every day", call: "Call now", wa: "WhatsApp", map: "Our location on Google Maps" },
+  ar: { k: "اتصل بنا", h: "تواصل معنا لخدمات الدش وكاميرات المراقبة", s: "Buraydah Satellite — تحتاج فني دش وكاميرات مراقبة في بريدة؟ اتصل أو راسلنا على واتساب، أو أرسل صورة المشكلة واحصل على المشورة والحل المناسب قبل الزيارة.", phone: "الهاتف", email: "البريد الإلكتروني", addr: "العنوان", hours: "أوقات العمل", hoursV: "على مدار ٢٤ ساعة، كل يوم", call: "اتصل الآن", wa: "واتساب", map: "موقعنا على خرائط جوجل" },
 } as const;
 
 export function ContactPage() {
@@ -61,7 +61,7 @@ export function ContactPage() {
           <Link to={"/services" as never} className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold ring-1 ring-border hover:text-teal">{lang === "ar" ? "كل الخدمات" : "All services"} →</Link>
         </div>
       </section>
-      <AreasSection lang={lang} kicker={lang === "ar" ? "مناطق الخدمة" : "Service areas"} title={lang === "ar" ? "أحياء بريدة التي نخدمها" : "Buraydah neighbourhoods we serve"} intro={lang === "ar" ? "نخدم المنازل والفلل والمحلات والمستودعات في أحياء بريدة وضواحيها يوميًا من 8 صباحًا حتى 10 مساءً. اذكر اسم حيك عند الاتصال على +966 56 812 2512 أو مراسلتنا على واتساب." : "We serve homes, villas, shops and warehouses across Buraydah neighbourhoods and suburbs daily 8am-10pm. Tell us your district when you call +966 56 812 2512 or message us on WhatsApp."} />
+      <AreasSection lang={lang} kicker={lang === "ar" ? "مناطق الخدمة" : "Service areas"} title={lang === "ar" ? "أحياء بريدة التي نخدمها" : "Buraydah neighbourhoods we serve"} intro={lang === "ar" ? "نخدم المنازل والفلل والمحلات والمستودعات في أحياء بريدة وضواحيها على مدار ٢٤ ساعة كل يوم. اذكر اسم حيك عند الاتصال على +966 56 812 2512 أو مراسلتنا على واتساب." : "We serve homes, villas, shops and warehouses across Buraydah neighbourhoods and suburbs 24 hours a day. Tell us your district when you call +966 56 812 2512 or message us on WhatsApp."} />
     </main>
   );
 }

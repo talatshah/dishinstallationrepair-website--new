@@ -12,8 +12,8 @@ export function aboutHead(lang: Lang) {
   return pageHead(
     lang,
     "/about",
-    { title: "About Buraydah Satellite | Dish & CCTV Technician in Buraydah", description: "Buraydah Satellite is a local Buraydah team for satellite dish installation, dish repair, signal alignment, receiver programming and CCTV cameras, based at 7279 Al Imarah, At Taghirah, Buraydah 52361. Open daily 8am-10pm." },
-    { title: "من نحن | Buraydah Satellite — فني دش وكاميرات مراقبة في بريدة", description: "Buraydah Satellite فريق محلي في بريدة لتركيب وصيانة الدش والستلايت ووزن الصحن وبرمجة الرسيفر وتركيب وصيانة كاميرات مراقبة، مقرنا 7279 حي العمارة، التغيره، بريدة 52361. يوميًا 8 صباحًا – 10 مساءً." },
+    { title: "About Buraydah Satellite | Dish & CCTV Technician in Buraydah", description: "Buraydah Satellite is a local Buraydah team for satellite dish installation, dish repair, signal alignment, receiver programming and CCTV cameras, based at 7279 Al Imarah, At Taghirah, Buraydah 52361. Open 24 hours a day." },
+    { title: "من نحن | Buraydah Satellite — فني دش وكاميرات مراقبة في بريدة", description: "Buraydah Satellite فريق محلي في بريدة لتركيب وصيانة الدش والستلايت ووزن الصحن وبرمجة الرسيفر وتركيب وصيانة كاميرات مراقبة، مقرنا 7279 حي العمارة، التغيره، بريدة 52361. خدمة ٢٤ ساعة." },
   );
 }
 
@@ -31,13 +31,13 @@ const c = {
       { t: "Neat installation", d: "Secure mounts, tidy protected cabling, and camera angles set for entrances and blind spots." },
       { t: "Tested handover", d: "Channels tested with you, cameras connected to your phone, default password changed with you." },
     ],
-    areaIntro: "Based at 7279 Al Imarah, At Taghirah, Buraydah 52361, we serve homes, villas, shops and warehouses across Buraydah neighbourhoods and suburbs, daily 8am-10pm.",
+    areaIntro: "Based at 7279 Al Imarah, At Taghirah, Buraydah 52361, we serve homes, villas, shops and warehouses across Buraydah neighbourhoods and suburbs, 24 hours a day.",
     valH: "What we stand for",
     vals: [
       { t: "Clear agreement", d: "The work is agreed before we start. No surprises." },
       { t: "Quality work", d: "Proper mounts, sealed connectors, tidy cables." },
       { t: "Fast response", d: "Same-day visits across Buraydah." },
-      { t: "Open daily", d: "8am-10pm, every day of the week." },
+      { t: "Open daily", d: "24 hours, every day of the week." },
     ],
   },
   ar: {
@@ -53,13 +53,13 @@ const c = {
       { t: "تركيب مرتب", d: "تثبيت قوي وتمديد كابلات مرتب ومحمي وزوايا كاميرات مضبوطة على المداخل والنقاط العمياء." },
       { t: "تسليم مفحوص", d: "نختبر القنوات معك ونربط الكاميرات بجوالك ونغير كلمة المرور الافتراضية معك." },
     ],
-    areaIntro: "مقرنا 7279 حي العمارة، التغيره، بريدة 52361، ونخدم المنازل والفلل والمحلات والمستودعات في أحياء بريدة وضواحيها، يوميًا من 8 صباحًا حتى 10 مساءً.",
+    areaIntro: "مقرنا 7279 حي العمارة، التغيره، بريدة 52361، ونخدم المنازل والفلل والمحلات والمستودعات في أحياء بريدة وضواحيها، على مدار ٢٤ ساعة كل يوم.",
     valH: "قيمنا",
     vals: [
       { t: "اتفاق واضح", d: "نتفق على العمل قبل أن نبدأ. بدون مفاجآت." },
       { t: "جودة العمل", d: "قواعد متينة ووصلات محكمة وكابلات مرتبة." },
       { t: "استجابة سريعة", d: "زيارات في نفس اليوم في بريدة." },
-      { t: "مفتوح يوميًا", d: "من 8 صباحًا حتى 10 مساءً كل يوم." },
+      { t: "مفتوح يوميًا", d: "على مدار ٢٤ ساعة كل يوم." },
     ],
   },
 } as const;

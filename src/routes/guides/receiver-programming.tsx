@@ -80,7 +80,7 @@ const content: Record<Lang, GuideContent> = {
         h: "متى تحتاج فني برمجة رسيفر في بريدة؟",
         p: [
           "اتصل إذا أعيد ضبط الرسيفر واختفت كل القنوات، أو انتقلت لبيت جديد، أو ركّبت دشًا جديدًا، أو لم تنجح محاولات البحث في تنزيل قنواتك. برمجة رسيفر بريدة عندنا تشمل فحص الإشارة ووزن الصحن عند الحاجة، وتنزيل وترتيب القنوات، واختبارها معك قبل المغادرة.",
-          "أرسل صورة المشكلة أو شاشة الرسيفر على الواتساب واحصل على المشورة قبل الزيارة. نعمل يوميًا من 8 صباحًا حتى 10 مساءً في بريدة.",
+          "أرسل صورة المشكلة أو شاشة الرسيفر على الواتساب واحصل على المشورة قبل الزيارة. نعمل على مدار ٢٤ ساعة كل يوم في بريدة.",
         ],
       },
     ],
@@ -153,7 +153,7 @@ const content: Record<Lang, GuideContent> = {
         h: "When to call a receiver technician in Buraydah",
         p: [
           "Call if the receiver was reset and all channels are gone, you moved house, a new dish was installed, or your own scans do not bring your channels back. Our receiver programming in Buraydah includes signal checks and alignment if needed, channel download and sorting, and testing with you before leaving.",
-          "Send a photo of the problem or the receiver screen on WhatsApp and get guidance before the visit. We work daily 8am-10pm in Buraydah.",
+          "Send a photo of the problem or the receiver screen on WhatsApp and get guidance before the visit. We work 24 hours a day in Buraydah.",
         ],
       },
     ],
